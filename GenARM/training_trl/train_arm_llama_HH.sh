@@ -17,6 +17,7 @@ per_device_train_batch_size=2 # Adjust according to your GPU memory
 model_name_or_path="AmberYifan/llama2-7b-sft-ultrachat-hhrlhf" # sft model in the args paper
 model_name_script=AmberYifan/llama2-7b-sft-hh # only used for saving the model
 tokenizer_path="meta-llama/Llama-2-7b-chat-hf"
+export HF_home=/fsx/nuoyax/hf_home
 
 ###### the following is automatically set
 num_GPU=$(echo $cuda | awk -F, '{print NF}')

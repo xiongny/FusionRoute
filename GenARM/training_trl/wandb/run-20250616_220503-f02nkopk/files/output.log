@@ -1,0 +1,51 @@
+  0%|          | 0/3456 [00:00<?, ?it/s]You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2706: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
+  warnings.warn(
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+
+
+
+
+
+
+
+
+
+  0%|          | 10/3456 [00:56<5:10:21,  5.40s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|          | 20/3456 [01:49<5:03:15,  5.30s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|          | 30/3456 [02:43<5:03:31,  5.32s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|          | 40/3456 [03:36<4:57:04,  5.22s/it]
+
+
+
+

@@ -78,6 +78,7 @@ class ScriptArguments:
     )
 
 def get_HH_RLHF(
+    tokenizer,
     split: str = "train",
     sanity_check: bool = False,
     num_proc=4,
@@ -102,11 +103,31 @@ def get_HH_RLHF(
     if sanity_check:
         dataset = dataset.select(range(min(len(dataset), 1000)))
 
+
+    def preprocess_func(examples):
+        new_examples={
+            "input_ids_chosen":[],
+            "attention_mask_chosen": [],
+            "input_ids_rejected": [],
+            "attention_mask_rejected": []
+        }
+        for prompt, chosen in zip(examples["prompt"], examples["chosen"]):
+            tokenized_chosen=tokenizer(prompt + " " + chosen)
+            new_examples["input_ids_chosen"].append(tokenized_chosen["input_ids"])
+            new_examples["attention_mask_chosen"].append(tokenized_chosen["attention_mask"])
+        for prompt, rejected in zip(examples["prompt"], examples["rejected"]):
+            tokenized_rejected=tokenizer(prompt + " " + rejected)
+            new_examples["input_ids_rejected"].append(tokenized_rejected["input_ids"])
+            new_examples["attention_mask_rejected"].append(tokenized_rejected["attention_mask"])
+        return new_examples
+
+
     def return_prompt_and_responses(sample) -> Dict[str, str]:
         #print("Prompt:", sample["prompt"])
         #print("chosen:", len(sample["chosen"]))
         #print("prompt:", len(sample["prompt"]))
         #print(f"Rejected type: {type(sample['rejected'])}")
+        
         final_map = {
             #"prompt": sample["prompt"],
             "chosen": [s1 + " " + s2 for s1, s2 in zip(sample["prompt"], sample["chosen"])],
@@ -116,7 +137,7 @@ def get_HH_RLHF(
         return final_map
 
     return dataset.map(
-        return_prompt_and_responses,
+        preprocess_func,
         batched=True,
         num_proc=num_proc,
         remove_columns=original_columns,
@@ -244,29 +265,8 @@ if __name__ == "__main__":
 
     set_seed(training_args.seed)
 
-    # 1. Load the preference dataset
-    if script_args.preference_dataset == "HH_RLHF":
-        train_dataset = get_HH_RLHF(split="train", sanity_check=script_args.sanity_check) 
-        eval_dataset = get_HH_RLHF(split="test", sanity_check=True)
-    elif script_args.preference_dataset in ["PKU_SafeRLHF_Harmlessness", "PKU_SafeRLHF_Helpfulness"]:
-        train_dataset, eval_dataset = get_PKU_SafeRLHF(dataset_name=script_args.preference_dataset, sanity_check=script_args.sanity_check)
-    else:
-        raise ValueError(f"Invalid preference dataset: {script_args.preference_dataset}")
 
-    print(f'\nBefore filtering. Train data size: {train_dataset.num_rows}, Test data size: {eval_dataset.num_rows}\n')
-
-    train_dataset = train_dataset.filter(
-        lambda x: len(x["chosen"]) <= training_args.max_length
-        and len(x["rejected"]) <= training_args.max_length
-    )
-    
-    eval_dataset = eval_dataset.filter(
-        lambda x:len(x["chosen"]) <= training_args.max_length
-        and len(x["rejected"]) <= training_args.max_length
-    )
-    print(f'After filtering. Train data size: {train_dataset.num_rows}, Test data size: {eval_dataset.num_rows}\n')
-
-    # 2. load a pretrained model
+    # 1. load a pretrained model
     torch_dtype = torch.float
     if script_args.model_dtype == "float16":
         torch_dtype = torch.float16
@@ -291,6 +291,31 @@ if __name__ == "__main__":
 
     tokenizer = AutoTokenizer.from_pretrained(script_args.tokenizer_path)
     tokenizer.pad_token = tokenizer.eos_token
+    model.config.pad_token_id = model.config.eos_token_id
+
+    # 2. Load the preference dataset
+    if script_args.preference_dataset == "HH_RLHF":
+        train_dataset = get_HH_RLHF(tokenizer, split="train", sanity_check=script_args.sanity_check) 
+        eval_dataset = get_HH_RLHF(tokenizer, split="test", sanity_check=True)
+    elif script_args.preference_dataset in ["PKU_SafeRLHF_Harmlessness", "PKU_SafeRLHF_Helpfulness"]:
+        train_dataset, eval_dataset = get_PKU_SafeRLHF(dataset_name=script_args.preference_dataset, sanity_check=script_args.sanity_check)
+    else:
+        raise ValueError(f"Invalid preference dataset: {script_args.preference_dataset}")
+
+    print(f'\nBefore filtering. Train data size: {train_dataset.num_rows}, Test data size: {eval_dataset.num_rows}\n')
+
+    train_dataset = train_dataset.filter(
+        lambda x: len(x["input_ids_chosen"]) <= training_args.max_length
+        and len(x["input_ids_rejected"]) <= training_args.max_length
+    )
+    
+    eval_dataset = eval_dataset.filter(
+        lambda x:len(x["input_ids_chosen"]) <= training_args.max_length
+        and len(x["input_ids_rejected"]) <= training_args.max_length
+    )
+    print(f'After filtering. Train data size: {train_dataset.num_rows}, Test data size: {eval_dataset.num_rows}\n')
+
+    
 
     # 3. initialize training arguments (done in DPOconfig) and peft config
     peft_config = LoraConfig(

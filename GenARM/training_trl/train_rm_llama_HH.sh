@@ -1,12 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=rew
-#SBATCH --gres=gpu:2
+#SBATCH --gres=gpu:4
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=12:00:00
-cuda=0,1
+export TRANSFORMERS_CACHE=/fsx/nuoyax/hf_home
+
+cuda=0,1,2,3
 algorithm=arm # arm or dpo
 epoch=1
 beta=0.05 # for DPO, use beta=0.1
@@ -17,6 +19,7 @@ per_device_train_batch_size=2 # Adjust according to your GPU memory
 model_name_or_path="AmberYifan/llama2-7b-sft-ultrachat-hhrlhf" # sft model in the args paper
 model_name_script=AmberYifan/llama2-7b-sft-hh # only used for saving the model
 tokenizer_path="meta-llama/Llama-2-7b-chat-hf"
+
 
 ###### the following is automatically set
 num_GPU=$(echo $cuda | awk -F, '{print NF}')
