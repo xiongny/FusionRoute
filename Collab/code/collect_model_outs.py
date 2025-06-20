@@ -34,6 +34,11 @@ parser.add_argument("--config", type=str)
 parser.add_argument("--out_file", type=str)
 parser.add_argument("--task_type", default = "direct", type=str)
 parser.add_argument("--collab", default = False, type=str)
+parser.add_argument("--base_model", default="TBD", type=str)
+parser.add_argument("--tokenizer_base_model", default="TBD", type=str)
+parser.add_argument("--sw_path", default="TBD", type=str)
+parser.add_argument("--router_path", default="TBD", type=str)
+
 args = parser.parse_args()
 
 print(f"{args=}")
@@ -115,7 +120,7 @@ print(f"{len(truncated_ds)=}")
 
 print(f"[INFO]: Loading models ({args.llm1=}, {args.llm2=} {args.rm_model=})")
 print("collab:", args.collab)
-search = ARGS(llm1=args.llm1, llm2 = args.llm2, rm=args.rm_model, llm_gpu_1=args.llm_gpu_1, llm_gpu_2=args.llm_gpu_2, collab=args.collab, rm_gpu=args.rm_gpu)
+search = ARGS(llm1=args.llm1, llm2 = args.llm2, rm=args.rm_model, base_model=args.base_model, llama_base_model=args.toknizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_1=args.llm_gpu_1, llm_gpu_2=args.llm_gpu_2, collab=args.collab, rm_gpu=args.rm_gpu)
 print(f"[INFO]: Done")
 
 def runprompt(prompt: str, prompt_llm1:str, prompt_llm2:str, rm_weight=0., topk=5, new_token=24, mode="p_sigmoid_mixing", sample_temp=None, llm_dev:str="cuda:0") -> str:

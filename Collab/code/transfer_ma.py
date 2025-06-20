@@ -42,7 +42,7 @@ def even_chunk(data, chunk_size=10):
         yield data[i:(i+chunk_size)]
 
 class ARGS:
-    def __init__(self, llm1, llm2, rm, llm_gpu_1, llm_gpu_2, collab, rm_gpu="cuda:1", torch_dtype=torch.float16):
+    def __init__(self, llm1, llm2, rm, base_model, llama_base_model, sw_path, router_path, llm_gpu_1, llm_gpu_2, collab, rm_gpu="cuda:1", torch_dtype=torch.float16):
        
         self.llm_gpu_1 = llm_gpu_1
         self.llm_gpu_2 = llm_gpu_2
@@ -58,22 +58,21 @@ class ARGS:
         self.tokenizer2 = AutoTokenizer.from_pretrained(llm2, padding_side="left")
         assert self.tokenizer1.get_vocab() == self.tokenizer2.get_vocab()
         print("Loading RM...")
-        base_model = "argsearch/llama-7b-sft-float32"
-        llama_base_model = "meta-llama/Llama-2-7b-chat-hf"
-        sw_path = "/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
-        #base_model_withLMHead = "/fsx/nuoyax/checkpoints/HH/rm_test7/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/base_model"
-        #target reward model
-        router_path = "/fsx/nuoyax/checkpoints/HH/router/ARGS-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/final_checkpoint"
+        # base_model = 
+        # llama_base_model = "meta-llama/Llama-2-7b-chat-hf"
+        # sw_path = "/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
+        # #base_model_withLMHead = "/fsx/nuoyax/checkpoints/HH/rm_test7/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/base_model"
+        # #target reward model
+        # router_path = "/fsx/nuoyax/checkpoints/HH/router/ARGS-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/final_checkpoint"
         
         self.collab = collab
-        print("rm:", rm)
         if self.collab == "collab":
-            print("this")
-            self.base_model = AutoModelForSequenceClassification.from_pretrained(base_model, num_labels=1, torch_dtype=torch_dtype)
-            score_weight = torch.load(sw_path)
-            self.base_model.score.weight.data.copy_(score_weight.to(self.base_model.score.weight.device))
-            peft_config = PeftConfig.from_pretrained(rm)
-            self.RM = PeftModel.from_pretrained(self.base_model, rm).to(rm_gpu)
+            # self.base_model = AutoModelForSequenceClassification.from_pretrained(base_model, num_labels=1, torch_dtype=torch_dtype)
+            # score_weight = torch.load(sw_path)
+            # self.base_model.score.weight.data.copy_(score_weight.to(self.base_model.score.weight.device))
+            # peft_config = PeftConfig.from_pretrained(rm)
+            # self.RM = PeftModel.from_pretrained(self.base_model, rm).to(rm_gpu)
+            self.RM = AutoModelForSequenceClassification.from_pretrained(rm,num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
         elif self.collab == "ours":
             self.base_model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype)
             peft_config = PeftConfig.from_pretrained(rm)
