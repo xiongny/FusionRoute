@@ -1,117 +1,0 @@
-Output dir: /fsx/nuoyax/checkpoints/HH/arm/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32
-The following values were not passed to `accelerate launch` and had defaults used instead:
-	`--num_processes` was set to a value of `2`
-		More than one GPU was found, enabling multi-GPU training.
-		If this was unintended please pass in `--num_processes=1`.
-	`--num_machines` was set to a value of `1`
-	`--mixed_precision` was set to a value of `'no'`
-	`--dynamo_backend` was set to a value of `'no'`
-To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
-
-Preference dataset: HH_RLHF
-
-
-**********************************
-Using ARM Trainer. gamma = 0.0, length_normalization = False
-**********************************
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/load.py:2516: FutureWarning: 'use_auth_token' was deprecated in favor of 'token' in version 2.14.0 and will be removed in 3.0.0.
-You can remove this warning by passing 'token=<use_auth_token>' instead.
-  warnings.warn(
-
-Preference dataset: HH_RLHF
-
-
-**********************************
-Using ARM Trainer. gamma = 0.0, length_normalization = False
-**********************************
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/load.py:2516: FutureWarning: 'use_auth_token' was deprecated in favor of 'token' in version 2.14.0 and will be removed in 3.0.0.
-You can remove this warning by passing 'token=<use_auth_token>' instead.
-  warnings.warn(
-
-Before filtering. Train data size: 112052, Test data size: 1000
-
-
-Before filtering. Train data size: 112052, Test data size: 1000
-
-Filter:   0%|          | 0/112052 [00:00<?, ? examples/s]Filter:   0%|          | 0/112052 [00:00<?, ? examples/s]Filter:   1%|          | 1000/112052 [00:00<00:14, 7529.80 examples/s]Filter:   1%|          | 1000/112052 [00:00<00:14, 7554.58 examples/s]Filter:   6%|▌         | 7000/112052 [00:00<00:03, 32452.52 examples/s]Filter:   6%|▌         | 7000/112052 [00:00<00:03, 32405.86 examples/s]Filter:  12%|█▏        | 14000/112052 [00:00<00:02, 42229.44 examples/s]Filter:  12%|█▏        | 14000/112052 [00:00<00:02, 42184.54 examples/s]Filter:  20%|█▉        | 22000/112052 [00:00<00:01, 51541.04 examples/s]Filter:  20%|█▉        | 22000/112052 [00:00<00:01, 51504.86 examples/s]Filter:  27%|██▋       | 30000/112052 [00:00<00:01, 57845.89 examples/s]Filter:  27%|██▋       | 30000/112052 [00:00<00:01, 57809.08 examples/s]Filter:  34%|███▍      | 38000/112052 [00:00<00:01, 62152.00 examples/s]Filter:  34%|███▍      | 38000/112052 [00:00<00:01, 62117.81 examples/s]Filter:  41%|████      | 46000/112052 [00:00<00:01, 61252.44 examples/s]Filter:  41%|████      | 46000/112052 [00:00<00:01, 61228.77 examples/s]Filter:  47%|████▋     | 53000/112052 [00:00<00:00, 61152.68 examples/s]Filter:  47%|████▋     | 53000/112052 [00:00<00:00, 61163.21 examples/s]Filter:  54%|█████▍    | 61000/112052 [00:01<00:00, 62240.23 examples/s]Filter:  54%|█████▍    | 61000/112052 [00:01<00:00, 62238.95 examples/s]Filter:  62%|██████▏   | 69000/112052 [00:01<00:00, 64599.01 examples/s]Filter:  62%|██████▏   | 69000/112052 [00:01<00:00, 64573.67 examples/s]Filter:  69%|██████▊   | 77000/112052 [00:01<00:00, 63458.86 examples/s]Filter:  69%|██████▊   | 77000/112052 [00:01<00:00, 63468.41 examples/s]Filter:  76%|███████▌  | 85000/112052 [00:01<00:00, 62456.49 examples/s]Filter:  76%|███████▌  | 85000/112052 [00:01<00:00, 62461.65 examples/s]Filter:  83%|████████▎ | 93000/112052 [00:01<00:00, 62397.05 examples/s]Filter:  83%|████████▎ | 93000/112052 [00:01<00:00, 62399.55 examples/s]Filter:  90%|█████████ | 101000/112052 [00:01<00:00, 63343.00 examples/s]Filter:  90%|█████████ | 101000/112052 [00:01<00:00, 63348.33 examples/s]Filter:  96%|█████████▋| 108000/112052 [00:01<00:00, 61424.24 examples/s]Filter:  96%|█████████▋| 108000/112052 [00:01<00:00, 61399.48 examples/s]Filter: 100%|██████████| 112052/112052 [00:01<00:00, 56911.02 examples/s]
-Filter: 100%|██████████| 112052/112052 [00:01<00:00, 56724.89 examples/s]
-Filter:   0%|          | 0/1000 [00:00<?, ? examples/s]Filter:   0%|          | 0/1000 [00:00<?, ? examples/s]Filter: 100%|██████████| 1000/1000 [00:00<00:00, 26215.38 examples/s]
-After filtering. Train data size: 60742, Test data size: 554
-
-
- model_name_or_path: AmberYifan/llama2-7b-sft-ultrachat-hhrlhf
-
-Filter: 100%|██████████| 1000/1000 [00:00<00:00, 27259.46 examples/s]
-After filtering. Train data size: 60742, Test data size: 554
-
-
- model_name_or_path: AmberYifan/llama2-7b-sft-ultrachat-hhrlhf
-
-The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
-The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
-Downloading shards:   0%|          | 0/3 [00:00<?, ?it/s]Downloading shards:   0%|          | 0/3 [00:00<?, ?it/s]Downloading shards:  33%|███▎      | 1/3 [01:32<03:05, 92.64s/it]Downloading shards:  33%|███▎      | 1/3 [01:32<03:05, 92.70s/it]Downloading shards:  67%|██████▋   | 2/3 [03:06<01:33, 93.47s/it]Downloading shards:  67%|██████▋   | 2/3 [03:06<01:33, 93.50s/it]Downloading shards: 100%|██████████| 3/3 [04:24<00:00, 86.10s/it]Downloading shards: 100%|██████████| 3/3 [04:24<00:00, 88.01s/it]
-Downloading shards: 100%|██████████| 3/3 [04:24<00:00, 86.11s/it]Downloading shards: 100%|██████████| 3/3 [04:24<00:00, 88.02s/it]
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [02:50<05:40, 170.50s/it]Loading checkpoint shards:  33%|███▎      | 1/3 [02:50<05:41, 170.52s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [05:52<02:57, 177.26s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [05:52<02:57, 177.27s/it]Loading checkpoint shards: 100%|██████████| 3/3 [08:08<00:00, 158.46s/it]Loading checkpoint shards: 100%|██████████| 3/3 [08:08<00:00, 162.86s/it]
-Loading checkpoint shards: 100%|██████████| 3/3 [08:08<00:00, 158.46s/it]Loading checkpoint shards: 100%|██████████| 3/3 [08:08<00:00, 162.86s/it]
-Traceback (most recent call last):
-  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/GenARM/training_trl/train_arm_llama.py", line 284, in <module>
-    tokenizer = AutoTokenizer.from_pretrained(script_args.model_name_or_path)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 837, in from_pretrained
-    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2086, in from_pretrained
-    return cls._from_pretrained(
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2325, in _from_pretrained
-    tokenizer = cls(*init_inputs, **init_kwargs)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/tokenization_llama_fast.py", line 133, in __init__
-    super().__init__(
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_fast.py", line 111, in __init__
-    fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
-Exception: data did not match any variant of untagged enum ModelWrapper at line 277143 column 3
-Traceback (most recent call last):
-  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/GenARM/training_trl/train_arm_llama.py", line 284, in <module>
-    tokenizer = AutoTokenizer.from_pretrained(script_args.model_name_or_path)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 837, in from_pretrained
-    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2086, in from_pretrained
-    return cls._from_pretrained(
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 2325, in _from_pretrained
-    tokenizer = cls(*init_inputs, **init_kwargs)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/tokenization_llama_fast.py", line 133, in __init__
-    super().__init__(
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_fast.py", line 111, in __init__
-    fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
-Exception: data did not match any variant of untagged enum ModelWrapper at line 277143 column 3
-[2025-06-16 19:10:04,107] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 4092296 closing signal SIGTERM
-[2025-06-16 19:10:04,271] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 0 (pid: 4092295) of binary: /home/nuoyax/anaconda3/envs/genarm/bin/python3.1
-Traceback (most recent call last):
-  File "/home/nuoyax/anaconda3/envs/genarm/bin/accelerate", line 8, in <module>
-    sys.exit(main())
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/commands/accelerate_cli.py", line 46, in main
-    args.func(args)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/commands/launch.py", line 1066, in launch_command
-    multi_gpu_launcher(args)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/commands/launch.py", line 711, in multi_gpu_launcher
-    distrib_run.run(args)
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/distributed/run.py", line 803, in run
-    elastic_launch(
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 135, in __call__
-    return launch_agent(self._config, self._entrypoint, list(args))
-  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
-    raise ChildFailedError(
-torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
-============================================================
-train_arm_llama.py FAILED
-------------------------------------------------------------
-Failures:
-  <NO_OTHER_FAILURES>
-------------------------------------------------------------
-Root Cause (first observed failure):
-[0]:
-  time      : 2025-06-16_19:10:04
-  host      : a100-st2-p4de24xlarge-70.681858026951857.hpcaas
-  rank      : 0 (local_rank: 0)
-  exitcode  : 1 (pid: 4092295)
-  error_file: <N/A>
-  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
-============================================================
-Finished training /fsx/nuoyax/checkpoints/HH/arm/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32

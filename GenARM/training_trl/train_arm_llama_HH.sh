@@ -15,9 +15,10 @@ bs=32 # Total batch size, which is $per_device_train_batch_size * $gradient_accu
 per_device_train_batch_size=2 # Adjust according to your GPU memory
 
 model_name_or_path="AmberYifan/llama2-7b-sft-ultrachat-hhrlhf" # sft model in the args paper
-model_name_script=AmberYifan/llama2-7b-sft-hh # only used for saving the model
+model_name_script=AmberYifan_rmft/llama2-7b-sft-hh # only used for saving the model
+adapter_path="/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32"
 tokenizer_path="meta-llama/Llama-2-7b-chat-hf"
-export HF_home=/fsx/nuoyax/hf_home
+#export HF_home=/fsx/nuoyax/hf_home
 
 ###### the following is automatically set
 num_GPU=$(echo $cuda | awk -F, '{print NF}')
@@ -33,7 +34,7 @@ fi
 echo "Output dir: $output_dir"
 
 accelerate launch --gpu_ids $cuda --main_process_port 29500 train_arm_llama.py --preference_dataset="HH_RLHF" \
-    --algorithm=$algorithm --model_name_or_path=$model_name_or_path --tokenizer_path=$tokenizer_path \
+    --algorithm=$algorithm --model_name_or_path=$model_name_or_path --tokenizer_path=$tokenizer_path --adapter_path=$adapter_path \
     --beta=$beta --learning_rate=$learning_rate --num_train_epochs=$epoch \
     --output_dir=$output_dir --run_name=$exp_name \
     --per_device_train_batch_size=$per_device_train_batch_size --gradient_accumulation_steps=$gradient_accumulation_steps --per_device_eval_batch_size=4 \

@@ -37,6 +37,7 @@ _wandb:
       - 7
       - 13
       - 23
+      - 62
       4: 3.10.16
       5: 0.16.6
       6: 4.39.3
@@ -62,6 +63,58 @@ _wandb:
       6:
       - 1
     - 1: train/epoch
+      5: 1
+      6:
+      - 1
+    - 1: completions._type
+      5: 1
+      6:
+      - 1
+    - 1: completions.sha256
+      5: 1
+      6:
+      - 1
+    - 1: completions.size
+      5: 1
+      6:
+      - 1
+    - 1: completions.artifact_path
+      5: 1
+      6:
+      - 1
+    - 1: completions._latest_artifact_path
+      5: 1
+      6:
+      - 1
+    - 1: completions.path
+      5: 1
+      6:
+      - 1
+    - 1: completions.ncols
+      5: 1
+      6:
+      - 1
+    - 1: completions.nrows
+      5: 1
+      6:
+      - 1
+    - 1: eval/loss
+      5: 1
+      6:
+      - 1
+    - 1: eval/accuracy
+      5: 1
+      6:
+      - 1
+    - 1: eval/runtime
+      5: 1
+      6:
+      - 1
+    - 1: eval/samples_per_second
+      5: 1
+      6:
+      - 1
+    - 1: eval/steps_per_second
       5: 1
       6:
       - 1

@@ -10,7 +10,7 @@ from typing import Dict, Optional
 import torch
 from accelerate import Accelerator
 from datasets import Dataset, load_dataset
-from peft import LoraConfig
+from peft import LoraConfig, PeftModel, PeftConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
 from trl import DPOTrainer, DPOConfig
 from trl.commands.cli_utils import TrlParser
@@ -46,6 +46,10 @@ class ScriptArguments:
     tokenizer_path: Optional[str] = field(
         default="./sft/final_checkpoint",
         metadata={"help": "the location of the tokenizer"},
+    )
+    adapter_path: Optional[str] = field(
+        default="./sft/final_checkpoint",
+        metadata={"help": "the location of the adapter"},
     )
 
     # dataset
@@ -278,6 +282,12 @@ if __name__ == "__main__":
         device_map={"": Accelerator().local_process_index},
     )
     model.config.use_cache = False
+
+    FT = True
+    if FT == True:
+        peft_config = PeftConfig.from_pretrained(script_args.adapter_path)
+        model = PeftModel.from_pretrained(model, script_args.adapter_path, torch_dtype = torch_dtype, load_in_4bit=script_args.load_in_4bit,device_map={"": Accelerator().local_process_index})
+
 
     if script_args.ignore_bias_buffers:
         # torch distributed hack

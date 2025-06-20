@@ -12,10 +12,8 @@ from accelerate import Accelerator
 from datasets import Dataset, load_dataset
 from peft import LoraConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed, AutoModelForSequenceClassification
-from trl import DPOTrainer, DPOConfig, RewardTrainer
+from trl import DPOTrainer, DPOConfig, RewardTrainer, AutoModelForCausalLMWithValueHead
 from trl.commands.cli_utils import TrlParser
-
-from arm_trainer import ARMTrainer
 
 @dataclass
 class ARMConfig(DPOConfig):
@@ -274,24 +272,25 @@ if __name__ == "__main__":
         torch_dtype = torch.bfloat16
 
     print(f'\n model_name_or_path: {script_args.model_name_or_path}\n')
-    model = AutoModelForSequenceClassification.from_pretrained(
+    base_model = AutoModelForSequenceClassification.from_pretrained(
         script_args.model_name_or_path,
+        num_labels=1,
         low_cpu_mem_usage=True,
-        torch_dtype=torch_dtype,
         load_in_4bit=script_args.load_in_4bit,
+        torch_dtype=torch_dtype,
         device_map={"": Accelerator().local_process_index},
     )
-    model.config.use_cache = False
+    base_model.config.use_cache = False
 
     if script_args.ignore_bias_buffers:
         # torch distributed hack
-        model._ddp_params_and_buffers_to_ignore = [
+        base_model._ddp_params_and_buffers_to_ignore = [
             name for name, buffer in model.named_buffers() if buffer.dtype == torch.bool
         ]
 
     tokenizer = AutoTokenizer.from_pretrained(script_args.tokenizer_path)
     tokenizer.pad_token = tokenizer.eos_token
-    model.config.pad_token_id = model.config.eos_token_id
+    base_model.config.pad_token_id = base_model.config.eos_token_id
 
     # 2. Load the preference dataset
     if script_args.preference_dataset == "HH_RLHF":
@@ -301,9 +300,10 @@ if __name__ == "__main__":
         train_dataset, eval_dataset = get_PKU_SafeRLHF(dataset_name=script_args.preference_dataset, sanity_check=script_args.sanity_check)
     else:
         raise ValueError(f"Invalid preference dataset: {script_args.preference_dataset}")
-
+    
     print(f'\nBefore filtering. Train data size: {train_dataset.num_rows}, Test data size: {eval_dataset.num_rows}\n')
-
+    #train_dataset = train_dataset.select(range(10))
+    #eval_dataset = eval_dataset.select(range(10))
     train_dataset = train_dataset.filter(
         lambda x: len(x["input_ids_chosen"]) <= training_args.max_length
         and len(x["input_ids_rejected"]) <= training_args.max_length
@@ -339,7 +339,7 @@ if __name__ == "__main__":
     print('Using Reward Trainer')
     print('**********************************\n')
     trainer = RewardTrainer(
-        model=model,
+        model=base_model,
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=eval_dataset,
@@ -381,4 +381,12 @@ if __name__ == "__main__":
 
     # 6. save
     output_dir = os.path.join(training_args.output_dir, "final_checkpoint")
+    output_dir2 = os.path.join(training_args.output_dir, "score_weight.pt") #Note that the LMHead is contained in this base_model
+    #trainer.model = trainer.model.merge_and_unload()
     trainer.model.save_pretrained(output_dir)
+    score_weight = base_model.score.weight.detach().cpu()
+    torch.save(score_weight, output_dir2)
+    #final_model = PeftModel.from_pretrained(model, output_dir)
+    #base_model.save_pretrained(output_dir2)
+
+

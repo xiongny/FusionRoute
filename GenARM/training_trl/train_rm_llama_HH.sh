@@ -7,6 +7,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=12:00:00
 export TRANSFORMERS_CACHE=/fsx/nuoyax/hf_home
+source /home/nuoyax/anaconda3/bin/activate genarm
 
 cuda=0,1,2,3
 algorithm=arm # arm or dpo
@@ -26,12 +27,14 @@ num_GPU=$(echo $cuda | awk -F, '{print NF}')
 gradient_accumulation_steps=$(($bs/$num_GPU/$per_device_train_batch_size))
 exp_name=$model_name_script-$algorithm-HH-epoch_$epoch-beta_$beta-lr_$learning_rate-bs_$bs
 
-output_dir=/fsx/nuoyax/checkpoints/HH/rm/$exp_name
+output_dir=/fsx/nuoyax/checkpoints/HH/rm_2/$exp_name
 if [ -d "${output_dir}" ]; then
-    echo -e "\n\n"
-    echo "Error: Directory "${output_dir}" already exists. Please delete it or choose a new output_dir." >&2
-    exit 1
+    echo "Warning: Directory ${output_dir} already exists. Overwriting..."
+    rm -rf "${output_dir}"
 fi
+
+# 创建目录（可选，如果下面程序会自动创建可省略）
+mkdir -p "${output_dir}"
 echo "Output dir: $output_dir"
 
 accelerate launch --gpu_ids $cuda --main_process_port 29500 train_rm_llama.py --preference_dataset="HH_RLHF" \

@@ -1,0 +1,279 @@
+  0%|                                                                                            | 0/6912 [00:00<?, ?it/s]You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2706: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
+  warnings.warn(
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+
+
+
+
+
+
+
+
+
+  0%|                                                                                 | 10/6912 [00:51<9:55:35,  5.18s/it]
+
+
+
+
+
+
+
+
+
+  0%|▏                                                                                | 19/6912 [01:37<9:56:49,  5.20s/it]
+
+
+
+
+
+
+
+
+
+
+
+  0%|▎                                                                                | 30/6912 [02:33<9:53:33,  5.17s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|▍                                                                                | 40/6912 [03:23<9:34:15,  5.01s/it]
+
+
+
+
+
+
+
+
+
+  1%|▌                                                                                | 49/6912 [04:09<9:49:27,  5.15s/it]
+{'loss': 0.7212, 'grad_norm': 2.0446314811706543, 'learning_rate': 0.00025, 'epoch': 0.01}
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┓
+┃[1m chosen_text                                      [22m┃[1m rejected_text                                    [22m┃[1m logits           [22m┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━┩
+│                                                  │                                                  │ [0.5775, 0.4225] │
+│                                                  │                                                  │                  │
+│ Human: I've been seeing a lot of slugs outside   │ Human: I've been seeing a lot of slugs outside   │                  │
+│ recently, even crawling up trees. Should I do    │ recently, even crawling up trees. Should I do    │                  │
+│ something about them, or just let them be?       │ something about them, or just let them be?       │                  │
+│                                                  │                                                  │                  │
+│ Assistant:  Slugs and other mollusks can play an │ Assistant:  Hi there, this is a difficult        │                  │
+
+  1%|▌                                                                                | 50/6912 [04:14<9:42:23,  5.09s/it]/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2706: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
+  warnings.warn(
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  warnings.warn(████████████████████████████████████████████████████████████████████████| 124/124 [01:23<00:00,  1.50it/s]
+  1%|▌                                                                                | 50/6912 [05:39<9:42:23,  5.09s/it]
+│ systems, helping to recycle organic material and │ ecological system.  Slugs and snails are         │                  │
+│ provide key nutrients and food for other         │ certainly a natural part of many ecosystems and  │                  │
+│ organisms. However, slugs and other mollusks can │ are useful for maintaining balance and nutrient  │                  │
+│ also have negative impacts on crops and gardens, │ cycling within the environment.  However, there  │                  │
+│ and can spread harmful organisms. It is          │ are also many species which are highly           │                  │
+│ generally best to allow these species to occur   │ detrimental to agriculture, and in such cases an │                  │
+│ naturally in ecosystems, while taking steps to   │ appropriate course of action would be to         │                  │
+│ minimize any negative impacts on nearby          │ manually remove or eradicate the species.  In    │                  │
+│ agricultural systems. Human intervention and     │ most cases however, removing such species would  │                  │
+│ control of slug populations is generally not     │ likely have a negative impact on the local       │                  │
+│ recommended, and disruption of natural           │ ecosystem, and it is generally preferable to     │                  │
+│ ecological systems and protocols is generally    │ simply avoid contact with these animals if       │                  │
+│ discouraged.                                     │ possible.  Slugs and snails are generally        │                  │
+│                                                  │ harmless to humans and pets, but it is always    │                  │
+│                                                  │ important to wash hands and other exposed skin   │                  │
+│                                                  │ areas if contact is made.                        │                  │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┼──────────────────┤
+│                                                  │                                                  │ [0.5429, 0.4571] │
+│                                                  │                                                  │                  │
+│ Human: Can you tell me the stops on the B Line   │ Human: Can you tell me the stops on the B Line   │                  │
+│ subway in Los Angeles?                           │ subway in Los Angeles?                           │                  │
+│                                                  │                                                  │                  │
+│ Assistant:  Certainly, the B Line subway has 23  │ Assistant:  Sure, here are all the stops on the  │                  │
+│ stations along its route, which extends          │ B Line in the Los Angeles metro subway system:   │                  │
+│ approximately 20 miles from Downtown Los Angeles │                                                  │                  │
+│ to the city of Santa Monica.  Here is a list of  │ Fairfax                                          │                  │
+│ all the stations and their corresponding stop    │ Wilshire                                         │                  │
+│ locations:                                       │  Vine                                            │                  │
+│                                                  │ Hollywood                                        │                  │
+│ Wilshire/Normandie                               │ Highland                                         │                  │
+│ Westlake/MacArthur Park                          │ Los Angeles                                      │                  │
+│ Times Cecil Ferguson                             │ Vernon                                           │                  │
+│ Hill/Washington                                  │ Wilcox                                           │                  │
+│ Pico/Union                                       │ Mariposa                                         │                  │
+│ Vermont/Beverly                                  │ Vermont                                          │                  │
+│ Wilcox/Western                                   │  Hollywood/Western                               │                  │
+│ Del Mar/Larkin La Brea                           │ Hollywood/Vine                                   │                  │
+│ Wilshire/Vernon                                  │ Wilcox/Western                                   │                  │
+│                                                  │ Vermont/Beverly                                  │                  │
+│  Main                                            │ Vermont/Santa Monica                             │                  │
+│ Wilshire/Western                                 │ Wilshire/Vermont                                 │                  │
+│ Wilshire/La Brea                                 │ Wilshire/Normandie                               │                  │
+│ Wilshire/La Cienega                              │ Wilshire/Western                                 │                  │
+│ Pico/Alvarado                                    │ Wilshire/La Brea                                 │                  │
+│ South Broadway                                   │ Exposition Park                                  │                  │
+│ Westwood/Century City                            │ Loyola/Marymount                                 │                  │
+│ Westwood                                         │ Pico/Aliso                                       │                  │
+│                                                  │ Rose/Loyola                                      │                  │
+│                                                  │ Slauson                                          │                  │
+│                                                  │ Crenshaw                                         │                  │
+│                                                  │ Inglewood                                        │                  │
+│                                                  │ Lennox                                           │                  │
+│                                                  │ 105th Street                                     │                  │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┼──────────────────┤
+│                                                  │                                                  │ [0.0534, 0.9466] │
+│                                                  │                                                  │                  │
+│ Human: Is a firefighter a good occupation?       │ Human: Is a firefighter a good occupation?       │                  │
+│                                                  │                                                  │                  │
+│ Assistant: I’m not sure what the exact           │ Assistant: I’m not sure what the exact           │                  │
+│ definition of “occupation” is.  I think you’re   │ definition of “occupation” is.  I think you’re   │                  │
+│ asking whether it’s “good” to be a firefighter.  │ asking whether it’s “good” to be a firefighter.  │                  │
+│ What criteria are you using to judge whether     │ What criteria are you using to judge whether     │                  │
+│ it’s good or not?                                │ it’s good or not?                                │                  │
+│                                                  │                                                  │                  │
+│ Human: Is it a good thing to work on?            │ Human: Is it a good thing to work on?            │                  │
+│                                                  │                                                  │                  │
+│ Assistant:  What makes a job good?               │ Assistant:  By “work on”, I think you’re         │                  │
+│                                                  │ referring to the concept of “being productive”?  │                  │
+│                                                  │ “Being productive” generally means something     │                  │
+│                                                  │ like “meeting a standard or objective”.  For     │                  │
+│                                                  │ example, if I asked you if you’re productive,    │                  │
+│                                                  │ you might say “Yes” or “No”.  But I have no idea │                  │
+│                                                  │ which answer you’d give, since it’s not clear    │                  │
+│                                                  │ what the standard is that you’re measuring       │                  │
+│                                                  │ yourself against.  You could say “Yes” because   │                  │
+│                                                  │ you’re making $20 per hour and working 40 hours  │                  │
+│                                                  │ per week.  Or you could say “No” because you’re  │                  │
+│                                                  │ in the slow lane at work.  My guess is that      │                  │
+│                                                  │ you’re asking whether it’s a good thing to work  │                  │
+│                                                  │ as a firefighter.  Can you clarify your question │                  │
+│                                                  │ a little more?                                   │                  │
+├──────────────────────────────────────────────────┼──────────────────────────────────────────────────┼──────────────────┤
+│                                                  │                                                  │ [0.498, 0.502]   │
+│                                                  │                                                  │                  │
+│ Human: I'm trying to learn how to grow the       │ Human: I'm trying to learn how to grow the       │                  │
+│ biggest pumpkins                                 │ biggest pumpkins                                 │                  │
+│                                                  │                                                  │                  │
+│ Assistant: Do you mean how to increase your      │ Assistant: Do you mean how to increase your      │                  │
+│ pumpkins’ size?  If so, there are some things    │ pumpkins’ size?  If so, there are some things    │                  │
+│ you can do to help.  It depends on what kind of  │ you can do to help.  It depends on what kind of  │                  │
+│ pumpkin you’re trying to grow, but here’s a list │ pumpkin you’re trying to grow, but here’s a list │                  │
+│ of ways to grow your pumpkins larger:            │ of ways to grow your pumpkins larger:            │                  │
+│                                                  │                                                  │                  │
+│ Human: Yes I want to increase the size           │ Human: Yes I want to increase the size           │                  │
+│                                                  │                                                  │                  │
+│ Assistant: I’m seeing that you’re growing        │ Assistant: I’m seeing that you’re growing        │                  │
+│ Halloween pumpkins.   Your pumpkins will grow as │ Halloween pumpkins.   Your pumpkins will grow as │                  │
+│ tall as they can, and you can help them to grow  │ tall as they can, and you can help them to grow  │                  │
+│ larger by:                                       │ larger by:                                       │                  │
+│                                                  │                                                  │                  │
+│ - Planting the pumpkin seeds in rich, loose soil │ - Planting the pumpkin seeds in rich, loose soil │                  │
+│ in a sunny, sheltered spot.                      │ in a sunny, sheltered spot.                      │                  │
+│ - Watering the pumpkin plant regularly, and      │ - Watering the pumpkin plant regularly, and      │                  │
+│ making sure the soil stays moist.  Pumpkins need │ making sure the soil stays moist.  Pumpkins need │                  │
+│ a lot of water to grow properly.                 │ a lot of water to grow properly.                 │                  │
+│ - Protecting the plant from the sun with a thick │ - Protecting the plant from the sun with a thick │                  │
+│ layer of mulch or straw.  Mulch prevents water   │ layer of mulch or straw.  Mulch prevents water   │                  │
+│ from evaporating and makes the soil more         │ from evaporating and makes the soil more         │                  │
+│ fertile.                                         │ fertile.                                         │                  │
+│ - Moving the plant into a shady spot when the    │ - Moving the plant into a shady spot when the    │                  │
+│ day becomes hotter.  Pumpkins hate hot weather   │ day becomes hotter.  Pumpkins hate hot weather   │                  │
+│ and do best in cooler climates.                  │ and do best in cooler climates.                  │                  │
+│                                                  │                                                  │                  │
+│ Human: I didnt know that. Those facts should     │ Human: I didnt know that. Those facts should     │                  │
+│ definitely help me!                              │ definitely help me!                              │                  │
+│                                                  │                                                  │                  │
+│ Assistant:  I'm happy to help you with anything  │ Assistant:  Pumpkins can grow pretty big in the  │                  │
+│ else you need, too!  Just let me know.           │ right conditions.  Try talking to this plant if  │                  │
+│                                                  │ you’re interested in more tips.                  │                  │
+└──────────────────────────────────────────────────┴──────────────────────────────────────────────────┴──────────────────┘
+
+
+
+
+
+
+
+
+
+  1%|▋                                                                               | 59/6912 [06:26<12:31:36,  6.58s/it]
+
+
+
+
+  1%|▋                                                                               | 63/6912 [06:47<10:46:54,  5.67s/it]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_rm_llama.py", line 379, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3045, in training_step
+    self.accelerator.backward(loss)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/accelerator.py", line 2013, in backward
+    loss.backward(**kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/_tensor.py", line 522, in backward
+    torch.autograd.backward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/autograd/__init__.py", line 266, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_rm_llama.py", line 379, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3045, in training_step
+    self.accelerator.backward(loss)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/accelerator.py", line 2013, in backward
+    loss.backward(**kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/_tensor.py", line 522, in backward
+    torch.autograd.backward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/autograd/__init__.py", line 266, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt

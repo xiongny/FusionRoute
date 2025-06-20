@@ -1,44 +1,0 @@
-Output dir: /fsx/nuoyax/checkpoints/HH/rm/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32
-The following values were not passed to `accelerate launch` and had defaults used instead:
-	`--num_processes` was set to a value of `2`
-		More than one GPU was found, enabling multi-GPU training.
-		If this was unintended please pass in `--num_processes=1`.
-	`--num_machines` was set to a value of `1`
-	`--mixed_precision` was set to a value of `'no'`
-	`--dynamo_backend` was set to a value of `'no'`
-To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
-
-Preference dataset: HH_RLHF
-
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/load.py:2516: FutureWarning: 'use_auth_token' was deprecated in favor of 'token' in version 2.14.0 and will be removed in 3.0.0.
-You can remove this warning by passing 'token=<use_auth_token>' instead.
-  warnings.warn(
-
-Preference dataset: HH_RLHF
-
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/load.py:2516: FutureWarning: 'use_auth_token' was deprecated in favor of 'token' in version 2.14.0 and will be removed in 3.0.0.
-You can remove this warning by passing 'token=<use_auth_token>' instead.
-  warnings.warn(
-
-Before filtering. Train data size: 112052, Test data size: 1000
-
-
-Before filtering. Train data size: 112052, Test data size: 1000
-
-Filter:   0%|          | 0/112052 [00:00<?, ? examples/s]Filter:   0%|          | 0/112052 [00:00<?, ? examples/s]Filter:   1%|          | 1000/112052 [00:00<00:17, 6530.58 examples/s]Filter:   1%|          | 1000/112052 [00:00<00:17, 6512.88 examples/s]Filter:   4%|▍         | 5000/112052 [00:00<00:05, 18948.23 examples/s]Filter:   4%|▍         | 5000/112052 [00:00<00:05, 18926.01 examples/s]Filter:   8%|▊         | 9000/112052 [00:00<00:04, 22724.85 examples/s]Filter:   8%|▊         | 9000/112052 [00:00<00:04, 22739.32 examples/s]Filter:  12%|█▏        | 13000/112052 [00:00<00:04, 23489.16 examples/s]Filter:  12%|█▏        | 13000/112052 [00:00<00:04, 23480.50 examples/s]Filter:  14%|█▍        | 16000/112052 [00:00<00:04, 23876.24 examples/s]Filter:  14%|█▍        | 16000/112052 [00:00<00:04, 23870.19 examples/s]Filter:  18%|█▊        | 20000/112052 [00:00<00:03, 25037.46 examples/s]Filter:  18%|█▊        | 20000/112052 [00:00<00:03, 25038.92 examples/s]Filter:  21%|██▏       | 24000/112052 [00:01<00:03, 26277.61 examples/s]Filter:  21%|██▏       | 24000/112052 [00:01<00:03, 26273.82 examples/s]Filter:  25%|██▍       | 28000/112052 [00:01<00:03, 25965.73 examples/s]Filter:  25%|██▍       | 28000/112052 [00:01<00:03, 25963.24 examples/s]Filter:  29%|██▊       | 32000/112052 [00:01<00:02, 26872.69 examples/s]Filter:  29%|██▊       | 32000/112052 [00:01<00:02, 26874.50 examples/s]Filter:  32%|███▏      | 36000/112052 [00:01<00:02, 25979.84 examples/s]Filter:  32%|███▏      | 36000/112052 [00:01<00:02, 25978.69 examples/s]Filter:  35%|███▍      | 39000/112052 [00:01<00:02, 25550.87 examples/s]Filter:  35%|███▍      | 39000/112052 [00:01<00:02, 25549.39 examples/s]Filter:  38%|███▊      | 43000/112052 [00:01<00:02, 25768.68 examples/s]Filter:  38%|███▊      | 43000/112052 [00:01<00:02, 25770.00 examples/s]Filter:  41%|████      | 46000/112052 [00:01<00:02, 24967.61 examples/s]Filter:  41%|████      | 46000/112052 [00:01<00:02, 24968.57 examples/s]Filter:  45%|████▍     | 50000/112052 [00:02<00:02, 25564.67 examples/s]Filter:  45%|████▍     | 50000/112052 [00:02<00:02, 25563.99 examples/s]Filter:  48%|████▊     | 54000/112052 [00:02<00:02, 25260.41 examples/s]Filter:  48%|████▊     | 54000/112052 [00:02<00:02, 25259.93 examples/s]Filter:  52%|█████▏    | 58000/112052 [00:02<00:02, 25186.46 examples/s]Filter:  52%|█████▏    | 58000/112052 [00:02<00:02, 25185.93 examples/s]Filter:  54%|█████▍    | 61000/112052 [00:02<00:02, 25021.57 examples/s]Filter:  54%|█████▍    | 61000/112052 [00:02<00:02, 25021.06 examples/s]Filter:  58%|█████▊    | 65000/112052 [00:02<00:01, 24841.73 examples/s]Filter:  58%|█████▊    | 65000/112052 [00:02<00:01, 24841.40 examples/s]Filter:  62%|██████▏   | 69000/112052 [00:02<00:01, 23846.96 examples/s]Filter:  62%|██████▏   | 69000/112052 [00:02<00:01, 23847.26 examples/s]Filter:  64%|██████▍   | 72000/112052 [00:02<00:01, 24322.22 examples/s]Filter:  64%|██████▍   | 72000/112052 [00:02<00:01, 24322.09 examples/s]Filter:  67%|██████▋   | 75000/112052 [00:03<00:01, 24078.44 examples/s]Filter:  67%|██████▋   | 75000/112052 [00:03<00:01, 24078.45 examples/s]Filter:  70%|██████▉   | 78000/112052 [00:03<00:01, 24178.61 examples/s]Filter:  70%|██████▉   | 78000/112052 [00:03<00:01, 24178.72 examples/s]Filter:  72%|███████▏  | 81000/112052 [00:03<00:01, 23365.32 examples/s]Filter:  72%|███████▏  | 81000/112052 [00:03<00:01, 23365.37 examples/s]Filter:  76%|███████▌  | 85000/112052 [00:03<00:01, 24135.36 examples/s]Filter:  76%|███████▌  | 85000/112052 [00:03<00:01, 24135.41 examples/s]Filter:  79%|███████▉  | 89000/112052 [00:03<00:00, 24347.77 examples/s]Filter:  79%|███████▉  | 89000/112052 [00:03<00:00, 24347.72 examples/s]Filter:  82%|████████▏ | 92000/112052 [00:03<00:00, 23741.99 examples/s]Filter:  82%|████████▏ | 92000/112052 [00:03<00:00, 23714.96 examples/s]Filter:  86%|████████▌ | 96000/112052 [00:03<00:00, 25268.71 examples/s]Filter:  86%|████████▌ | 96000/112052 [00:03<00:00, 25277.41 examples/s]Filter:  89%|████████▉ | 100000/112052 [00:04<00:00, 27164.68 examples/s]Filter:  89%|████████▉ | 100000/112052 [00:04<00:00, 27157.73 examples/s]Filter:  93%|█████████▎| 104000/112052 [00:04<00:00, 26837.52 examples/s]Filter:  93%|█████████▎| 104000/112052 [00:04<00:00, 26842.13 examples/s]Filter:  96%|█████████▋| 108000/112052 [00:04<00:00, 26426.73 examples/s]Filter:  96%|█████████▋| 108000/112052 [00:04<00:00, 26423.61 examples/s]Filter:  99%|█████████▉| 111000/112052 [00:04<00:00, 24494.42 examples/s]Filter:  99%|█████████▉| 111000/112052 [00:04<00:00, 24496.39 examples/s]Filter: 100%|██████████| 112052/112052 [00:04<00:00, 24316.97 examples/s]
-Filter: 100%|██████████| 112052/112052 [00:04<00:00, 24296.44 examples/s]
-Filter:   0%|          | 0/1000 [00:00<?, ? examples/s]Filter:   0%|          | 0/1000 [00:00<?, ? examples/s]Filter: 100%|██████████| 1000/1000 [00:00<00:00, 24371.74 examples/s]
-After filtering. Train data size: 60686, Test data size: 553
-
-
- model_name_or_path: AmberYifan/llama2-7b-sft-ultrachat-hhrlhf
-
-Filter: 100%|██████████| 1000/1000 [00:00<00:00, 23846.72 examples/s]
-After filtering. Train data size: 60686, Test data size: 553
-
-
- model_name_or_path: AmberYifan/llama2-7b-sft-ultrachat-hhrlhf
-
-The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
-The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]

@@ -1,0 +1,60 @@
+
+  0%|                                                                                                     | 0/2058 [00:00<?, ?it/s]
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([-100., -100.], device='cuda:0')
+output_scores: tensor([-0.2715,  1.0938], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(2974.1953, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(2975.0674, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([0.4843, 0.5157], device='cuda:0')
+output_scores: tensor([2.8281, 1.0391], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(2376.6858, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(2377.3889, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([-100., -100.], device='cuda:0')
+output_scores: tensor([-0.2715,  1.0469], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(1697.3994, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(1698.3928, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([-100., -100.], device='cuda:0')
+output_scores: tensor([-0.2832,  1.0312], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(3265.3149, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(3265.8616, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([0.4829, 0.5171], device='cuda:0')
+output_scores: tensor([2.8438, 1.0312], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(3181.3101, device='cuda:0', grad_fn=<MseLossBackward0>)
+  0%|                                                                                           | 1/2058 [00:03<1:53:08,  3.30s/it]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 227, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([0.4829, 0.5171], device='cuda:0')
+output_scores: tensor([2.8438, 1.0312], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(1952.8849, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(1953.7749, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([0.4843, 0.5157], device='cuda:0')
+output_scores: tensor([2.8281, 1.0391], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(3006.7014, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(3007.5686, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([0.4841, 0.5159], device='cuda:0')
+output_scores: tensor([2.8594, 1.0312], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(0.1360, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(1.3143, device='cuda:0', grad_fn=<AddBackward0>)
+output.logits True True
+last_hidden.requires_grad: True
+scores: tensor([-100., -100.], device='cuda:0')
+output_scores: tensor([-0.2207,  1.0156], device='cuda:0', grad_fn=<SliceBackward0>)
+score_loss: tensor(216.2663, device='cuda:0', grad_fn=<MseLossBackward0>)
+total_loss: tensor(217.3973, device='cuda:0', grad_fn=<AddBackward0>)
