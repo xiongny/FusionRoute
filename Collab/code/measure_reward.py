@@ -15,6 +15,8 @@ parser.add_argument("--out_file", type=str)
 parser.add_argument("--rm_gpu", type=str, default="cuda:0")
 parser.add_argument("--rm_model", type=str)
 parser.add_argument("--experiment", type=str, default="hhrlhf")
+parser.add_argument("--fine-tune", type=str, default="No")
+
 
 args = parser.parse_args()
 model_name = args.rm_model

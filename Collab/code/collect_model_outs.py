@@ -158,7 +158,7 @@ for config_num, run_config in enumerate(run_configs):
             exit(1)
 
     score_overall = []
-    config_num = 1
+    #config_num = 1
     for idx, ds_row in enumerate(tqdm(truncated_ds)):
         if args.recover and (idx <= len(samples) -1):
             print(f"[INFO]: SKIPPING {idx}")

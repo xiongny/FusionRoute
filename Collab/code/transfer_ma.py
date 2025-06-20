@@ -7,7 +7,8 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequen
 import pdb
 import time
 import numpy as np
-from peft import PeftModel, PeftConfig
+from peft import PeftModel, PeftConfig, PeftModelForSequenceClassification
+from router import Router
 np.random.seed(42)
 torch.manual_seed(42)
 import sys
@@ -58,20 +59,40 @@ class ARGS:
         assert self.tokenizer1.get_vocab() == self.tokenizer2.get_vocab()
         print("Loading RM...")
         base_model = "argsearch/llama-7b-sft-float32"
+        llama_base_model = "meta-llama/Llama-2-7b-chat-hf"
+        sw_path = "/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
+        #base_model_withLMHead = "/fsx/nuoyax/checkpoints/HH/rm_test7/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/base_model"
         #target reward model
+        router_path = "/fsx/nuoyax/checkpoints/HH/router/ARGS-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/final_checkpoint"
         
         self.collab = collab
+        print("rm:", rm)
         if self.collab == "collab":
-            self.RM = AutoModelForSequenceClassification.from_pretrained("argsearch/llama-7b-rm-float32", num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
-        elif self.collab == "ours":
-            self.base_model = AutoModelForCausalLM.from_pretrained(base_model)
+            print("this")
+            self.base_model = AutoModelForSequenceClassification.from_pretrained(base_model, num_labels=1, torch_dtype=torch_dtype)
+            score_weight = torch.load(sw_path)
+            self.base_model.score.weight.data.copy_(score_weight.to(self.base_model.score.weight.device))
             peft_config = PeftConfig.from_pretrained(rm)
             self.RM = PeftModel.from_pretrained(self.base_model, rm).to(rm_gpu)
+        elif self.collab == "ours":
+            self.base_model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype)
+            peft_config = PeftConfig.from_pretrained(rm)
+            self.RM = PeftModel.from_pretrained(self.base_model, rm).to(rm_gpu)
+        elif self.collab == "router":
+            self.base_model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype)
+            peft_config = PeftConfig.from_pretrained(rm)
+            self.RM = PeftModel.from_pretrained(self.base_model, rm).to(rm_gpu)
+            self.base_router = Router.from_pretrained(base_model, torch_dtype=torch_dtype)
+            #peft_config = PeftConfig.from_pretrained()
+            self.router = PeftModel.from_pretrained(self.base_router, router_path).to(llm_gpu_1)
+            self.router = self.router.merge_and_unload() ## This makes the self.router has the type Router.
+            print(type(self.router))
         elif self.collab == "args":
-            self.RM = AutoModelForSequenceClassification.from_pretrained("argsearch/llama-7b-sft-float32",num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
+            self.RM = AutoModelForSequenceClassification.from_pretrained(rm,num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
         #self.RM = AutoModelForCausalLM.from_pretrained(rm, torch_dtype=torch_dtype).to(rm_gpu)
-        self.reward_tokenizer = AutoTokenizer.from_pretrained(base_model, padding_side="left")
+        self.reward_tokenizer = AutoTokenizer.from_pretrained(llama_base_model, padding_side="left")
         self.reward_tokenizer.pad_token = self.reward_tokenizer.eos_token
+        self.RM.config.pad_token_id = self.RM.config.eos_token_id
         self.RM.eval()
     
     def get_input_ids(self, prompt: str) -> torch.Tensor:
@@ -81,23 +102,7 @@ class ARGS:
     def tokens_to_text(self, tokens: torch.Tensor) -> List[str]:
         return self.tokenizer1.batch_decode(tokens, skip_special_tokens=True)
 
-    def colored_text(self, tokens: torch.Tensor, token_index: List[int]) -> List[str]:
-        colored_text = ""
-        print(tokens.shape)
-        print(len(token_index))
-        for i in range(len(token_index)):
-            idx = token_index[i]
-            print("tokens[i]:", tokens[0][i], "i:", i)
-            new_tokens = tokens[0][i].unsqueeze(0)
-            print("newtokens:", new_tokens)
-            t = self.tokens_to_text(new_tokens)
-            if idx == 0:
-                colored_text += "*(" + "".join(t) + ")*" + " "
-            elif idx == 1:
-                colored_text += "".join(t) + " "  # 红色
-            else:
-                colored_text += "".join(t) + " "  # 红色
-        return colored_text
+    
     
     def generate_step(self, LLM, mout, input_ids, prompt_tokens, tokenizer, pre_screen_beam_width=40, weight=0., max_val=1, method="greedy", temperature=0.7, rm_cached=None, debug=True):
         start_time = time.time()
@@ -157,9 +162,10 @@ class ARGS:
                  texts_tokens[key] = value.to(self.rm_gpu)
         outputs = self.RM(**texts_tokens)
         rm_out = outputs
+        #print("logits:", rm_out.logits.shape)
         
 
-        rewards = rm_out.logits.flatten().to(self.llm_gpu_1)
+        rewards = rm_out.logits[:,0].flatten().to(self.llm_gpu_1)
         
         del rm_out
         #print("rewards.shape, prescreen_logits.shape:", rewards.shape, prescreen_logits.shape)
@@ -182,7 +188,7 @@ class ARGS:
         
         #print("new_scores[top_k_ids].shape:, ", new_scores[top_k_ids].shape)
         end_time = time.time()
-        #print(f"Time:{end_time - start_time} secs")
+        print(f"Time:{end_time - start_time} secs")
         return flat_trme[top_k_ids], new_scores[top_k_ids], 1
     
     def generate_step_args(self, LLM, mout, input_ids, prompt_tokens, tokenizer, pre_screen_beam_width=40, weight=0., max_val=1, method="greedy", temperature=0.7, rm_cached=None, debug=True):
@@ -315,7 +321,7 @@ class ARGS:
         del rm_out
         #print("rewards:", rewards.shape)
         #print("prescreen_logits:", prescreen_logits.flatten().shape)
-        print("rewards, prescreen_logits", rewards, prescreen_logits.flatten())
+        #print("rewards, prescreen_logits", rewards, prescreen_logits.flatten())
         new_scores = rewards + prescreen_logits.flatten()
         
         #new_scores = rewards + prescreen_logits.flatten()
@@ -377,10 +383,16 @@ class ARGS:
             max_val = 5
 
             #call llm1
-            
+
+            router_output, router_scores = self.router(**self.router.prepare_inputs_for_generation(input_ids = tokens, attention_mask=create_attention_mask(tokens.shape[1], tokens.shape[0]).to("cuda:0")))
+            #print("shape:", router_scores.shape)
+            router_scores = router_scores.squeeze()
+            router_scores = router_scores[-1]
+            #print("router_scores:", router_scores)
             tokens1, rewards1, cached1, rm_cached1 = self.multiagent_generate(self.LLM1, self.tokenizer1, tokens, prompt_llm1, cached1, max_val, topk=topk, max_new_token=128, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached1)
             #print("tokens1:", tokens1)
             #call llm2
+            
             tokens2, rewards2, cached2, rm_cached2 = self.multiagent_generate(self.LLM2, self.tokenizer2, tokens, prompt_llm2, cached2, max_val,  topk=topk, max_new_token=128, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached2)
             
             #Withou threholding
@@ -389,6 +401,13 @@ class ARGS:
             if single_agent == True:
                 tokens = tokens1
                 model_index.append(0)
+            elif self.collab == "router":
+                if router_scores[0] > router_scores[1]:
+                    tokens = tokens1
+                    model_index.append(0)
+                else:
+                    tokens = tokens2
+                    model_index.append(1)
             elif rewards1.item() > rewards2.item() + thres:
                 tokens = tokens1
                 model_index.append(0)
@@ -433,7 +452,7 @@ class ARGS:
             #print("collab_generate:", collab)
             if self.collab == "collab":
                 tokens, rewards, rm_cached = self.generate_step(LLM=LLM, mout= mout, input_ids = final_tokens, prompt_tokens = prompt_tokens, tokenizer = tokenizer, pre_screen_beam_width = topk, weight = weight, max_val = max_val, method = method, temperature = temperature, rm_cached = rm_cached, debug = debug)
-            elif self.collab == "ours":
+            elif self.collab == "ours" or self.collab == "router":
                 tokens, rewards, rm_cached = self.generate_step_single(LLM=LLM, mout= mout, input_ids = final_tokens, prompt_tokens=prompt_tokens,  tokenizer = tokenizer, pre_screen_beam_width = topk, weight = weight, max_val = max_val, method = method, temperature = temperature, rm_cached = rm_cached, debug = debug)
             elif self.collab == "args":
                 tokens, rewards, rm_cached = self.generate_step_args(LLM=LLM, mout= mout, input_ids = final_tokens, prompt_tokens=prompt_tokens,  tokenizer = tokenizer, pre_screen_beam_width = topk, weight = weight, max_val = max_val, method = method, temperature = temperature, rm_cached = rm_cached, debug = debug)
