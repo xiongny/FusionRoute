@@ -1,10 +1,11 @@
-from datasets import load_dataset
+from datasets import load_dataset, load_from_disk
 import argparse
 import json
 from pathlib import Path
 from tqdm import tqdm
 from transfer_ma import ARGS
 import time
+import random
 import pickle
 import torch
 import numpy as np
@@ -22,10 +23,15 @@ parser.add_argument("--run_percent", type=float, default=100.)
 parser.add_argument("--rm_model", type=str)
 parser.add_argument("--llm1", type=str)
 parser.add_argument("--llm2", type=str)
-parser.add_argument("--max_new_token", type=int, default=128)
+parser.add_argument("--llm3", type=str)
+parser.add_argument("--llm4", type=str)
+parser.add_argument("--max_new_token", type=int, default=400)
+parser.add_argument("--idx", type=int, default=-1)
 
 parser.add_argument("--llm_gpu_1", type=str, default="cuda:0")
 parser.add_argument("--llm_gpu_2", type=str, default="cuda:0")
+parser.add_argument("--llm_gpu_3", type=str, default="cuda:1")
+parser.add_argument("--llm_gpu_4", type=str, default="cuda:1")
 parser.add_argument("--rm_gpu", type=str, default="cuda:1")
 parser.add_argument("--recover", action='store_true', default = False)
 
@@ -35,11 +41,17 @@ parser.add_argument("--out_file", type=str)
 parser.add_argument("--task_type", default = "direct", type=str)
 parser.add_argument("--collab", default = False, type=str)
 parser.add_argument("--base_model", default="TBD", type=str)
+parser.add_argument("--router_base_model", default="TBD", type=str)
 parser.add_argument("--tokenizer_base_model", default="TBD", type=str)
 parser.add_argument("--sw_path", default="TBD", type=str)
 parser.add_argument("--router_path", default="TBD", type=str)
+parser.add_argument("--number", default=2, type=int)
+parser.add_argument("--expname", default="Ultrafeedback", type=str)
+parser.add_argument("--chunk", default=0, type=int)
 
 args = parser.parse_args()
+chunk = args.chunk
+idx = args.idx
 
 print(f"{args=}")
 
@@ -87,40 +99,66 @@ print(f"[INFO]: Loaded {len(run_configs)} run configs.")
 print(f"[DEBUG]: {run_configs=}")
     
 print(f"[INFO]: Loading dataset ({args.dataset=}, {args.split=})")
-test_ds = load_dataset(args.dataset, split=args.split)
+print(f"[INFO]: Out_file: ({args.out_file=})")
+
 
 
 if args.dataset == "Dahoas/full-hh-rlhf":
     # FOR HHRLHF
+    test_ds = load_dataset(args.dataset, split=args.split)
     test_ds = test_ds["prompt"]
 
 elif args.dataset == "openbmb/UltraFeedback":
     print("Running openbmb/UltraFeedback")
+    test_ds = load_dataset(args.dataset, split=args.split)
     test_ds = test_ds["instruction"]
 
 
 elif args.dataset == "berkeley-nest/Nectar":
     print("Running berkeley-nest/Nectar")
+    test_ds = load_dataset(args.dataset, split=args.split)
     test_ds = test_ds["prompt"]
 
+elif args.dataset == "ultrafeedback":
+    print("Running HuggingFaceH4/ultrafeedback_binarized")
+    test_ds = load_dataset("HuggingFaceH4/ultrafeedback_binarized", split=args.split)
+    
+    test_ds = test_ds.filter(lambda example: len(example["prompt"]) <= 512)
+    test_ds = test_ds["prompt"]
+    test_ds = ["\n\nUser: " + p + "\n\nAssistant: " for p in test_ds]
 
 elif args.dataset == "openai/webgpt_comparisons":
     print("Running webgpt_comparisons")
+    test_ds = load_dataset(args.dataset, split=args.split)
     test_ds = test_ds["question"]
+
+elif args.dataset == "mix":
+    print("Running mixed_dataset3")
+    test_ds = load_from_disk("/fsx/nuoyax/dataset/mixed_dataset3")
+    test_ds = test_ds[args.split]
+    filtered_ds = test_ds.filter(lambda example: len(example["prompt"]) <= 512)
+    test_ds = filtered_ds["prompt"]
     
+
 
 
 end_idx = int(len(test_ds) * (args.run_percent/100.))
 print(f"[INFO]: {end_idx=}, {len(test_ds)=}")
 
-truncated_ds = test_ds[0:end_idx]
-
+#truncated_ds = test_ds[0:end_idx]
+random.seed(42)
+random.shuffle(test_ds)
+truncated_ds = test_ds[chunk * end_idx:(chunk+1) * end_idx]
+#random.seed(42)
+#truncated_ds = random.sample(test_ds, end_idx)
 
 print(f"{len(truncated_ds)=}")
 
 print(f"[INFO]: Loading models ({args.llm1=}, {args.llm2=} {args.rm_model=})")
 print("collab:", args.collab)
-search = ARGS(llm1=args.llm1, llm2 = args.llm2, rm=args.rm_model, base_model=args.base_model, llama_base_model=args.toknizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_1=args.llm_gpu_1, llm_gpu_2=args.llm_gpu_2, collab=args.collab, rm_gpu=args.rm_gpu)
+llm_list = [args.llm1, args.llm2, args.llm3, args.llm4]
+llm_gpu_list = [args.llm_gpu_1, args.llm_gpu_2, args.llm_gpu_3, args.llm_gpu_4]
+search = ARGS(idx=idx, llm_list=llm_list, rm=args.rm_model, number=args.number, expname = args.expname, base_model=args.base_model, router_base_model=args.router_base_model, llama_base_model=args.tokenizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_list=llm_gpu_list, collab=args.collab, rm_gpu=args.rm_gpu)
 print(f"[INFO]: Done")
 
 def runprompt(prompt: str, prompt_llm1:str, prompt_llm2:str, rm_weight=0., topk=5, new_token=24, mode="p_sigmoid_mixing", sample_temp=None, llm_dev:str="cuda:0") -> str:
@@ -133,13 +171,13 @@ def runprompt(prompt: str, prompt_llm1:str, prompt_llm2:str, rm_weight=0., topk=
     tokens_text = search.tokens_to_text(tokens)[0]
     #tokens_next = search.colored_text(tokens, model_index)
     
-    for i in range(len(model_index)):
-        if model_index[i] == 0:
-            temp_token = tokens[0][i].unsqueeze(0)
-            #print("token_model_0, index:", search.tokens_to_text(temp_token), i)
-        elif model_index[i] == 1:
-            temp_token = tokens[0][i].unsqueeze(0)
-            #print("token_model_1, index:", search.tokens_to_text(temp_token), i)
+    # for i in range(len(model_index)):
+    #     if model_index[i] == 0:
+    #         temp_token = tokens[0][i].unsqueeze(0)
+    #         #print("token_model_0, index:", search.tokens_to_text(temp_token), i)
+    #     elif model_index[i] == 1:
+    #         temp_token = tokens[0][i].unsqueeze(0)
+    #         #print("token_model_1, index:", search.tokens_to_text(temp_token), i)
     del tokens
     tokens_text_np = tokens_text.removeprefix(prompt)
     return tokens_text_np, raw_tokens, scores, model_index
@@ -176,10 +214,10 @@ for config_num, run_config in enumerate(run_configs):
         res, tokens, scores, model_index = runprompt(current_prompt + '\n', ' ', ' ', float(run_config["rm_weight"]), run_config["topk"], args.max_new_token, run_config["mode"], run_config["sample_temp"], llm_dev=args.llm_gpu_1)
         #print(len(model_index), len(tokens))
         
-        zero_indices = [i for i, x in enumerate(model_index) if x == 0]
-        token_0 = []
-        for idx in zero_indices:
-            token_0.append(tokens[idx])
+        # zero_indices = [i for i, x in enumerate(model_index) if x == 0]
+        # token_0 = []
+        # for idx in zero_indices:tiefhtgbfebftgliibkhiuehbfuchjedcudccntcbjlttffjelbrutbdkdrjlrhr
+        #     token_0.append(tokens[idx])
         
         score_overall.append(scores)
         if tokens == None:

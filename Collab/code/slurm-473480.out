@@ -1,0 +1,19 @@
+Warning: Directory /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/ already exists. Overwriting...
+Output dir: /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/
+output_path: /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/
+args=Namespace(dataset='perfectblend', split='test_prefs', run_percent=200.0, rm_model='Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback', llm1='MergeBench/Llama-3.1-8B_math', llm2='MergeBench/Llama-3.1-8B_coding', llm3='meta-llama/Llama-3.1-8B-Instruct', max_new_token=400, idx=-1, llm_gpu_1='cuda:0', llm_gpu_2='cuda:1', llm_gpu_3='cuda:2', need_lora=1, rm_gpu='cuda:2', recover=False, config='example.config', out_file='result/sft', output_path='/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/', task_type='direct', collab='router_weight', base_model='meta-llama/Llama-3.1-8B-Instruct', router_base_model='meta-llama/Llama-3.1-8B-Instruct', tokenizer_base_model='meta-llama/Llama-3.1-8B-Instruct', sw_path='/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt', router_path='/fsx/nuoyax/checkpoints/ultrafeedback/router-llama2-30b/onlyscoreloss/30b-arm-mix-epoch_5-beta_0.05-lr_1e-3-bs_32/final_checkpoint', number=1, expname='perfectblend', chunk=0)
+[INFO]: Loaded 1 run configs.
+[DEBUG]: run_configs=[{'rm_weight': 1.0, 'topk': 1, 'mode': 'greedy', 'sample_temp': None}]
+[INFO]: Loading dataset (args.dataset='perfectblend', args.split='test_prefs')
+[INFO]: Out_file: (args.out_file='result/sft')
+Running PerfectBlend dataset
+[INFO]: end_idx=1000, len(test_ds)=500
+len(truncated_ds)=500
+[INFO]: Loading models (args.llm1='MergeBench/Llama-3.1-8B_math', args.llm2='MergeBench/Llama-3.1-8B_coding' args.rm_model='Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback')
+collab: router_weight
+llm_list: ['MergeBench/Llama-3.1-8B_math', 'MergeBench/Llama-3.1-8B_coding', 'meta-llama/Llama-3.1-8B-Instruct']
+Loading LLM...
+llm1: MergeBench/Llama-3.1-8B_math
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 49.68it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 51.52it/s]
+slurmstepd: error: *** JOB 473480 ON a100-st2-p4de24xlarge-73 CANCELLED AT 2025-08-10T17:20:59 ***

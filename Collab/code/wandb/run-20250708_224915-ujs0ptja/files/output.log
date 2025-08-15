@@ -1,0 +1,10 @@
+Training........
+epoch 0, batch 0
+0it [00:00, ?it/s]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/ppo.py", line 180, in <module>
+    query_tensors = batch["input_ids"]
+TypeError: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/ppo.py", line 180, in <module>
+    query_tensors = batch["input_ids"]
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,2 @@
+Output dir: /fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_sftlinear_mergebench/
+slurmstepd: error: *** JOB 473716 ON a100-st2-p4de24xlarge-0 CANCELLED AT 2025-08-11T19:12:12 ***

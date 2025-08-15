@@ -1,0 +1,77 @@
+Warning: Directory /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-baseinstruct/ already exists. Overwriting...
+Output dir: /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-baseinstruct/
+output_path: /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-baseinstruct/
+args=Namespace(dataset='perfectblend', split='test_prefs', run_percent=200.0, rm_model='Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback', llm1='MergeBench/Llama-3.1-8B_math', llm2='MergeBench/Llama-3.1-8B_coding', llm3='MergeBench/Llama-3.1-8B_instruction', max_new_token=400, idx=-1, llm_gpu_1='cuda:0', llm_gpu_2='cuda:1', llm_gpu_3='cuda:2', rm_gpu='cuda:2', recover=False, config='example.config', out_file='result/sft', output_path='/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-baseinstruct/', task_type='direct', collab='router_weight', base_model='meta-llama/Llama-3.1-8B-Instruct', router_base_model='MergeBench/Llama3.1-8B_instruction', tokenizer_base_model='meta-llama/Llama-3.1-8B-Instruct', sw_path='/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt', router_path='/fsx/nuoyax/checkpoints/ultrafeedback/router-llama2-30b/onlyscoreloss/30b-arm-mix-epoch_5-beta_0.05-lr_1e-3-bs_32/final_checkpoint', number=1, expname='perfectblend', chunk=0)
+[INFO]: Loaded 1 run configs.
+[DEBUG]: run_configs=[{'rm_weight': 1.0, 'topk': 1, 'mode': 'greedy', 'sample_temp': None}]
+[INFO]: Loading dataset (args.dataset='perfectblend', args.split='test_prefs')
+[INFO]: Out_file: (args.out_file='result/sft')
+Running PerfectBlend dataset
+[INFO]: end_idx=1000, len(test_ds)=500
+len(truncated_ds)=500
+[INFO]: Loading models (args.llm1='MergeBench/Llama-3.1-8B_math', args.llm2='MergeBench/Llama-3.1-8B_coding' args.rm_model='Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback')
+collab: router_weight
+llm_list: ['MergeBench/Llama-3.1-8B_math', 'MergeBench/Llama-3.1-8B_coding', 'MergeBench/Llama-3.1-8B_instruction']
+Loading LLM...
+llm1: MergeBench/Llama-3.1-8B_math
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.92it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.76it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.66it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.22it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.92it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.69it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.68it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.23it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.16it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.81it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.85it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.46it/s]
+Eval...
+Loading Tokenizer...
+Loading RM...
+Traceback (most recent call last):
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_http.py", line 409, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://huggingface.co/MergeBench/Llama3.1-8B_instruction/resolve/main/config.json
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 470, in cached_files
+    hf_hub_download(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 1008, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 1115, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 1645, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 1533, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 1450, in get_hf_file_metadata
+    r = _request_wrapper(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 286, in _request_wrapper
+    response = _request_wrapper(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/file_download.py", line 310, in _request_wrapper
+    hf_raise_for_status(response)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_http.py", line 459, in hf_raise_for_status
+    raise _format(RepositoryNotFoundError, message, response) from e
+huggingface_hub.errors.RepositoryNotFoundError: 404 Client Error. (Request ID: Root=1-68914b6c-236bfe401a4ccd253a4eaea5;30617b33-4742-4920-9042-38787f04470f)
+
+Repository Not Found for url: https://huggingface.co/MergeBench/Llama3.1-8B_instruction/resolve/main/config.json.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/train_sft_llama3.py", line 415, in <module>
+    search = ARGS(idx=idx, llm_list=llm_list, rm=args.rm_model, number=args.number, expname = args.expname, base_model=args.base_model, router_base_model=args.router_base_model, llama_base_model=args.tokenizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_list=llm_gpu_list, collab=args.collab, rm_gpu=args.rm_gpu)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/transfer_ma_llama3_train.py", line 135, in __init__
+    self.router = Router.from_pretrained(self.router_base_model, n=3, torch_dtype=torch_dtype).to("cuda:3")
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/modeling_utils.py", line 311, in _wrapper
+    return func(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/modeling_utils.py", line 4473, in from_pretrained
+    resolved_config_file = cached_file(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 312, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 502, in cached_files
+    raise OSError(
+OSError: MergeBench/Llama3.1-8B_instruction is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `huggingface-cli login` or by passing `token=<your_token>`

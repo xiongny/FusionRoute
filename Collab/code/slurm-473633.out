@@ -1,0 +1,53 @@
+args=Namespace(dataset='perfectblend', split='test_prefs', run_percent=200.0, rm_model='Skywork/Skywork-Reward-V2-Llama-3.1-8B', llm1='MergeBench/Llama-3.1-8B_math', llm2='MergeBench/Llama-3.1-8B_coding', llm3='meta-llama/Llama-3.1-8B-Instruct', max_new_token=400, idx=-1, llm_gpu_1='cuda:0', llm_gpu_2='cuda:0', llm_gpu_3='cuda:1', rm_gpu='cuda:1', recover=False, config='example.config', out_file='result/base/router_combine_new', task_type='direct', collab='router', base_model='meta-llama/Llama-3.1-8B-Instruct', router_base_model='meta-llama/Llama-3.1-8B-Instruct', tokenizer_base_model='meta-llama/Llama-3.1-8B-Instruct', sw_path='/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt', router_path='/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/final_checkpoint', number=1, expname='router_combine', chunk=0)
+[INFO]: Loaded 1 run configs.
+[DEBUG]: run_configs=[{'rm_weight': 1.0, 'topk': 1, 'mode': 'greedy', 'sample_temp': None}]
+[INFO]: Loading dataset (args.dataset='perfectblend', args.split='test_prefs')
+[INFO]: Out_file: (args.out_file='result/base/router_combine_new')
+Running perfectblend
+len(truncated_ds)=200
+[INFO]: Loading models (args.llm1='MergeBench/Llama-3.1-8B_math', args.llm2='MergeBench/Llama-3.1-8B_coding' args.rm_model='Skywork/Skywork-Reward-V2-Llama-3.1-8B')
+collab: router
+llm_list: ['MergeBench/Llama-3.1-8B_math', 'MergeBench/Llama-3.1-8B_coding', 'meta-llama/Llama-3.1-8B-Instruct']
+Loading LLM...
+llm1: MergeBench/Llama-3.1-8B_math
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  3.22it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  3.78it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.87it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.75it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00, 22.15it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 26.80it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 14.33it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 22.81it/s]
+Eval...
+Loading Tokenizer...
+tokenizer1.eos_token_id: 128009 <|eot_id|>
+tokenizer1.eos_token_id: 128001 <|end_of_text|>
+Loading RM...
+Traceback (most recent call last):
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 470, in cached_files
+    hf_hub_download(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/final_checkpoint'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/run_llama3.py", line 184, in <module>
+    search = ARGS(idx=idx, llm_list=llm_list, rm=args.rm_model, number=args.number, expname = args.expname, base_model=args.base_model, router_base_model=args.router_base_model, llama_base_model=args.tokenizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_list=llm_gpu_list, collab=args.collab, rm_gpu=args.rm_gpu)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/transfer_ma_llama3.py", line 140, in __init__
+    self.router = Router.from_pretrained(router_path, n=3, torch_dtype=torch_dtype).to("cuda:2")
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/modeling_utils.py", line 311, in _wrapper
+    return func(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/modeling_utils.py", line 4473, in from_pretrained
+    resolved_config_file = cached_file(
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 312, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 522, in cached_files
+    resolved_files = [
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 523, in <listcomp>
+    _get_cache_file_to_return(path_or_repo_id, filename, cache_dir, revision) for filename in full_filenames
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/utils/hub.py", line 140, in _get_cache_file_to_return
+    resolved_file = try_to_load_from_cache(path_or_repo_id, full_filename, cache_dir=cache_dir, revision=revision)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-llama/router_new_basellama/final_checkpoint'. Use `repo_type` argument if needed.
