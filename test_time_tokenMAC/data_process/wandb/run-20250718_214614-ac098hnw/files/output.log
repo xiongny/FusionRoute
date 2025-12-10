@@ -1,0 +1,138 @@
+
+
+
+  0%|▏                                                                                | 11/5655 [00:05<36:52,  2.55it/s]
+
+
+  0%|▎                                                                                | 23/5655 [00:09<33:38,  2.79it/s]
+
+  0%|▍                                                                                | 28/5655 [00:11<36:56,  2.54it/s]
+
+
+
+  1%|▌                                                                                | 42/5655 [00:17<39:22,  2.38it/s]
+
+  1%|▋                                                                                | 47/5655 [00:19<36:34,  2.56it/s]
+  1%|▋                                                                                | 50/5655 [00:20<34:03,  2.74it/s]
+
+ 42%|███████████████████████████████████▎                                                | 8/19 [00:01<00:01,  7.14it/s]
+{'eval_runtime': 2.8673, 'eval_samples_per_second': 104.627, 'eval_steps_per_second': 6.626, 'epoch': 0.04}
+
+
+  1%|▊                                                                                | 59/5655 [00:29<43:27,  2.15it/s]
+  1%|▉                                                                                | 64/5655 [00:31<34:18,  2.72it/s]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 257, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3036, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router.py", line 77, in compute_loss
+    outputs, output_scores = model(**inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1523, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1359, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 30, in forward
+    outputs = super().forward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1196, in forward
+    outputs = self.model(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1016, in forward
+    layer_outputs = decoder_layer(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 739, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 645, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 207, in apply_rotary_pos_emb
+    k_embed = (k * cos) + (rotate_half(k) * sin)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 181, in rotate_half
+    return torch.cat((-x2, x1), dim=-1)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 257, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3036, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router.py", line 77, in compute_loss
+    outputs, output_scores = model(**inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1523, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1359, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 30, in forward
+    outputs = super().forward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1196, in forward
+    outputs = self.model(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1016, in forward
+    layer_outputs = decoder_layer(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 739, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 645, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 207, in apply_rotary_pos_emb
+    k_embed = (k * cos) + (rotate_half(k) * sin)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 181, in rotate_half
+    return torch.cat((-x2, x1), dim=-1)
+KeyboardInterrupt

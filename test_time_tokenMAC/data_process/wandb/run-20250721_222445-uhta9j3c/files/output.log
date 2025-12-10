@@ -1,0 +1,300 @@
+
+
+
+
+
+
+  0%|▏                                                                                        | 11/4080 [00:11<59:32,  1.14it/s]
+
+
+
+
+
+  0%|▍                                                                                      | 20/4080 [00:21<1:03:37,  1.06it/s]
+
+
+
+
+
+  1%|▋                                                                                      | 30/4080 [00:30<1:05:55,  1.02it/s]
+
+
+
+
+  1%|▊                                                                                      | 40/4080 [00:39<1:01:03,  1.10it/s]
+
+
+
+
+  1%|█                                                                                      | 50/4080 [00:48<1:01:34,  1.09it/s]
+ 21%|███████████████████▎                                                                        | 4/19 [00:00<00:02,  7.00it/s]
+
+
+ 79%|███████████████████████████████████████████████████████████████████████▊                   | 15/19 [00:02<00:00,  5.50it/s]
+{'eval_loss': 0.7501612305641174, 'eval_runtime': 3.5831, 'eval_samples_per_second': 83.726, 'eval_steps_per_second': 5.303, 'epoch': 0.06}
+
+
+
+
+
+  1%|█▎                                                                                     | 60/4080 [01:05<1:15:33,  1.13s/it]
+
+
+
+
+
+  2%|█▌                                                                                     | 71/4080 [01:15<1:00:16,  1.11it/s]
+
+
+
+
+  2%|█▋                                                                                       | 80/4080 [01:23<58:23,  1.14it/s]
+
+
+
+
+  2%|█▉                                                                                       | 90/4080 [01:31<57:50,  1.15it/s]
+
+
+
+
+  2%|██                                                                                    | 100/4080 [01:41<1:02:24,  1.06it/s]
+ 11%|█████████▋                                                                                  | 2/19 [00:00<00:01, 11.55it/s]
+
+
+ 68%|██████████████████████████████████████████████████████████████▎                            | 13/19 [00:02<00:01,  5.81it/s]
+{'eval_loss': 0.7456119656562805, 'eval_runtime': 3.3345, 'eval_samples_per_second': 89.969, 'eval_steps_per_second': 5.698, 'epoch': 0.12}
+
+
+
+
+
+  3%|██▎                                                                                   | 110/4080 [01:57<1:06:01,  1.00it/s]
+
+
+
+
+
+  3%|██▋                                                                                     | 122/4080 [02:08<59:40,  1.11it/s]
+
+
+
+
+  3%|██▊                                                                                     | 130/4080 [02:15<59:14,  1.11it/s]
+
+
+
+
+  3%|██▉                                                                                     | 139/4080 [02:23<58:53,  1.12it/s]
+
+
+
+
+  4%|███▏                                                                                    | 148/4080 [02:31<58:29,  1.12it/s]
+  4%|███▏                                                                                    | 150/4080 [02:33<58:27,  1.12it/s]
+
+ 74%|███████████████████████████████████████████████████████████████████                        | 14/19 [00:02<00:00,  5.73it/s]
+
+{'eval_loss': 0.7447127103805542, 'eval_runtime': 3.372, 'eval_samples_per_second': 88.969, 'eval_steps_per_second': 5.635, 'epoch': 0.18}
+
+
+
+
+  4%|███▎                                                                                  | 158/4080 [02:48<1:13:12,  1.12s/it]
+
+
+
+
+
+  4%|███▋                                                                                    | 169/4080 [02:58<58:00,  1.12it/s]
+
+
+
+
+  4%|███▊                                                                                    | 178/4080 [03:05<57:44,  1.13it/s]
+
+
+
+
+
+  5%|███▉                                                                                  | 189/4080 [03:16<1:04:03,  1.01it/s]
+
+
+
+
+  5%|████▎                                                                                   | 198/4080 [03:24<58:21,  1.11it/s]
+  5%|████▎                                                                                   | 200/4080 [03:25<56:10,  1.15it/s]
+
+ 74%|███████████████████████████████████████████████████████████████████                        | 14/19 [00:02<00:00,  5.78it/s]
+
+{'eval_loss': 0.7445927262306213, 'eval_runtime': 3.33, 'eval_samples_per_second': 90.089, 'eval_steps_per_second': 5.706, 'epoch': 0.24}
+
+
+
+
+  5%|████▍                                                                                 | 209/4080 [03:40<1:04:32,  1.00s/it]
+
+
+
+
+
+  5%|████▌                                                                                 | 219/4080 [03:49<1:06:55,  1.04s/it]
+
+
+
+
+  6%|████▉                                                                                   | 228/4080 [03:57<58:43,  1.09it/s]
+
+
+
+
+  6%|█████▏                                                                                  | 238/4080 [04:06<56:44,  1.13it/s]
+
+
+
+
+
+  6%|█████▎                                                                                  | 249/4080 [04:16<57:29,  1.11it/s]
+  6%|█████▍                                                                                  | 250/4080 [04:17<57:09,  1.12it/s]
+ 42%|██████████████████████████████████████▋                                                     | 8/19 [00:01<00:01,  6.02it/s]
+
+{'eval_loss': 0.7434804439544678, 'eval_runtime': 3.5271, 'eval_samples_per_second': 85.055, 'eval_steps_per_second': 5.387, 'epoch': 0.31}
+
+
+
+
+  6%|█████▍                                                                                | 259/4080 [04:32<1:03:00,  1.01it/s]
+
+
+
+
+  7%|█████▊                                                                                  | 268/4080 [04:40<56:31,  1.12it/s]
+
+
+
+
+  7%|█████▉                                                                                  | 277/4080 [04:48<57:00,  1.11it/s]
+
+
+
+
+
+  7%|██████▏                                                                                 | 288/4080 [04:58<58:23,  1.08it/s]
+
+
+  7%|██████▎                                                                                 | 294/4080 [05:03<56:00,  1.13it/s]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 257, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3036, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router.py", line 77, in compute_loss
+    outputs, output_scores = model(**inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1523, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1359, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 792, in convert_to_fp32
+    return recursively_apply(_convert_to_fp32, tensor, test_type=_is_fp16_bf16_tensor)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 107, in recursively_apply
+    return honor_type(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 81, in honor_type
+    return type(obj)(generator)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 110, in <genexpr>
+    recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 118, in recursively_apply
+    {
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 119, in <dictcomp>
+    k: recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 107, in recursively_apply
+    return honor_type(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 81, in honor_type
+    return type(obj)(generator)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 110, in <genexpr>
+    recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 107, in recursively_apply
+    return honor_type(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 81, in honor_type
+    return type(obj)(generator)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 110, in <genexpr>
+    recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 126, in recursively_apply
+    return func(data, *args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 784, in _convert_to_fp32
+    return tensor.float()
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 257, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3036, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router.py", line 77, in compute_loss
+    outputs, output_scores = model(**inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1523, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1359, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 792, in convert_to_fp32
+    return recursively_apply(_convert_to_fp32, tensor, test_type=_is_fp16_bf16_tensor)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 107, in recursively_apply
+    return honor_type(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 81, in honor_type
+    return type(obj)(generator)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 110, in <genexpr>
+    recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 118, in recursively_apply
+    {
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 119, in <dictcomp>
+    k: recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 107, in recursively_apply
+    return honor_type(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 81, in honor_type
+    return type(obj)(generator)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 110, in <genexpr>
+    recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 107, in recursively_apply
+    return honor_type(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 81, in honor_type
+    return type(obj)(generator)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 110, in <genexpr>
+    recursively_apply(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 126, in recursively_apply
+    return func(data, *args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 784, in _convert_to_fp32
+    return tensor.float()
+KeyboardInterrupt

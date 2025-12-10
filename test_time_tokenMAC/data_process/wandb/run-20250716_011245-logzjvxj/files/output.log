@@ -1,0 +1,74 @@
+  0%|                                                                                       | 0/315 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 759, in convert_to_tensors
+    tensor = as_tensor(value)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 721, in as_tensor
+    return torch.tensor(value)
+ValueError: too many dimensions 'str'
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_arm_llama.py", line 628, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2085, in _inner_training_loop
+    for step, inputs in enumerate(epoch_iterator):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/data_loader.py", line 452, in __iter__
+    current_batch = next(dataloader_iter)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+    data = self._next_data()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 675, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    return self.collate_fn(data)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/data/data_collator.py", line 45, in __call__
+    return self.torch_call(features)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/data/data_collator.py", line 761, in torch_call
+    batch = pad_without_fast_tokenizer_warning(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/data/data_collator.py", line 66, in pad_without_fast_tokenizer_warning
+    padded = tokenizer.pad(*pad_args, **pad_kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3369, in pad
+    return BatchEncoding(batch_outputs, tensor_type=return_tensors)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 224, in __init__
+    self.convert_to_tensors(tensor_type=tensor_type, prepend_batch_axis=prepend_batch_axis)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 775, in convert_to_tensors
+    raise ValueError(
+ValueError: Unable to create tensor, you should probably activate truncation and/or padding with 'padding=True' 'truncation=True' to have batched tensors with the same length. Perhaps your features (`prompt` in this case) have excessive nesting (inputs type `list` where type `int` is expected).
+Traceback (most recent call last):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 759, in convert_to_tensors
+    tensor = as_tensor(value)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 721, in as_tensor
+    return torch.tensor(value)
+ValueError: too many dimensions 'str'
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_arm_llama.py", line 628, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2085, in _inner_training_loop
+    for step, inputs in enumerate(epoch_iterator):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/data_loader.py", line 452, in __iter__
+    current_batch = next(dataloader_iter)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+    data = self._next_data()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 675, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    return self.collate_fn(data)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/data/data_collator.py", line 45, in __call__
+    return self.torch_call(features)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/data/data_collator.py", line 761, in torch_call
+    batch = pad_without_fast_tokenizer_warning(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/data/data_collator.py", line 66, in pad_without_fast_tokenizer_warning
+    padded = tokenizer.pad(*pad_args, **pad_kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3369, in pad
+    return BatchEncoding(batch_outputs, tensor_type=return_tensors)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 224, in __init__
+    self.convert_to_tensors(tensor_type=tensor_type, prepend_batch_axis=prepend_batch_axis)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 775, in convert_to_tensors
+    raise ValueError(
+ValueError: Unable to create tensor, you should probably activate truncation and/or padding with 'padding=True' 'truncation=True' to have batched tensors with the same length. Perhaps your features (`prompt` in this case) have excessive nesting (inputs type `list` where type `int` is expected).

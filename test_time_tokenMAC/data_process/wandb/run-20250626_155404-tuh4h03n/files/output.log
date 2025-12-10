@@ -1,0 +1,131 @@
+
+
+
+
+
+
+
+
+
+
+  0%|▎                                                                            | 10/2192 [00:23<1:13:20,  2.02s/it]
+
+
+
+
+
+
+
+
+
+  1%|▋                                                                            | 19/2192 [00:42<1:12:44,  2.01s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|█                                                                            | 29/2192 [01:03<1:16:14,  2.11s/it]
+
+
+
+
+
+
+
+
+
+
+  2%|█▎                                                                           | 39/2192 [01:23<1:12:12,  2.01s/it]
+
+
+
+
+
+
+
+
+
+
+  2%|█▊                                                                           | 50/2192 [01:45<1:12:17,  2.02s/it]
+ 44%|████████████████████████████████████▉                                              | 4/9 [00:00<00:00,  6.89it/s]
+{'loss': 0.9307, 'grad_norm': 0.148537740111351, 'learning_rate': 0.00025, 'epoch': 0.02}
+
+
+
+
+
+
+
+
+
+
+
+  3%|██                                                                           | 60/2192 [02:07<1:13:47,  2.08s/it]
+
+
+
+
+
+
+
+
+
+  3%|██▍                                                                          | 69/2192 [02:25<1:09:04,  1.95s/it]
+
+
+
+
+
+
+
+
+
+
+
+  4%|██▊                                                                          | 80/2192 [02:47<1:09:23,  1.97s/it]
+
+
+
+
+
+  4%|██▉                                                                          | 85/2192 [02:57<1:09:24,  1.98s/it]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 237, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3045, in training_step
+    self.accelerator.backward(loss)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/accelerator.py", line 2013, in backward
+    loss.backward(**kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/_tensor.py", line 522, in backward
+    torch.autograd.backward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/autograd/__init__.py", line 266, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 237, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3045, in training_step
+    self.accelerator.backward(loss)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/accelerator.py", line 2013, in backward
+    loss.backward(**kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/_tensor.py", line 522, in backward
+    torch.autograd.backward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/autograd/__init__.py", line 266, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt

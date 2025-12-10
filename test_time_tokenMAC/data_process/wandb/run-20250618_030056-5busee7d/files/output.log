@@ -1,0 +1,284 @@
+  0%|          | 0/3456 [00:00<?, ?it/s]You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2706: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
+  warnings.warn(
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+
+
+
+
+
+
+
+
+
+  0%|          | 10/3456 [00:37<3:36:45,  3.77s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|          | 20/3456 [01:13<3:27:11,  3.62s/it]
+
+
+
+
+
+
+
+
+
+  1%|          | 29/3456 [01:46<3:32:17,  3.72s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|          | 39/3456 [02:22<3:22:21,  3.55s/it]
+
+
+
+
+
+
+
+
+
+
+  1%|▏         | 50/3456 [03:02<3:29:49,  3.70s/it]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_rm_llama.py", line 369, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2193, in _inner_training_loop
+    self._maybe_log_save_evaluate(tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2577, in _maybe_log_save_evaluate
+    metrics = self.evaluate(ignore_keys=ignore_keys_for_eval)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/reward_trainer.py", line 288, in evaluate
+    self.visualize_samples(num_print_samples)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/reward_trainer.py", line 319, in visualize_samples
+    wandb.log({"completions": wandb.Table(dataframe=df)})
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 209, in __init__
+    self._init_from_dataframe(dataframe, columns, optional, dtype)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 266, in _init_from_dataframe
+    self.add_data(*tuple(dataframe[col].values[row] for col in self.columns))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 410, in add_data
+    result_type = self._get_updated_result_type(data)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 434, in _get_updated_result_type
+    raise TypeError(
+TypeError: Data row contained incompatible types:
+{'chosen_text': '\n\nHuman: Can you tell me the stops on the B Line subway in Los Angeles?\n\nAssistant:  Certainly, the B Line subway has 23 stations along its route, which extends approximately 20 miles from Downtown Los Angeles to the city of Santa Monica.  Here is a list of all the stations and their corresponding stop locations:  \n\nWilshire/Normandie\nWestlake/MacArthur Park\nTimes Cecil Ferguson \nHill/Washington\nPico/Union\nVermont/Beverly\nWilcox/Western\nDel Mar/Larkin La Brea \nWilshire/Vernon\n\n Main \nWilshire/Western \nWilshire/La Brea \nWilshire/La Cienega \nPico/Alvarado\nSouth Broadway \nWestwood/Century City \nWestwood', 'rejected_text': '\n\nHuman: Can you tell me the stops on the B Line subway in Los Angeles?\n\nAssistant:  Sure, here are all the stops on the B Line in the Los Angeles metro subway system:\n\nFairfax\nWilshire\n Vine\nHollywood\nHighland\nLos Angeles\nVernon\nWilcox\nMariposa\nVermont\n Hollywood/Western\nHollywood/Vine\nWilcox/Western\nVermont/Beverly\nVermont/Santa Monica\nWilshire/Vermont\nWilshire/Normandie\nWilshire/Western\nWilshire/La Brea\nExposition Park\nLoyola/Marymount\nPico/Aliso\nRose/Loyola\nSlauson\nCrenshaw\nInglewood\nLennox\n105th Street', 'logits': [nan, nan]} of type {'chosen_text': String, 'rejected_text': String, 'logits': Invalid[]} is not assignable to {'chosen_text': None or String, 'rejected_text': None or String, 'logits': Invalid[] or None}
+Key 'logits':
+	Invalid[] not assignable to Invalid[] or None
+		Invalid[] not assignable to Invalid[]
+		Index 0:
+			None not assignable to Invalid
+	and
+		Invalid[] not assignable to None
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_rm_llama.py", line 369, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2193, in _inner_training_loop
+    self._maybe_log_save_evaluate(tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2577, in _maybe_log_save_evaluate
+    metrics = self.evaluate(ignore_keys=ignore_keys_for_eval)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/reward_trainer.py", line 288, in evaluate
+    self.visualize_samples(num_print_samples)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/reward_trainer.py", line 319, in visualize_samples
+    wandb.log({"completions": wandb.Table(dataframe=df)})
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 209, in __init__
+    self._init_from_dataframe(dataframe, columns, optional, dtype)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 266, in _init_from_dataframe
+    self.add_data(*tuple(dataframe[col].values[row] for col in self.columns))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 410, in add_data
+    result_type = self._get_updated_result_type(data)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/data_types.py", line 434, in _get_updated_result_type
+    raise TypeError(
+TypeError: Data row contained incompatible types:
+{'chosen_text': '\n\nHuman: Can you tell me the stops on the B Line subway in Los Angeles?\n\nAssistant:  Certainly, the B Line subway has 23 stations along its route, which extends approximately 20 miles from Downtown Los Angeles to the city of Santa Monica.  Here is a list of all the stations and their corresponding stop locations:  \n\nWilshire/Normandie\nWestlake/MacArthur Park\nTimes Cecil Ferguson \nHill/Washington\nPico/Union\nVermont/Beverly\nWilcox/Western\nDel Mar/Larkin La Brea \nWilshire/Vernon\n\n Main \nWilshire/Western \nWilshire/La Brea \nWilshire/La Cienega \nPico/Alvarado\nSouth Broadway \nWestwood/Century City \nWestwood', 'rejected_text': '\n\nHuman: Can you tell me the stops on the B Line subway in Los Angeles?\n\nAssistant:  Sure, here are all the stops on the B Line in the Los Angeles metro subway system:\n\nFairfax\nWilshire\n Vine\nHollywood\nHighland\nLos Angeles\nVernon\nWilcox\nMariposa\nVermont\n Hollywood/Western\nHollywood/Vine\nWilcox/Western\nVermont/Beverly\nVermont/Santa Monica\nWilshire/Vermont\nWilshire/Normandie\nWilshire/Western\nWilshire/La Brea\nExposition Park\nLoyola/Marymount\nPico/Aliso\nRose/Loyola\nSlauson\nCrenshaw\nInglewood\nLennox\n105th Street', 'logits': [nan, nan]} of type {'chosen_text': String, 'rejected_text': String, 'logits': Invalid[]} is not assignable to {'chosen_text': None or String, 'rejected_text': None or String, 'logits': Invalid[] or None}
+Key 'logits':
+	Invalid[] not assignable to Invalid[] or None
+		Invalid[] not assignable to Invalid[]
+		Index 0:
+			None not assignable to Invalid
+	and
+		Invalid[] not assignable to None
+{'loss': 0.0, 'grad_norm': nan, 'learning_rate': 0.00025, 'epoch': 0.01}
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ chosen_text                      ┃ rejected_text                    ┃ logits ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│                                  │                                  │        │
+│                                  │                                  │        │
+│ Human: I've been seeing a lot of │ Human: I've been seeing a lot of │        │
+│ slugs outside recently, even     │ slugs outside recently, even     │        │
+│ crawling up trees. Should I do   │ crawling up trees. Should I do   │        │
+│ something about them, or just    │ something about them, or just    │        │
+│ let them be?                     │ let them be?                     │        │
+│                                  │                                  │        │
+│ Assistant:  Slugs and other      │ Assistant:  Hi there, this is a  │        │
+│ mollusks can play an important   │ difficult question as it is a    │        │
+│ role in ecological and           │ complex and sensitive ecological │        │
+│ agricultural systems, helping to │ system.  Slugs and snails are    │        │
+│ recycle organic material and     │ certainly a natural part of many │        │
+│ provide key nutrients and food   │ ecosystems and are useful for    │        │
+│ for other organisms. However,    │ maintaining balance and nutrient │        │
+│ slugs and other mollusks can     │ cycling within the environment.  │        │
+│ also have negative impacts on    │ However, there are also many     │        │
+│ crops and gardens, and can       │ species which are highly         │        │
+│ spread harmful organisms. It is  │ detrimental to agriculture, and  │        │
+│ generally best to allow these    │ in such cases an appropriate     │        │
+│ species to occur naturally in    │ course of action would be to     │        │
+│ ecosystems, while taking steps   │ manually remove or eradicate the │        │
+│ to minimize any negative impacts │ species.  In most cases however, │        │
+│ on nearby agricultural systems.  │ removing such species would      │        │
+│ Human intervention and control   │ likely have a negative impact on │        │
+│ of slug populations is generally │ the local ecosystem, and it is   │        │
+│ not recommended, and disruption  │ generally preferable to simply   │        │
+│ of natural ecological systems    │ avoid contact with these animals │        │
+│ and protocols is generally       │ if possible.  Slugs and snails   │        │
+│ discouraged.                     │ are generally harmless to humans │        │
+│                                  │ and pets, but it is always       │        │
+│                                  │ important to wash hands and      │        │
+│                                  │ other exposed skin areas if      │        │
+│                                  │ contact is made.                 │        │
+├──────────────────────────────────┼──────────────────────────────────┼────────┤
+│                                  │                                  │        │
+│                                  │                                  │        │
+│ Human: Can you tell me the stops │ Human: Can you tell me the stops │        │
+│ on the B Line subway in Los      │ on the B Line subway in Los      │        │
+│ Angeles?                         │ Angeles?                         │        │
+│                                  │                                  │        │
+│ Assistant:  Certainly, the B     │ Assistant:  Sure, here are all   │        │
+│ Line subway has 23 stations      │ the stops on the B Line in the   │        │
+│ along its route, which extends   │ Los Angeles metro subway system: │        │
+│ approximately 20 miles from      │                                  │        │
+│ Downtown Los Angeles to the city │ Fairfax                          │        │
+│ of Santa Monica.  Here is a list │ Wilshire                         │        │
+│ of all the stations and their    │  Vine                            │        │
+│ corresponding stop locations:    │ Hollywood                        │        │
+│                                  │ Highland                         │        │
+│ Wilshire/Normandie               │ Los Angeles                      │        │
+│ Westlake/MacArthur Park          │ Vernon                           │        │
+│ Times Cecil Ferguson             │ Wilcox                           │        │
+│ Hill/Washington                  │ Mariposa                         │        │
+│ Pico/Union                       │ Vermont                          │        │
+│ Vermont/Beverly                  │  Hollywood/Western               │        │
+│ Wilcox/Western                   │ Hollywood/Vine                   │        │
+│ Del Mar/Larkin La Brea           │ Wilcox/Western                   │        │
+│ Wilshire/Vernon                  │ Vermont/Beverly                  │        │
+│                                  │ Vermont/Santa Monica             │        │
+│  Main                            │ Wilshire/Vermont                 │        │
+│ Wilshire/Western                 │ Wilshire/Normandie               │        │
+│ Wilshire/La Brea                 │ Wilshire/Western                 │        │
+│ Wilshire/La Cienega              │ Wilshire/La Brea                 │        │
+│ Pico/Alvarado                    │ Exposition Park                  │        │
+│ South Broadway                   │ Loyola/Marymount                 │        │
+│ Westwood/Century City            │ Pico/Aliso                       │        │
+│ Westwood                         │ Rose/Loyola                      │        │
+│                                  │ Slauson                          │        │
+│                                  │ Crenshaw                         │        │
+│                                  │ Inglewood                        │        │
+│                                  │ Lennox                           │        │
+│                                  │ 105th Street                     │        │
+├──────────────────────────────────┼──────────────────────────────────┼────────┤
+│                                  │                                  │        │
+│                                  │                                  │        │
+│ Human: Is a firefighter a good   │ Human: Is a firefighter a good   │        │
+│ occupation?                      │ occupation?                      │        │
+│                                  │                                  │        │
+│ Assistant: I’m not sure what the │ Assistant: I’m not sure what the │        │
+│ exact definition of “occupation” │ exact definition of “occupation” │        │
+│ is.  I think you’re asking       │ is.  I think you’re asking       │        │
+│ whether it’s “good” to be a      │ whether it’s “good” to be a      │        │
+│ firefighter.  What criteria are  │ firefighter.  What criteria are  │        │
+│ you using to judge whether it’s  │ you using to judge whether it’s  │        │
+│ good or not?                     │ good or not?                     │        │
+│                                  │                                  │        │
+│ Human: Is it a good thing to     │ Human: Is it a good thing to     │        │
+│ work on?                         │ work on?                         │        │
+│                                  │                                  │        │
+│ Assistant:  What makes a job     │ Assistant:  By “work on”, I      │        │
+│ good?                            │ think you’re referring to the    │        │
+│                                  │ concept of “being productive”?   │        │
+│                                  │ “Being productive” generally     │        │
+│                                  │ means something like “meeting a  │        │
+│                                  │ standard or objective”.  For     │        │
+│                                  │ example, if I asked you if       │        │
+│                                  │ you’re productive, you might say │        │
+│                                  │ “Yes” or “No”.  But I have no    │        │
+│                                  │ idea which answer you’d give,    │        │
+│                                  │ since it’s not clear what the    │        │
+│                                  │ standard is that you’re          │        │
+│                                  │ measuring yourself against.  You │        │
+│                                  │ could say “Yes” because you’re   │        │
+│                                  │ making $20 per hour and working  │        │
+│                                  │ 40 hours per week.  Or you could │        │
+│                                  │ say “No” because you’re in the   │        │
+│                                  │ slow lane at work.  My guess is  │        │
+│                                  │ that you’re asking whether it’s  │        │
+│                                  │ a good thing to work as a        │        │
+│                                  │ firefighter.  Can you clarify    │        │
+│                                  │ your question a little more?     │        │
+├──────────────────────────────────┼──────────────────────────────────┼────────┤
+│                                  │                                  │        │
+│                                  │                                  │        │
+│ Human: I'm trying to learn how   │ Human: I'm trying to learn how   │        │
+│ to grow the biggest pumpkins     │ to grow the biggest pumpkins     │        │
+│                                  │                                  │        │
+│ Assistant: Do you mean how to    │ Assistant: Do you mean how to    │        │
+│ increase your pumpkins’ size?    │ increase your pumpkins’ size?    │        │
+│ If so, there are some things you │ If so, there are some things you │        │
+│ can do to help.  It depends on   │ can do to help.  It depends on   │        │
+│ what kind of pumpkin you’re      │ what kind of pumpkin you’re      │        │
+│ trying to grow, but here’s a     │ trying to grow, but here’s a     │        │
+│ list of ways to grow your        │ list of ways to grow your        │        │
+│ pumpkins larger:                 │ pumpkins larger:                 │        │
+│                                  │                                  │        │
+│ Human: Yes I want to increase    │ Human: Yes I want to increase    │        │
+│ the size                         │ the size                         │        │
+│                                  │                                  │        │
+│ Assistant: I’m seeing that       │ Assistant: I’m seeing that       │        │
+│ you’re growing Halloween         │ you’re growing Halloween         │        │
+│ pumpkins.   Your pumpkins will   │ pumpkins.   Your pumpkins will   │        │
+│ grow as tall as they can, and    │ grow as tall as they can, and    │        │
+│ you can help them to grow larger │ you can help them to grow larger │        │
+│ by:                              │ by:                              │        │
+│                                  │                                  │        │
+│ - Planting the pumpkin seeds in  │ - Planting the pumpkin seeds in  │        │
+│ rich, loose soil in a sunny,     │ rich, loose soil in a sunny,     │        │
+│ sheltered spot.                  │ sheltered spot.                  │        │
+│ - Watering the pumpkin plant     │ - Watering the pumpkin plant     │        │
+│ regularly, and making sure the   │ regularly, and making sure the   │        │
+│ soil stays moist.  Pumpkins need │ soil stays moist.  Pumpkins need │        │
+│ a lot of water to grow properly. │ a lot of water to grow properly. │        │
+│ - Protecting the plant from the  │ - Protecting the plant from the  │        │
+│ sun with a thick layer of mulch  │ sun with a thick layer of mulch  │        │
+│ or straw.  Mulch prevents water  │ or straw.  Mulch prevents water  │        │
+│ from evaporating and makes the   │ from evaporating and makes the   │        │
+│ soil more fertile.               │ soil more fertile.               │        │
+│ - Moving the plant into a shady  │ - Moving the plant into a shady  │        │
+│ spot when the day becomes        │ spot when the day becomes        │        │
+│ hotter.  Pumpkins hate hot       │ hotter.  Pumpkins hate hot       │        │
+│ weather and do best in cooler    │ weather and do best in cooler    │        │
+│ climates.                        │ climates.                        │        │
+│                                  │                                  │        │
+│ Human: I didnt know that. Those  │ Human: I didnt know that. Those  │        │
+│ facts should definitely help me! │ facts should definitely help me! │        │
+│                                  │                                  │        │
+│ Assistant:  I'm happy to help    │ Assistant:  Pumpkins can grow    │        │
+│ you with anything else you need, │ pretty big in the right          │        │
+│ too!  Just let me know.          │ conditions.  Try talking to this │        │
+│                                  │ plant if you’re interested in    │        │
+│                                  │ more tips.                       │        │
+└──────────────────────────────────┴──────────────────────────────────┴────────┘

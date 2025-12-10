@@ -1,0 +1,509 @@
+
+
+
+
+
+  0%|                                                                                           | 5/5769 [00:24<7:32:35,  4.71s/it]
+
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  5.25it/s]
+{'eval_loss': 2.247351884841919, 'eval_runtime': 2.0495, 'eval_samples_per_second': 48.793, 'eval_steps_per_second': 4.391, 'epoch': 0.0}
+
+
+
+
+  0%|▏                                                                                         | 10/5769 [00:51<7:54:31,  4.94s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'loss': 2.3629, 'grad_norm': 0.5285239219665527, 'learning_rate': 5e-05, 'epoch': 0.01}
+{'eval_loss': 2.2167115211486816, 'eval_runtime': 1.9845, 'eval_samples_per_second': 50.391, 'eval_steps_per_second': 4.535, 'epoch': 0.01}
+
+
+
+
+  0%|▏                                                                                         | 15/5769 [01:19<7:54:02,  4.94s/it]
+
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  5.79it/s]
+{'eval_loss': 2.1258792877197266, 'eval_runtime': 1.9524, 'eval_samples_per_second': 51.219, 'eval_steps_per_second': 4.61, 'epoch': 0.01}
+
+
+
+
+  0%|▎                                                                                         | 20/5769 [01:46<8:05:39,  5.07s/it]
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  4.89it/s]
+
+{'loss': 2.2604, 'grad_norm': 0.9045990705490112, 'learning_rate': 0.0001, 'epoch': 0.01}
+{'eval_loss': 1.9692882299423218, 'eval_runtime': 2.0818, 'eval_samples_per_second': 48.035, 'eval_steps_per_second': 4.323, 'epoch': 0.01}
+
+
+
+
+  0%|▍                                                                                         | 25/5769 [02:14<8:05:20,  5.07s/it]
+ 89%|█████████████████████████████████████████████████████████████████████████████████████▎          | 8/9 [00:01<00:00,  4.77it/s]
+
+{'eval_loss': 1.854463815689087, 'eval_runtime': 2.0207, 'eval_samples_per_second': 49.488, 'eval_steps_per_second': 4.454, 'epoch': 0.01}
+
+
+
+
+  1%|▍                                                                                         | 30/5769 [02:41<8:10:01,  5.12s/it]
+ 22%|█████████████████████▎                                                                          | 2/9 [00:00<00:00,  8.94it/s]
+
+{'loss': 1.9375, 'grad_norm': 0.42139339447021484, 'learning_rate': 0.00015, 'epoch': 0.02}
+{'eval_loss': 1.8060765266418457, 'eval_runtime': 2.1337, 'eval_samples_per_second': 46.867, 'eval_steps_per_second': 4.218, 'epoch': 0.02}
+
+
+
+
+  1%|▌                                                                                         | 35/5769 [03:08<8:07:40,  5.10s/it]
+
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  5.22it/s]
+{'eval_loss': 1.7535470724105835, 'eval_runtime': 2.0858, 'eval_samples_per_second': 47.943, 'eval_steps_per_second': 4.315, 'epoch': 0.02}
+
+
+
+
+  1%|▌                                                                                         | 40/5769 [03:35<7:52:17,  4.95s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'loss': 1.7905, 'grad_norm': 0.39052829146385193, 'learning_rate': 0.0002, 'epoch': 0.02}
+{'eval_loss': 1.701094388961792, 'eval_runtime': 2.0872, 'eval_samples_per_second': 47.911, 'eval_steps_per_second': 4.312, 'epoch': 0.02}
+
+
+
+
+  1%|▋                                                                                         | 45/5769 [04:03<7:56:28,  4.99s/it]
+
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  5.92it/s]
+{'eval_loss': 1.6521790027618408, 'eval_runtime': 2.1159, 'eval_samples_per_second': 47.261, 'eval_steps_per_second': 4.253, 'epoch': 0.02}
+
+
+
+
+  1%|▊                                                                                         | 50/5769 [04:31<7:59:11,  5.03s/it]
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  5.40it/s]
+
+{'loss': 1.7101, 'grad_norm': 1.2180403470993042, 'learning_rate': 0.00025, 'epoch': 0.03}
+{'eval_loss': 1.6266684532165527, 'eval_runtime': 2.1363, 'eval_samples_per_second': 46.809, 'eval_steps_per_second': 4.213, 'epoch': 0.03}
+
+
+
+
+  1%|▊                                                                                         | 55/5769 [04:59<8:04:03,  5.08s/it]
+
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  5.14it/s]
+{'eval_loss': 1.613256812095642, 'eval_runtime': 2.172, 'eval_samples_per_second': 46.041, 'eval_steps_per_second': 4.144, 'epoch': 0.03}
+
+
+
+
+  1%|▉                                                                                         | 60/5769 [05:27<8:07:33,  5.12s/it]
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  5.51it/s]
+
+{'loss': 1.6148, 'grad_norm': 0.2769601345062256, 'learning_rate': 0.0003, 'epoch': 0.03}
+{'eval_loss': 1.6003071069717407, 'eval_runtime': 1.9752, 'eval_samples_per_second': 50.627, 'eval_steps_per_second': 4.556, 'epoch': 0.03}
+
+
+
+
+  1%|█                                                                                         | 65/5769 [05:54<7:59:35,  5.04s/it]
+
+ 78%|██████████████████████████████████████████████████████████████████████████▋                     | 7/9 [00:01<00:00,  4.29it/s]
+{'eval_loss': 1.5822945833206177, 'eval_runtime': 2.067, 'eval_samples_per_second': 48.38, 'eval_steps_per_second': 4.354, 'epoch': 0.03}
+
+
+
+
+  1%|█                                                                                         | 70/5769 [06:23<8:18:47,  5.25s/it]
+ 67%|████████████████████████████████████████████████████████████████                                | 6/9 [00:01<00:00,  4.64it/s]
+
+{'loss': 1.5879, 'grad_norm': 0.26957613229751587, 'learning_rate': 0.00035, 'epoch': 0.04}
+{'eval_loss': 1.567185401916504, 'eval_runtime': 2.1191, 'eval_samples_per_second': 47.19, 'eval_steps_per_second': 4.247, 'epoch': 0.04}
+
+
+
+
+  1%|█▏                                                                                        | 75/5769 [06:50<8:01:28,  5.07s/it]
+
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+{'eval_loss': 1.5603419542312622, 'eval_runtime': 2.172, 'eval_samples_per_second': 46.04, 'eval_steps_per_second': 4.144, 'epoch': 0.04}
+
+
+
+
+  1%|█▏                                                                                        | 80/5769 [07:18<8:00:45,  5.07s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'loss': 1.5436, 'grad_norm': 0.2872945964336395, 'learning_rate': 0.0004, 'epoch': 0.04}
+{'eval_loss': 1.5616182088851929, 'eval_runtime': 2.1568, 'eval_samples_per_second': 46.365, 'eval_steps_per_second': 4.173, 'epoch': 0.04}
+
+
+
+
+  1%|█▎                                                                                        | 85/5769 [07:45<7:51:58,  4.98s/it]
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:01<00:00,  4.63it/s]
+
+{'eval_loss': 1.549741268157959, 'eval_runtime': 2.202, 'eval_samples_per_second': 45.414, 'eval_steps_per_second': 4.087, 'epoch': 0.04}
+
+
+
+
+  2%|█▍                                                                                        | 90/5769 [08:13<7:52:28,  4.99s/it]
+ 78%|██████████████████████████████████████████████████████████████████████████▋                     | 7/9 [00:01<00:00,  4.42it/s]
+
+{'loss': 1.5109, 'grad_norm': 0.26085183024406433, 'learning_rate': 0.00045000000000000004, 'epoch': 0.05}
+{'eval_loss': 1.5418598651885986, 'eval_runtime': 2.2436, 'eval_samples_per_second': 44.571, 'eval_steps_per_second': 4.011, 'epoch': 0.05}
+
+
+
+
+  2%|█▍                                                                                        | 95/5769 [08:40<7:51:19,  4.98s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'eval_loss': 1.533780813217163, 'eval_runtime': 2.0605, 'eval_samples_per_second': 48.531, 'eval_steps_per_second': 4.368, 'epoch': 0.05}
+
+
+
+
+  2%|█▌                                                                                        | 99/5769 [09:03<8:13:43,  5.22s/it]
+  2%|█▌                                                                                       | 100/5769 [09:07<7:56:24,  5.04s/it]
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  6.07it/s]
+
+{'eval_loss': 1.5274184942245483, 'eval_runtime': 2.0775, 'eval_samples_per_second': 48.134, 'eval_steps_per_second': 4.332, 'epoch': 0.05}
+
+
+
+
+  2%|█▌                                                                                       | 105/5769 [09:35<7:57:18,  5.06s/it]
+ 89%|█████████████████████████████████████████████████████████████████████████████████████▎          | 8/9 [00:01<00:00,  4.55it/s]
+
+{'eval_loss': 1.5200622081756592, 'eval_runtime': 2.0675, 'eval_samples_per_second': 48.367, 'eval_steps_per_second': 4.353, 'epoch': 0.05}
+
+
+
+
+  2%|█▋                                                                                       | 109/5769 [09:57<8:07:27,  5.17s/it]
+  2%|█▋                                                                                       | 110/5769 [10:02<7:50:15,  4.99s/it]
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  5.08it/s]
+
+{'eval_loss': 1.510164499282837, 'eval_runtime': 2.0992, 'eval_samples_per_second': 47.637, 'eval_steps_per_second': 4.287, 'epoch': 0.06}
+
+
+
+
+
+
+  2%|█▊                                                                                       | 115/5769 [10:31<7:47:38,  4.96s/it]
+{'eval_loss': 1.5097136497497559, 'eval_runtime': 2.0335, 'eval_samples_per_second': 49.177, 'eval_steps_per_second': 4.426, 'epoch': 0.06}
+
+
+
+
+  2%|█▊                                                                                       | 119/5769 [10:52<8:07:10,  5.17s/it]
+  2%|█▊                                                                                       | 120/5769 [10:56<7:48:39,  4.98s/it]
+ 33%|████████████████████████████████                                                                | 3/9 [00:00<00:00,  6.47it/s]
+
+{'eval_loss': 1.5066238641738892, 'eval_runtime': 2.0395, 'eval_samples_per_second': 49.033, 'eval_steps_per_second': 4.413, 'epoch': 0.06}
+
+
+
+
+  2%|█▉                                                                                       | 125/5769 [11:24<7:49:08,  4.99s/it]
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  4.79it/s]
+
+{'eval_loss': 1.5020331144332886, 'eval_runtime': 2.1329, 'eval_samples_per_second': 46.884, 'eval_steps_per_second': 4.22, 'epoch': 0.06}
+
+
+
+
+  2%|█▉                                                                                       | 129/5769 [11:47<8:20:26,  5.32s/it]
+  2%|██                                                                                       | 130/5769 [11:52<8:01:40,  5.13s/it]
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  5.33it/s]
+
+{'eval_loss': 1.49605131149292, 'eval_runtime': 2.1215, 'eval_samples_per_second': 47.137, 'eval_steps_per_second': 4.242, 'epoch': 0.07}
+
+
+
+
+  2%|██                                                                                       | 135/5769 [12:20<8:05:19,  5.17s/it]
+ 67%|████████████████████████████████████████████████████████████████                                | 6/9 [00:01<00:00,  4.96it/s]
+
+{'eval_loss': 1.4822746515274048, 'eval_runtime': 2.0305, 'eval_samples_per_second': 49.249, 'eval_steps_per_second': 4.432, 'epoch': 0.07}
+
+
+
+
+
+  2%|██▏                                                                                      | 140/5769 [12:47<7:59:20,  5.11s/it]
+{'loss': 1.4252, 'grad_norm': 0.33805781602859497, 'learning_rate': 0.0004999385815228867, 'epoch': 0.07}
+100%|████████████████████████████████████████████████████████████████████████████████████████████████| 9/9 [00:01<00:00,  4.62it/s]
+
+{'eval_loss': 1.4808002710342407, 'eval_runtime': 2.1367, 'eval_samples_per_second': 46.8, 'eval_steps_per_second': 4.212, 'epoch': 0.07}
+
+
+
+
+  3%|██▏                                                                                      | 145/5769 [13:14<7:50:26,  5.02s/it]
+ 33%|████████████████████████████████                                                                | 3/9 [00:00<00:01,  5.26it/s]
+
+{'eval_loss': 1.4724020957946777, 'eval_runtime': 2.3368, 'eval_samples_per_second': 42.794, 'eval_steps_per_second': 3.851, 'epoch': 0.08}
+
+
+
+
+  3%|██▎                                                                                      | 149/5769 [13:37<8:08:01,  5.21s/it]
+  3%|██▎                                                                                      | 150/5769 [13:42<7:55:06,  5.07s/it]
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  4.93it/s]
+
+{'eval_loss': 1.4622491598129272, 'eval_runtime': 2.1081, 'eval_samples_per_second': 47.437, 'eval_steps_per_second': 4.269, 'epoch': 0.08}
+
+
+
+
+
+  3%|██▍                                                                                      | 155/5769 [14:09<7:46:08,  4.98s/it]
+ 89%|█████████████████████████████████████████████████████████████████████████████████████▎          | 8/9 [00:01<00:00,  4.11it/s]
+
+{'eval_loss': 1.458365797996521, 'eval_runtime': 2.1421, 'eval_samples_per_second': 46.683, 'eval_steps_per_second': 4.202, 'epoch': 0.08}
+
+
+
+
+  3%|██▍                                                                                      | 160/5769 [14:37<7:50:11,  5.03s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'loss': 1.3884, 'grad_norm': 0.2871452867984772, 'learning_rate': 0.0004998618154996279, 'epoch': 0.08}
+{'eval_loss': 1.454945683479309, 'eval_runtime': 2.0901, 'eval_samples_per_second': 47.844, 'eval_steps_per_second': 4.306, 'epoch': 0.08}
+
+
+
+
+  3%|██▌                                                                                      | 165/5769 [15:05<7:51:58,  5.05s/it]
+ 33%|████████████████████████████████                                                                | 3/9 [00:00<00:00,  7.50it/s]
+
+{'eval_loss': 1.4579594135284424, 'eval_runtime': 2.027, 'eval_samples_per_second': 49.334, 'eval_steps_per_second': 4.44, 'epoch': 0.09}
+
+
+
+
+  3%|██▌                                                                                      | 169/5769 [15:28<8:17:08,  5.33s/it]
+  3%|██▌                                                                                      | 170/5769 [15:32<7:54:12,  5.08s/it]
+ 67%|████████████████████████████████████████████████████████████████                                | 6/9 [00:01<00:00,  5.00it/s]
+
+{'eval_loss': 1.4493309259414673, 'eval_runtime': 2.1415, 'eval_samples_per_second': 46.696, 'eval_steps_per_second': 4.203, 'epoch': 0.09}
+
+
+
+
+  3%|██▋                                                                                      | 175/5769 [16:00<7:56:14,  5.11s/it]
+ 78%|██████████████████████████████████████████████████████████████████████████▋                     | 7/9 [00:01<00:00,  4.11it/s]
+
+{'eval_loss': 1.4468960762023926, 'eval_runtime': 2.1195, 'eval_samples_per_second': 47.181, 'eval_steps_per_second': 4.246, 'epoch': 0.09}
+
+
+
+
+  3%|██▊                                                                                      | 180/5769 [16:27<7:55:38,  5.11s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'loss': 1.3497, 'grad_norm': 0.3017251789569855, 'learning_rate': 0.0004997543562693814, 'epoch': 0.09}
+{'eval_loss': 1.4516961574554443, 'eval_runtime': 2.2988, 'eval_samples_per_second': 43.501, 'eval_steps_per_second': 3.915, 'epoch': 0.09}
+
+
+
+
+  3%|██▊                                                                                      | 185/5769 [16:55<7:46:31,  5.01s/it]
+ 44%|██████████████████████████████████████████▋                                                     | 4/9 [00:00<00:00,  5.08it/s]
+
+{'eval_loss': 1.44439697265625, 'eval_runtime': 2.1428, 'eval_samples_per_second': 46.667, 'eval_steps_per_second': 4.2, 'epoch': 0.1}
+
+
+
+
+  3%|██▉                                                                                      | 189/5769 [17:17<8:00:11,  5.16s/it]
+  3%|██▉                                                                                      | 190/5769 [17:22<7:46:48,  5.02s/it]
+ 67%|████████████████████████████████████████████████████████████████                                | 6/9 [00:01<00:00,  4.78it/s]
+
+{'eval_loss': 1.438429832458496, 'eval_runtime': 2.088, 'eval_samples_per_second': 47.894, 'eval_steps_per_second': 4.31, 'epoch': 0.1}
+
+
+
+
+  3%|███                                                                                      | 195/5769 [17:50<7:51:49,  5.08s/it]
+ 89%|█████████████████████████████████████████████████████████████████████████████████████▎          | 8/9 [00:01<00:00,  4.51it/s]
+
+{'eval_loss': 1.4382702112197876, 'eval_runtime': 2.1287, 'eval_samples_per_second': 46.978, 'eval_steps_per_second': 4.228, 'epoch': 0.1}
+
+
+
+
+  3%|███                                                                                      | 200/5769 [18:18<7:51:54,  5.08s/it]
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+
+{'loss': 1.3476, 'grad_norm': 0.28370654582977295, 'learning_rate': 0.0004996162170325175, 'epoch': 0.1}
+{'eval_loss': 1.447296142578125, 'eval_runtime': 2.086, 'eval_samples_per_second': 47.938, 'eval_steps_per_second': 4.314, 'epoch': 0.1}
+
+
+
+
+  4%|███▏                                                                                     | 205/5769 [18:45<7:43:25,  5.00s/it]
+ 56%|█████████████████████████████████████████████████████▎                                          | 5/9 [00:00<00:00,  5.19it/s]
+
+{'eval_loss': 1.4364688396453857, 'eval_runtime': 2.0007, 'eval_samples_per_second': 49.984, 'eval_steps_per_second': 4.499, 'epoch': 0.11}
+
+
+
+
+  4%|███▏                                                                                     | 209/5769 [19:07<8:05:02,  5.23s/it]
+  4%|███▏                                                                                     | 210/5769 [19:12<7:53:00,  5.11s/it]
+ 78%|██████████████████████████████████████████████████████████████████████████▋                     | 7/9 [00:01<00:00,  4.18it/s]
+
+{'eval_loss': 1.4369055032730103, 'eval_runtime': 2.2611, 'eval_samples_per_second': 44.227, 'eval_steps_per_second': 3.98, 'epoch': 0.11}
+
+
+
+
+  4%|███▎                                                                                     | 215/5769 [19:40<7:50:29,  5.08s/it]
+
+  0%|                                                                                                        | 0/9 [00:00<?, ?it/s]
+{'eval_loss': 1.4317175149917603, 'eval_runtime': 2.0437, 'eval_samples_per_second': 48.932, 'eval_steps_per_second': 4.404, 'epoch': 0.11}
+
+
+
+
+  4%|███▍                                                                                     | 219/5769 [20:02<7:49:34,  5.08s/it]
+  4%|███▍                                                                                     | 220/5769 [20:07<7:35:13,  4.92s/it]
+ 78%|██████████████████████████████████████████████████████████████████████████▋                     | 7/9 [00:01<00:00,  4.45it/s]
+
+{'eval_loss': 1.4310128688812256, 'eval_runtime': 1.9894, 'eval_samples_per_second': 50.266, 'eval_steps_per_second': 4.524, 'epoch': 0.11}
+
+
+
+
+  4%|███▍                                                                                     | 225/5769 [20:34<7:36:48,  4.94s/it]
+
+ 22%|█████████████████████▎                                                                          | 2/9 [00:00<00:01,  6.20it/s]
+{'eval_loss': 1.4302291870117188, 'eval_runtime': 2.0668, 'eval_samples_per_second': 48.385, 'eval_steps_per_second': 4.355, 'epoch': 0.12}
+  4%|███▍                                                                                     | 225/5769 [20:36<7:36:48,  4.94s/it]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 244, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3036, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router.py", line 69, in compute_loss
+    outputs, output_scores = model(**inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1523, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1359, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/peft/peft_model.py", line 1129, in forward
+    return self.base_model(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/peft/tuners/tuners_utils.py", line 161, in forward
+    return self.model.forward(*args, **kwargs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 25, in forward
+    outputs = super().forward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1196, in forward
+    outputs = self.model(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1016, in forward
+    layer_outputs = decoder_layer(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 739, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 666, in forward
+    query_states = query_states.contiguous()
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 244, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 3036, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router.py", line 69, in compute_loss
+    outputs, output_scores = model(**inputs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1523, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1359, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/peft/peft_model.py", line 1129, in forward
+    return self.base_model(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/peft/tuners/tuners_utils.py", line 161, in forward
+    return self.model.forward(*args, **kwargs)
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 25, in forward
+    outputs = super().forward(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1196, in forward
+    outputs = self.model(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1016, in forward
+    layer_outputs = decoder_layer(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 739, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 666, in forward
+    query_states = query_states.contiguous()
+KeyboardInterrupt

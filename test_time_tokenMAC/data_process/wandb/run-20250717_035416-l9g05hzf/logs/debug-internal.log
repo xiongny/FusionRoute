@@ -1,0 +1,506 @@
+2025-07-17 03:54:16,474 INFO    StreamThr :1993960 [internal.py:wandb_internal():86] W&B internal server running at pid: 1993960, started at: 2025-07-17 03:54:16.468677
+2025-07-17 03:54:16,477 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status
+2025-07-17 03:54:16,488 INFO    WriterThread:1993960 [datastore.py:open_for_write():87] open: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/run-l9g05hzf.wandb
+2025-07-17 03:54:16,494 DEBUG   SenderThread:1993960 [sender.py:send():379] send: header
+2025-07-17 03:54:16,556 DEBUG   SenderThread:1993960 [sender.py:send():379] send: run
+2025-07-17 03:54:16,889 INFO    SenderThread:1993960 [dir_watcher.py:__init__():211] watching files in: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files
+2025-07-17 03:54:16,889 INFO    SenderThread:1993960 [sender.py:_start_run_threads():1124] run started: l9g05hzf with start time 1752724456.485392
+2025-07-17 03:54:16,931 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: check_version
+2025-07-17 03:54:16,932 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: check_version
+2025-07-17 03:54:17,172 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: run_start
+2025-07-17 03:54:17,242 DEBUG   HandlerThread:1993960 [system_info.py:__init__():26] System info init
+2025-07-17 03:54:17,242 DEBUG   HandlerThread:1993960 [system_info.py:__init__():41] System info init done
+2025-07-17 03:54:17,242 INFO    HandlerThread:1993960 [system_monitor.py:start():194] Starting system monitor
+2025-07-17 03:54:17,243 INFO    SystemMonitor:1993960 [system_monitor.py:_start():158] Starting system asset monitoring threads
+2025-07-17 03:54:17,243 INFO    HandlerThread:1993960 [system_monitor.py:probe():214] Collecting system info
+2025-07-17 03:54:17,248 INFO    SystemMonitor:1993960 [interfaces.py:start():190] Started cpu monitoring
+2025-07-17 03:54:17,252 INFO    SystemMonitor:1993960 [interfaces.py:start():190] Started disk monitoring
+2025-07-17 03:54:17,253 INFO    SystemMonitor:1993960 [interfaces.py:start():190] Started gpu monitoring
+2025-07-17 03:54:17,255 INFO    SystemMonitor:1993960 [interfaces.py:start():190] Started memory monitoring
+2025-07-17 03:54:17,256 INFO    SystemMonitor:1993960 [interfaces.py:start():190] Started network monitoring
+2025-07-17 03:54:17,287 DEBUG   HandlerThread:1993960 [system_info.py:probe():150] Probing system
+2025-07-17 03:54:17,300 DEBUG   HandlerThread:1993960 [system_info.py:_probe_git():135] Probing git
+2025-07-17 03:54:17,357 DEBUG   HandlerThread:1993960 [system_info.py:_probe_git():143] Probing git done
+2025-07-17 03:54:17,357 DEBUG   HandlerThread:1993960 [system_info.py:probe():198] Probing system done
+2025-07-17 03:54:17,357 DEBUG   HandlerThread:1993960 [system_monitor.py:probe():223] {'os': 'Linux-6.8.0-1029-aws-x86_64-with-glibc2.35', 'python': '3.10.16', 'heartbeatAt': '2025-07-17T03:54:17.287539', 'startedAt': '2025-07-17T03:54:16.361161', 'docker': None, 'cuda': None, 'args': ('--preference_dataset=HH_RLHF', '--algorithm=arm', '--model_name_or_path=/fsx/nuoyax/checkpoints/HH/arm/args-llama-sft-7b-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/final_checkpoint', '--tokenizer_path=meta-llama/Llama-2-7b-chat-hf', '--dataset_name=/fsx/nuoyax/dataset/mixrouter_finaldataset', '--base_model=TinyLlama/TinyLlama-1.1B-Chat-v1.0', '--learning_rate=5e-4', '--num_train_epochs=3', '--output_dir=/fsx/nuoyax/checkpoints/MIX/router/onlyscoreloss/mix-multihardlabel-arm-mix-epoch_3-beta_0.05-lr_5e-4-bs_32', '--run_name=mix-multihardlabel-arm-mix-epoch_3-beta_0.05-lr_5e-4-bs_32', '--per_device_train_batch_size=4', '--gradient_accumulation_steps=2', '--per_device_eval_batch_size=4', '--logging_steps=10', '--evaluation_strategy=steps', '--eval_steps=50', '--save_strategy=steps', '--save_steps=1000', '--lr_scheduler_type=cosine', '--warmup_steps=100', '--weight_decay=0.05', '--gradient_checkpointing=False', '--bf16=True', '--remove_unused_columns=False'), 'state': 'running', 'program': '/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py', 'codePathLocal': 'train_router_llama.py', 'codePath': 'GenARM/training_trl/train_router_llama.py', 'git': {'remote': 'https://github.com/xiongny/Token-level-MAC.git', 'commit': 'a1b81533cf249c839d45c81135e1e6729b1d2180'}, 'email': 'nuoyaxiong@gmail.com', 'root': '/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC', 'host': 'a100-st2-p4de24xlarge-2', 'username': 'nuoyax', 'executable': '/home/nuoyax/anaconda3/envs/genarm/bin/python3.1', 'cpu_count': 48, 'cpu_count_logical': 96, 'cpu_freq': {'current': 3050.0065, 'min': 0.0, 'max': 0.0}, 'cpu_freq_per_core': [{'current': 3600.237, 'min': 0.0, 'max': 0.0}, {'current': 3600.005, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 3599.788, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 3599.31, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 3599.926, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 3599.966, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 3599.71, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}, {'current': 2999.998, 'min': 0.0, 'max': 0.0}], 'disk': {'/': {'total': 309.94913482666016, 'used': 72.36592102050781}}, 'gpu': 'NVIDIA A100-SXM4-80GB', 'gpu_count': 4, 'gpu_devices': [{'name': 'NVIDIA A100-SXM4-80GB', 'memory_total': 85899345920}, {'name': 'NVIDIA A100-SXM4-80GB', 'memory_total': 85899345920}, {'name': 'NVIDIA A100-SXM4-80GB', 'memory_total': 85899345920}, {'name': 'NVIDIA A100-SXM4-80GB', 'memory_total': 85899345920}], 'memory': {'total': 1121.798007965088}}
+2025-07-17 03:54:17,357 INFO    HandlerThread:1993960 [system_monitor.py:probe():224] Finished collecting system info
+2025-07-17 03:54:17,357 INFO    HandlerThread:1993960 [system_monitor.py:probe():227] Publishing system info
+2025-07-17 03:54:17,358 DEBUG   HandlerThread:1993960 [system_info.py:_save_conda():207] Saving list of conda packages installed into the current environment
+2025-07-17 03:54:17,369 ERROR   HandlerThread:1993960 [system_info.py:_save_conda():221] Error saving conda packages: [Errno 2] No such file or directory: 'conda'
+Traceback (most recent call last):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/wandb/sdk/internal/system/system_info.py", line 214, in _save_conda
+    subprocess.call(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/subprocess.py", line 345, in call
+    with Popen(*popenargs, **kwargs) as p:
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/subprocess.py", line 1863, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'conda'
+2025-07-17 03:54:17,373 DEBUG   HandlerThread:1993960 [system_info.py:_save_conda():222] Saving conda packages done
+2025-07-17 03:54:17,386 INFO    HandlerThread:1993960 [system_monitor.py:probe():229] Finished publishing system info
+2025-07-17 03:54:17,405 DEBUG   SenderThread:1993960 [sender.py:send():379] send: files
+2025-07-17 03:54:17,405 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-metadata.json with policy now
+2025-07-17 03:54:17,819 INFO    wandb-upload_0:1993960 [upload_job.py:push():131] Uploaded file /tmp/tmphpyomaobwandb/b5xvv3gh-wandb-metadata.json
+2025-07-17 03:54:17,898 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_created():271] file/dir created: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/conda-environment.yaml
+2025-07-17 03:54:17,898 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_created():271] file/dir created: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-metadata.json
+2025-07-17 03:54:18,651 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: python_packages
+2025-07-17 03:54:18,651 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: python_packages
+2025-07-17 03:54:18,654 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:54:18,656 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:54:18,667 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:54:18,792 DEBUG   SenderThread:1993960 [sender.py:send():379] send: telemetry
+2025-07-17 03:54:18,792 DEBUG   SenderThread:1993960 [sender.py:send():379] send: config
+2025-07-17 03:54:18,794 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:54:18,794 DEBUG   SenderThread:1993960 [sender.py:send():379] send: telemetry
+2025-07-17 03:54:18,794 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:54:18,794 WARNING SenderThread:1993960 [sender.py:send_metric():1341] Seen metric with glob (shouldn't happen)
+2025-07-17 03:54:18,794 DEBUG   SenderThread:1993960 [sender.py:send():379] send: telemetry
+2025-07-17 03:54:18,906 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_created():271] file/dir created: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:18,907 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_created():271] file/dir created: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/requirements.txt
+2025-07-17 03:54:20,917 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:22,242 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:22,933 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:24,941 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:26,951 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:28,057 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:28,930 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:54:28,932 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:54:28,932 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:54:28,932 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:54:28,932 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:54:28,932 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:54:28,932 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:54:28,945 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:54:28,968 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:28,968 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_created():271] file/dir created: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:54:30,982 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:32,993 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:33,657 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:54:33,657 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:54:33,660 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:33,660 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:54:35,002 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:37,004 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:54:37,005 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:54:37,005 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:54:37,012 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:37,027 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:54:38,018 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:54:39,026 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:39,412 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:41,041 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:43,051 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:45,061 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:45,101 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:45,143 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:54:45,145 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:54:45,145 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:54:45,160 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:54:46,063 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:54:47,080 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:48,659 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:54:48,660 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:54:48,664 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:54:49,090 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:50,272 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:51,103 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:51,104 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/config.yaml
+2025-07-17 03:54:53,113 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:54,488 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:54:54,490 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:54:54,490 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:54:54,504 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:54:55,120 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:55,120 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:54:56,103 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:54:57,130 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:54:59,142 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:01,148 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:01,731 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:03,161 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:03,622 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:03,624 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:03,624 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:03,638 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:03,684 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:55:03,684 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:55:03,685 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:55:04,165 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:05,176 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:05,844 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:05,845 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:55:05,846 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:55:05,846 DEBUG   SenderThread:1993960 [sender.py:send():379] send: metric
+2025-07-17 03:55:05,846 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:05,846 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:05,863 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:06,181 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:06,864 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:07,188 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:09,201 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:11,215 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:12,516 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:13,225 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:15,235 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:16,585 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:16,586 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:16,586 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:16,601 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:17,248 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:17,248 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:17,256 DEBUG   SystemMonitor:1993960 [system_monitor.py:_start():172] Starting system metrics aggregation loop
+2025-07-17 03:55:17,271 DEBUG   SenderThread:1993960 [sender.py:send():379] send: stats
+2025-07-17 03:55:18,126 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:18,686 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:55:18,687 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:55:18,690 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:55:19,256 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:21,273 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:23,167 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:23,309 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:24,310 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/config.yaml
+2025-07-17 03:55:25,199 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:25,200 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:25,200 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:25,218 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:25,316 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:25,317 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:27,330 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:29,075 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:29,344 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:31,358 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:33,019 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:33,020 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:33,020 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:33,035 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:33,374 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:33,374 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:33,684 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:55:33,685 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:55:33,690 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:55:34,770 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:35,382 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:37,389 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:39,406 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:40,392 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:41,156 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:41,157 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:41,157 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:41,170 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:41,414 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:41,415 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:43,428 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:45,439 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:45,872 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:47,267 DEBUG   SenderThread:1993960 [sender.py:send():379] send: stats
+2025-07-17 03:55:47,454 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:48,685 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:55:48,686 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:55:48,690 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:55:49,088 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:49,090 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:49,090 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:49,102 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:49,461 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:49,461 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:50,905 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:51,472 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:51,504 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:55:51,506 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:55:51,506 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:55:51,519 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:55:52,477 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:55:53,490 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:55,507 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:56,729 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:55:57,526 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:55:59,536 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:01,548 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:01,801 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:02,646 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:02,647 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:02,648 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:02,661 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:03,560 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:03,561 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:03,685 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:56:03,685 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:56:03,694 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:56:05,572 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:07,333 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:07,583 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:09,591 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:10,628 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:10,629 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:10,629 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:10,643 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:11,609 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:11,610 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:13,016 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:13,623 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:15,632 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:17,272 DEBUG   SenderThread:1993960 [sender.py:send():379] send: stats
+2025-07-17 03:56:17,645 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:18,523 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:18,569 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:18,570 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:18,570 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:18,584 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:18,646 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:18,684 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:56:18,684 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:56:18,691 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:56:19,656 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:21,666 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:23,677 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:24,051 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:25,684 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:26,493 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:26,494 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:26,495 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:26,509 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:26,687 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:27,693 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:29,713 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:29,836 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:31,723 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:33,688 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:56:33,689 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:56:33,701 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:56:33,731 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:35,087 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:35,139 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:35,141 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:35,141 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:35,159 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:35,744 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:35,745 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:37,554 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:37,555 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:37,555 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:37,573 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:37,750 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:37,751 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:39,762 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:40,734 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:41,768 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:43,776 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:45,789 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:46,323 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:47,277 DEBUG   SenderThread:1993960 [sender.py:send():379] send: stats
+2025-07-17 03:56:47,801 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:47,965 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:47,966 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:47,966 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:47,981 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:48,684 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:56:48,685 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:56:48,693 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:56:48,806 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:49,815 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:51,646 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:51,822 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:53,833 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:55,782 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:56:55,784 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:56:55,784 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:56:55,797 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:56:55,840 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:55,840 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:56:57,303 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:56:57,849 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:56:59,861 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:01,869 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:02,885 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:03,685 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:57:03,685 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:57:03,693 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:57:03,884 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:03,949 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:57:03,951 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:57:03,951 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:57:03,964 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:57:04,886 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:57:05,892 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:07,899 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:08,508 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:09,919 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:11,927 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:12,913 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: partial_history
+2025-07-17 03:57:12,914 DEBUG   SenderThread:1993960 [sender.py:send():379] send: history
+2025-07-17 03:57:12,914 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: summary_record
+2025-07-17 03:57:12,927 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:57:12,929 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:57:13,929 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:13,930 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:15,939 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:17,284 DEBUG   SenderThread:1993960 [sender.py:send():379] send: stats
+2025-07-17 03:57:17,954 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:18,685 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: stop_status
+2025-07-17 03:57:18,685 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: stop_status
+2025-07-17 03:57:18,693 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:57:19,626 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:19,853 DEBUG   SenderThread:1993960 [sender.py:send():379] send: exit
+2025-07-17 03:57:19,853 INFO    SenderThread:1993960 [sender.py:send_exit():586] handling exit code: 255
+2025-07-17 03:57:19,854 INFO    SenderThread:1993960 [sender.py:send_exit():588] handling runtime: 182
+2025-07-17 03:57:19,866 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:57:19,866 INFO    SenderThread:1993960 [sender.py:send_exit():594] send defer
+2025-07-17 03:57:19,867 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:19,867 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 0
+2025-07-17 03:57:19,867 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:19,867 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 0
+2025-07-17 03:57:19,867 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 1
+2025-07-17 03:57:19,867 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:19,867 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 1
+2025-07-17 03:57:19,867 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:19,867 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 1
+2025-07-17 03:57:19,867 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 2
+2025-07-17 03:57:19,867 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:19,867 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 2
+2025-07-17 03:57:19,867 INFO    HandlerThread:1993960 [system_monitor.py:finish():203] Stopping system monitor
+2025-07-17 03:57:19,868 DEBUG   SystemMonitor:1993960 [system_monitor.py:_start():179] Finished system metrics aggregation loop
+2025-07-17 03:57:19,868 DEBUG   SystemMonitor:1993960 [system_monitor.py:_start():183] Publishing last batch of metrics
+2025-07-17 03:57:19,869 INFO    HandlerThread:1993960 [interfaces.py:finish():202] Joined cpu monitor
+2025-07-17 03:57:19,869 INFO    HandlerThread:1993960 [interfaces.py:finish():202] Joined disk monitor
+2025-07-17 03:57:19,956 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:19,957 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:57:21,974 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:23,067 INFO    HandlerThread:1993960 [interfaces.py:finish():202] Joined gpu monitor
+2025-07-17 03:57:23,068 INFO    HandlerThread:1993960 [interfaces.py:finish():202] Joined memory monitor
+2025-07-17 03:57:23,068 INFO    HandlerThread:1993960 [interfaces.py:finish():202] Joined network monitor
+2025-07-17 03:57:23,068 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:23,068 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:23,069 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 2
+2025-07-17 03:57:23,069 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 3
+2025-07-17 03:57:23,069 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:23,069 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 3
+2025-07-17 03:57:23,091 DEBUG   SenderThread:1993960 [sender.py:send():379] send: stats
+2025-07-17 03:57:23,092 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:23,092 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:23,092 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 3
+2025-07-17 03:57:23,092 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 4
+2025-07-17 03:57:23,092 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:23,092 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 4
+2025-07-17 03:57:23,093 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:23,093 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 4
+2025-07-17 03:57:23,093 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 5
+2025-07-17 03:57:23,093 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:23,093 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 5
+2025-07-17 03:57:23,093 DEBUG   SenderThread:1993960 [sender.py:send():379] send: summary
+2025-07-17 03:57:23,108 INFO    SenderThread:1993960 [sender.py:_save_file():1390] saving file wandb-summary.json with policy end
+2025-07-17 03:57:23,108 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:23,108 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 5
+2025-07-17 03:57:23,108 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 6
+2025-07-17 03:57:23,108 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:23,108 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 6
+2025-07-17 03:57:23,109 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:23,109 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 6
+2025-07-17 03:57:23,109 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 7
+2025-07-17 03:57:23,109 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:23,109 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:23,109 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 7
+2025-07-17 03:57:23,109 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:23,109 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 7
+2025-07-17 03:57:23,852 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:23,987 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:57:25,268 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 8
+2025-07-17 03:57:25,268 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:25,268 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:25,268 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 8
+2025-07-17 03:57:25,269 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:25,269 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 8
+2025-07-17 03:57:25,269 INFO    SenderThread:1993960 [job_builder.py:build():318] Attempting to build job artifact
+2025-07-17 03:57:25,273 INFO    SenderThread:1993960 [job_builder.py:_get_source_type():455] is repo sourced job
+2025-07-17 03:57:25,390 INFO    SenderThread:1993960 [job_builder.py:build():431] adding wandb-job metadata file
+2025-07-17 03:57:25,436 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 9
+2025-07-17 03:57:25,436 DEBUG   SenderThread:1993960 [sender.py:send():379] send: artifact
+2025-07-17 03:57:25,437 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:25,439 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 9
+2025-07-17 03:57:25,854 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:25,994 INFO    Thread-12 :1993960 [dir_watcher.py:_on_file_modified():288] file/dir modified: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:26,945 INFO    wandb-upload_0:1993960 [upload_job.py:push():86] Skipped uploading /home/nuoyax/.local/share/wandb/artifacts/staging/tmpe35uuk5i
+2025-07-17 03:57:27,108 INFO    wandb-upload_1:1993960 [upload_job.py:push():89] Uploaded file /tmp/tmppk99xidm/wandb-job.json
+2025-07-17 03:57:27,887 INFO    SenderThread:1993960 [sender.py:send_artifact():1468] sent artifact job-https___github.com_xiongny_Token-level-MAC.git_GenARM_training_trl_train_router_llama.py - {'id': 'QXJ0aWZhY3Q6MTg4NTQ4NTYyNQ==', 'state': 'PENDING', 'artifactSequence': {'id': 'QXJ0aWZhY3RDb2xsZWN0aW9uOjY2NTg0OTQ0MQ==', 'latestArtifact': {'id': 'QXJ0aWZhY3Q6MTg4NTM0NDA3NQ==', 'versionIndex': 15}}}
+2025-07-17 03:57:27,887 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:27,887 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 9
+2025-07-17 03:57:27,887 INFO    SenderThread:1993960 [dir_watcher.py:finish():358] shutting down directory watcher
+2025-07-17 03:57:27,996 INFO    SenderThread:1993960 [dir_watcher.py:finish():388] scan: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files
+2025-07-17 03:57:27,997 INFO    SenderThread:1993960 [dir_watcher.py:finish():402] scan save: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/conda-environment.yaml conda-environment.yaml
+2025-07-17 03:57:27,997 INFO    SenderThread:1993960 [dir_watcher.py:finish():402] scan save: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-metadata.json wandb-metadata.json
+2025-07-17 03:57:27,997 INFO    SenderThread:1993960 [dir_watcher.py:finish():402] scan save: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/requirements.txt requirements.txt
+2025-07-17 03:57:27,997 INFO    SenderThread:1993960 [dir_watcher.py:finish():402] scan save: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log output.log
+2025-07-17 03:57:27,998 INFO    SenderThread:1993960 [dir_watcher.py:finish():402] scan save: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/config.yaml config.yaml
+2025-07-17 03:57:28,000 INFO    SenderThread:1993960 [dir_watcher.py:finish():402] scan save: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json wandb-summary.json
+2025-07-17 03:57:28,002 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 10
+2025-07-17 03:57:28,002 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:28,002 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:28,002 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 10
+2025-07-17 03:57:28,004 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:28,004 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 10
+2025-07-17 03:57:28,004 INFO    SenderThread:1993960 [file_pusher.py:finish():172] shutting down file pusher
+2025-07-17 03:57:28,206 INFO    wandb-upload_0:1993960 [upload_job.py:push():131] Uploaded file /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/requirements.txt
+2025-07-17 03:57:28,307 INFO    wandb-upload_1:1993960 [upload_job.py:push():131] Uploaded file /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/output.log
+2025-07-17 03:57:28,413 INFO    wandb-upload_2:1993960 [upload_job.py:push():131] Uploaded file /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/config.yaml
+2025-07-17 03:57:28,949 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:28,949 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:29,950 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:29,950 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:30,950 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:30,951 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:30,951 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:31,951 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:31,951 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:32,951 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:32,952 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:33,952 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:33,952 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:34,952 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:34,952 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:35,656 INFO    wandb-upload_3:1993960 [upload_job.py:push():131] Uploaded file /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/files/wandb-summary.json
+2025-07-17 03:57:35,856 INFO    Thread-11 (_thread_body):1993960 [sender.py:transition_state():614] send defer: 11
+2025-07-17 03:57:35,857 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:35,857 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 11
+2025-07-17 03:57:35,857 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:35,857 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 11
+2025-07-17 03:57:35,857 INFO    SenderThread:1993960 [file_pusher.py:join():178] waiting for file pusher
+2025-07-17 03:57:35,857 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 12
+2025-07-17 03:57:35,857 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:35,857 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 12
+2025-07-17 03:57:35,857 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:35,857 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 12
+2025-07-17 03:57:35,858 INFO    SenderThread:1993960 [file_stream.py:finish():614] file stream finish called
+2025-07-17 03:57:35,953 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:35,971 INFO    SenderThread:1993960 [file_stream.py:finish():618] file stream finish is done
+2025-07-17 03:57:35,972 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 13
+2025-07-17 03:57:35,972 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:35,972 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:35,972 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 13
+2025-07-17 03:57:35,972 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: status_report
+2025-07-17 03:57:35,972 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:35,972 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 13
+2025-07-17 03:57:35,972 INFO    SenderThread:1993960 [sender.py:transition_state():614] send defer: 14
+2025-07-17 03:57:35,972 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: defer
+2025-07-17 03:57:35,972 INFO    HandlerThread:1993960 [handler.py:handle_request_defer():172] handle defer: 14
+2025-07-17 03:57:35,973 DEBUG   SenderThread:1993960 [sender.py:send():379] send: final
+2025-07-17 03:57:35,973 DEBUG   SenderThread:1993960 [sender.py:send():379] send: footer
+2025-07-17 03:57:35,973 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: defer
+2025-07-17 03:57:35,973 INFO    SenderThread:1993960 [sender.py:send_request_defer():610] handle sender defer: 14
+2025-07-17 03:57:35,973 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:35,973 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:35,973 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: poll_exit
+2025-07-17 03:57:35,974 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: poll_exit
+2025-07-17 03:57:35,974 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: server_info
+2025-07-17 03:57:35,974 DEBUG   SenderThread:1993960 [sender.py:send_request():406] send_request: server_info
+2025-07-17 03:57:35,976 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: get_summary
+2025-07-17 03:57:35,976 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: sampled_history
+2025-07-17 03:57:35,977 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: internal_messages
+2025-07-17 03:57:36,026 INFO    MainThread:1993960 [wandb_run.py:_footer_history_summary_info():3936] rendering history
+2025-07-17 03:57:36,026 INFO    MainThread:1993960 [wandb_run.py:_footer_history_summary_info():3968] rendering summary
+2025-07-17 03:57:36,026 INFO    MainThread:1993960 [wandb_run.py:_footer_sync_info():3895] logging synced files
+2025-07-17 03:57:36,026 DEBUG   HandlerThread:1993960 [handler.py:handle_request():146] handle_request: shutdown
+2025-07-17 03:57:36,026 INFO    HandlerThread:1993960 [handler.py:finish():866] shutting down handler
+2025-07-17 03:57:36,974 INFO    WriterThread:1993960 [datastore.py:close():296] close: /opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/wandb/run-20250717_035416-l9g05hzf/run-l9g05hzf.wandb
+2025-07-17 03:57:37,026 INFO    SenderThread:1993960 [sender.py:finish():1546] shutting down sender
+2025-07-17 03:57:37,026 INFO    SenderThread:1993960 [file_pusher.py:finish():172] shutting down file pusher
+2025-07-17 03:57:37,026 INFO    SenderThread:1993960 [file_pusher.py:join():178] waiting for file pusher

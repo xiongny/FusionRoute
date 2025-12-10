@@ -1,0 +1,584 @@
+{
+    "os": "Linux-6.8.0-1029-aws-x86_64-with-glibc2.35",
+    "python": "3.10.16",
+    "heartbeatAt": "2025-07-15T21:24:08.909914",
+    "startedAt": "2025-07-15T21:24:07.151302",
+    "docker": null,
+    "cuda": null,
+    "args": [
+        "--preference_dataset=code",
+        "--algorithm=dpo",
+        "--model_name_or_path=codellama/CodeLlama-7b-Instruct-hf",
+        "--tokenizer_path=meta-llama/Llama-2-7b-chat-hf",
+        "--adapter_path=/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32",
+        "--beta=0.1",
+        "--learning_rate=5e-4",
+        "--num_train_epochs=2",
+        "--output_dir=/fsx/nuoyax/checkpoints/MIX/code/dpo/code-dpo-code-epoch_2-beta_0.1-lr_5e-4-bs_32",
+        "--run_name=code-dpo-code-epoch_2-beta_0.1-lr_5e-4-bs_32",
+        "--per_device_train_batch_size=2",
+        "--gradient_accumulation_steps=2",
+        "--per_device_eval_batch_size=4",
+        "--logging_steps=10",
+        "--evaluation_strategy=steps",
+        "--eval_steps=20",
+        "--save_strategy=steps",
+        "--save_steps=250",
+        "--lr_scheduler_type=cosine",
+        "--warmup_steps=20",
+        "--weight_decay=0.05",
+        "--gradient_checkpointing=True",
+        "--bf16=True",
+        "--max_prompt_length=512",
+        "--max_length=2048",
+        "--report_to=wandb",
+        "--remove_unused_columns=False"
+    ],
+    "state": "running",
+    "program": "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_arm_llama.py",
+    "codePathLocal": "train_arm_llama.py",
+    "codePath": "GenARM/training_trl/train_arm_llama.py",
+    "git": {
+        "remote": "https://github.com/xiongny/Token-level-MAC.git",
+        "commit": "a1b81533cf249c839d45c81135e1e6729b1d2180"
+    },
+    "email": "nuoyaxiong@gmail.com",
+    "root": "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC",
+    "host": "a100-st2-p4de24xlarge-61",
+    "username": "nuoyax",
+    "executable": "/home/nuoyax/anaconda3/envs/genarm/bin/python3.1",
+    "cpu_count": 48,
+    "cpu_count_logical": 96,
+    "cpu_freq": {
+        "current": 3601.905187500001,
+        "min": 0.0,
+        "max": 0.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 3599.593,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3607.957,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3609.644,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.242,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3595.275,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3632.574,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3616.689,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3633.6,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3610.478,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3602.449,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3564.453,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3612.043,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3607.932,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.787,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3590.319,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3602.711,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3590.681,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3585.922,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3619.568,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3598.884,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3602.575,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3596.224,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3613.591,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3597.826,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.183,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3599.822,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3598.776,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3599.898,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.252,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.804,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3611.36,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3612.463,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3603.003,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3582.296,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.141,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3596.355,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3588.845,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.289,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3613.676,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3601.751,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3613.213,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3594.818,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3586.891,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3591.245,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3458.57,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3630.574,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3591.731,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3597.94,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.15,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3613.645,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3566.805,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3592.68,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3663.927,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3598.596,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3609.18,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3613.183,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3660.373,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3604.926,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3610.571,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.606,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3604.565,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3203.872,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3590.299,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3663.383,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3589.637,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3604.328,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3598.454,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3593.909,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3588.797,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3590.821,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3699.896,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3599.104,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3598.669,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3583.617,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3584.73,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3593.044,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3581.763,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3618.402,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3609.341,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3603.983,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3602.272,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3597.686,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3575.503,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3601.487,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3590.787,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3607.367,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3601.151,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3606.8,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3607.127,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3603.066,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3573.277,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3583.274,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3600.018,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3616.529,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3608.082,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 3593.339,
+            "min": 0.0,
+            "max": 0.0
+        }
+    ],
+    "disk": {
+        "/": {
+            "total": 309.94913482666016,
+            "used": 75.20312118530273
+        }
+    },
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_count": 8,
+    "gpu_devices": [
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        },
+        {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "memory_total": 85899345920
+        }
+    ],
+    "memory": {
+        "total": 1121.7980041503906
+    }
+}

@@ -1,0 +1,76 @@
+
+
+
+
+
+
+  0%|▏                                                           | 10/2451 [00:11<38:48,  1.05it/s]
+
+
+
+
+  1%|▍                                                           | 20/2451 [00:20<37:33,  1.08it/s]Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 245, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2085, in _inner_training_loop
+    for step, inputs in enumerate(epoch_iterator):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/data_loader.py", line 462, in __iter__
+    next_batch = next(dataloader_iter)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+    data = self._next_data()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 675, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 49, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 2814, in __getitems__
+    batch = self.__getitem__(keys)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 2810, in __getitem__
+    return self._getitem(key)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 2795, in _getitem
+    formatted_output = format_table(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 637, in format_table
+    formatted_output = formatter(pa_table_to_format, query_type=query_type)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 400, in __call__
+    return self.format_batch(pa_table)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 448, in format_batch
+    batch = self.python_arrow_extractor().extract_batch(pa_table)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 150, in extract_batch
+    return pa_table.to_pydict()
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/GenARM/training_trl/train_router_llama.py", line 245, in <module>
+    trainer.train()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/trl/trainer/sft_trainer.py", line 451, in train
+    output = super().train(*args, **kwargs)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2085, in _inner_training_loop
+    for step, inputs in enumerate(epoch_iterator):
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/accelerate/data_loader.py", line 462, in __iter__
+    next_batch = next(dataloader_iter)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+    data = self._next_data()
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 675, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 49, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 2814, in __getitems__
+    batch = self.__getitem__(keys)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 2810, in __getitem__
+    return self._getitem(key)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 2795, in _getitem
+    formatted_output = format_table(
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 637, in format_table
+    formatted_output = formatter(pa_table_to_format, query_type=query_type)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 400, in __call__
+    return self.format_batch(pa_table)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 448, in format_batch
+    batch = self.python_arrow_extractor().extract_batch(pa_table)
+  File "/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/datasets/formatting/formatting.py", line 150, in extract_batch
+    return pa_table.to_pydict()
+KeyboardInterrupt
+{'loss': 2.9314, 'grad_norm': 0.15130816400051117, 'learning_rate': 0.0001, 'epoch': 0.02}
