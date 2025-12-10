@@ -3,18 +3,18 @@ import torch
 from torch.nn import functional as F
 from tqdm import tqdm
 import transformers
-from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequenceClassification, LlamaForCausalLM, LlamaForSequenceClassification
+from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequenceClassification, LlamaForCausalLM, LlamaForSequenceClassification, Gemma2ForCausalLM
 import pdb
 import gc
 import os
 import time
 import numpy as np
 from peft import PeftModel, PeftConfig, PeftModelForSequenceClassification, LoraConfig
-from router import Router
+from router import Router, QwenRouter, GemmaRouter
 np.random.seed(42)
 torch.manual_seed(42)
 import sys
-
+transformers.logging.set_verbosity_error()
 def factors(x):
     return [i for i in range(1,x+1) if x%i==0]
 
@@ -133,7 +133,15 @@ class ARGS:
                 # # self.router.weight_proj.load_state_dict(weight_proj_state)
                 # self.router = PeftModel.from_pretrained(self.base_router, router_path).to("cuda:2")
                 # self.router.weight_proj.load_state_dict(weight_proj_state)
-                self.router = Router.from_pretrained(self.router_base_model, n=3, torch_dtype=torch_dtype).to("cuda:0")
+                print("router_base_model:", self.router_base_model)
+                if "qwen" in self.router_base_model.lower():
+                    self.router = QwenRouter.from_pretrained(self.router_base_model, torch_dtype=torch_dtype).to("cuda:0")
+                elif "gemma" in self.router_base_model.lower():
+                    print("gemmarouter")
+                    self.router = GemmaRouter.from_pretrained(self.router_base_model, torch_dtype=torch_dtype).to("cuda:0")
+                    
+                else:
+                    self.router = Router.from_pretrained(self.router_base_model, torch_dtype=torch_dtype).to("cuda:0")
                 if self.need_lora == 1:
                     lora_config = LoraConfig(
                         r=4,  # LoRA rank
@@ -154,7 +162,7 @@ class ARGS:
             #peft_config = PeftConfig.from_pretrained()
             # self.router = PeftModel.from_pretrained(self.base_router, router_path).to(self.llm_gpu_1)
             # self.router = self.router.merge_and_unload() ## This makes the self.router has the type Router.
-                print(type(self.router), self.router.device)
+                print(type(self.router))
         elif self.collab == "args":
             self.RM = AutoModelForSequenceClassification.from_pretrained(rm,num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
         #self.RM = AutoModelForCausalLM.from_pretrained(rm, torch_dtype=torch_dtype).to(rm_gpu)

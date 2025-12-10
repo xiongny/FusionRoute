@@ -705,7 +705,7 @@ print(f"[INFO]: Done")
 # #train_dataset = train_dataset.select(range(10))
 # eval_dataset = Dataset.from_dict({"text": truncated_ds})
 #train_dataset = train_ds.select(range(min(len(train_ds), 30000)))
-train_dataset = train_ds.select(range(min(len(train_ds), 100000)))
+train_dataset = train_ds.select(range(min(len(train_ds), 200000)))
 eval_dataset = test_ds
 print(train_dataset[0])
 
@@ -739,7 +739,7 @@ training_args = DPOConfig(
     #evaluation_strategy='steps',
     eval_steps=100,
     save_total_limit=2,
-    learning_rate=5e-5,
+    learning_rate=1e-5,
     gradient_accumulation_steps=4, 
     report_to="none",
     max_grad_norm=1.0,

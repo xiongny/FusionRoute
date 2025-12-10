@@ -172,7 +172,10 @@ elif args.dataset == "openhermes":
 #random.seed(42)
 #random.shuffle(test_ds)
 #truncated_ds = test_ds[chunk * end_idx:(chunk+1) * end_idx]
-truncated_ds = test_ds[:200]
+if args.collab == "collab":
+    truncated_ds = test_ds[:500]
+else:
+    truncated_ds = test_ds[:500]
 #random.seed(42)
 #truncated_ds = random.sample(test_ds, end_idx)
 
@@ -250,7 +253,7 @@ for config_num, run_config in enumerate(run_configs):
 
         elapsed = time.time() -start
 
-        data.append({"id": idx, "prompt": current_prompt, "response": res, "model_index": model_index})
+        data.append({"id": idx, "prompt": current_prompt, "response": res})
         print(f"[DEBUG]: {elapsed=} {len(current_prompt)=} {current_prompt=}, {res=}")
         with open(Path(args.out_file + f"_{config_num}.jsonl"), "w") as outfile:
             json.dump(data, outfile, ensure_ascii=False)

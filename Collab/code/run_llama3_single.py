@@ -28,6 +28,7 @@ def create_attention_mask(seq_len, bsz=1):
 parser = argparse.ArgumentParser()
 parser.add_argument("--dataset", type=str, required=True, help="Dataset name or path")
 parser.add_argument("--model", type=str)
+parser.add_argument("--tokenizer_path", type=str)
 parser.add_argument("--output_path", type=str, required=True, help="Where to save processed dataset")
 args = parser.parse_args()
 
@@ -57,10 +58,17 @@ if dataset == "openhermes":
     test_ds = ds["test"]
     #test_ds = test_ds.filter(lambda example: len(example["text"]) <= 1024)
     test_ds = test_ds["prompt"]
+if dataset == "ultrafeedback":
+    print("Running ultrafeedback")
+    ds = load_dataset("openbmb/UltraFeedback", split="train")
+    ds_sample = ds.shuffle(seed=42).select(range(500))
+    test_ds = ds_sample["instruction"]
+    test_ds = ["Below is an instruction that describes a task, Write a response that appropriately completes the request. \n\nInstruction: " + txt+ "\n\nAssistant:"  for txt in test_ds]
+    
 
 
 # random.shuffle(test_ds)
-test_ds = test_ds[:200]
+test_ds = test_ds[:500]
 
 
 
@@ -70,7 +78,7 @@ path = args.model
 
 
 #path="MergeBench/Llama-3.1-8B-Instruct_math"
-tokenizer_path = "meta-llama/Llama-3.1-8B-Instruct"
+tokenizer_path = args.tokenizer_path
 #tokenizer_path = "allenai/Llama-3.1-Tulu-3.1-8B"
 #truncated_ds = random.sample(test_ds, end_idx)
 

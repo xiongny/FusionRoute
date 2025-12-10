@@ -22,12 +22,24 @@ from random import shuffle
 def create_attention_mask(seq_len, bsz=1):
     return torch.ones((bsz, seq_len))
 
+def _is_peft_model(model):
+    if is_peft_available():
+        classes_to_check = (PeftModel,)
+        # Here we also check if the model is an instance of `PeftMixedModel` introduced in peft>=0.7.0: https://github.com/huggingface/transformers/pull/28321
+        if version.parse(importlib.metadata.version("peft")) >= version.parse("0.7.0"):
+            from peft import PeftMixedModel
+
+            classes_to_check = (*classes_to_check, PeftMixedModel)
+        return isinstance(model, classes_to_check)
+    return False
+
 class RouterSFTTrainer(SFTTrainer):
     def __init__(self, search_obj, tokenizer, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.search = search_obj  # 你的 search 对象，包含router和generate
         self.tokenizer = tokenizer
         self.router = self.search.router.to("cuda:3")
+
         
     
     def compute_loss(self, model, inputs, num_items_in_batch=None, return_outputs=False):
@@ -75,11 +87,12 @@ class RouterSFTTrainer(SFTTrainer):
                 logits3 = out3.logits[:, :-1, :logits2.shape[-1]]
             
 
-            
+            #print("router_scores:", router_scores)
             router_scores = router_scores[:, :-1, :]
+            
             #router_scores = torch.clamp(router_scores, min=-10.0, max=10.0)
             router_logits = router_output.logits[:, :-1,:logits2.shape[-1]]  # [batch, seq_len, vocab]
-            router_logits = router_logits.to(router.device).detach()  # 确保在 router 的设备上
+            router_logits = router_logits.to(router.device)  # 确保在 router 的设备上
 
             router_scores = torch.softmax(router_scores, dim=-1)
             
@@ -135,7 +148,7 @@ class RouterSFTTrainer(SFTTrainer):
 
             ######
             if combine_training == True:
-                combined_logits = (combined_logits + router_logits) / 2
+                extra_logits = (combined_logits.detach() + router_logits) / 2
             ######
 
 
@@ -143,11 +156,17 @@ class RouterSFTTrainer(SFTTrainer):
                     combined_logits.view(-1, combined_logits.size(-1)),
                     new_shift_labels.view(-1)
                 )
+                router_lm_loss2 = loss_fct(
+                    extra_logits.contiguous().view(-1, extra_logits.size(-1)),
+                    shift_labels.view(-1)
+                )
+                
             else:
                 loss = loss_fct(
                     combined_logits.view(-1, combined_logits.size(-1)),
                     new_shift_labels.view(-1)
                 )
+                router_lm_loss2 = 0
             
             
             
@@ -157,17 +176,29 @@ class RouterSFTTrainer(SFTTrainer):
             
 
                 # 用同样的 shift_labels
+
+            
+            
             router_lm_loss = loss_fct(
-                    router_logits.contiguous().view(-1, router_logits.size(-1)),
-                    shift_labels.view(-1)
+                router_logits.contiguous().view(-1, router_logits.size(-1)),
+                shift_labels.view(-1)
             )
+            # if (
+            #     self.args.average_tokens_across_devices
+            #     and (self.model_accepts_loss_kwargs or self.compute_loss_func)
+            #     and num_items_in_batch is not None
+            # ):
+            #     router_lm_loss *= self.accelerator.num_processes if self.args.n_gpu <= 1 else self.args.n_gpu
+
+            
+            
             #router_lm_loss = #router_output.loss
 
                 # 总loss = MoE加权loss + router本身的loss
-            total_loss = loss# + router_lm_loss
+            total_loss = loss + 3 * router_lm_loss + 3 * router_lm_loss2
             #total_loss = router_lm_loss
-            #print("loss:", loss, "router_lm_loss:", 3 * router_lm_loss)
-            #total_loss =  loss + 3 * router_lm_loss   ### This is because combine_logits contain the router_logits.
+            print("loss:", loss, "router_lm_loss:",  router_lm_loss, "router_lm_loss2", router_lm_loss2)
+            #total_loss =  loss + router_lm_loss   +  router_lm_loss2
             total_loss = total_loss.to("cuda:0")
             # del out1
             # del out2
@@ -383,6 +414,20 @@ elif args.dataset == "perfectblend":
     train_ds = ds["train"]
     #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 900)
     test_ds = ds["test"]
+    train_ds = train_ds.select(range(min(len(train_ds), 100000)))
+elif args.dataset == "perfectblend_safety":
+    print("running perfectblend&safety")
+    ds = load_from_disk("/fsx/nuoyax/dataset/pb_train")
+    ds2 = load_from_disk("/fsx/nuoyax/dataset/wildguard")
+    
+    train_ds = ds["train"]
+    train_ds = train_ds.select(range(min(len(train_ds), 100000)))
+    train_ds = train_ds + ds2["train"]
+
+
+    #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 900)
+    test_ds = ds["test"]
+    test_ds = test_ds + ds2["test"]
 
 elif args.dataset == "openhermes":
     print("Running PerfectBlend dataset")
@@ -391,6 +436,7 @@ elif args.dataset == "openhermes":
     train_ds = ds["train"]
     train_ds = train_ds.map(lambda x: {"completion": x["chosen"]}, remove_columns=["chosen"])
     #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 900)
+    train_ds = train_ds.select(range(min(len(train_ds), 100000)))
     test_ds = ds["test"]
     test_ds = test_ds.map(lambda x: {"completion": x["chosen"]}, remove_columns=["chosen"])
 
@@ -443,18 +489,20 @@ llm_list = [args.llm1, args.llm2, args.llm3]
 llm_gpu_list = [args.llm_gpu_1, args.llm_gpu_2, args.llm_gpu_3]
 search = ARGS(idx=idx, llm_list=llm_list, rm=args.rm_model, need_lora=args.need_lora, number=args.number, expname = args.expname, base_model=args.base_model, router_base_model=args.router_base_model, llama_base_model=args.tokenizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_list=llm_gpu_list, collab=args.collab, rm_gpu=args.rm_gpu)
 print(f"[INFO]: Done")
+print(search.tokenizer1)
 
 # train_dataset = Dataset.from_dict({"text": train_ds})
 # #train_dataset = train_dataset.select(range(10))
 # eval_dataset = Dataset.from_dict({"text": truncated_ds})
-#train_dataset = train_ds.select(range(min(len(train_ds), 30000)))
-train_dataset = train_ds.select(range(min(len(train_ds), 100000)))
+#train_dataset = train_ds.select(range(min(len(train_ds), 200000)))
+train_dataset = train_ds
+#train_dataset = train_ds.select(range(min(len(train_ds), 10)))
 eval_dataset = test_ds
 print(train_dataset[0])
 
 for name, param in search.router.named_parameters():
     if "lora_" in name.lower():
-        param.requires_grad = False
+        param.requires_grad = True
     elif "weight_proj" in name:
         param.requires_grad = True
     else:
@@ -480,9 +528,10 @@ training_args = SFTConfig(
     logging_steps=10,
     save_steps=2000,
     #evaluation_strategy='steps',
+    lr_scheduler_type="cosine",
     eval_steps=100,
     save_total_limit=2,
-    learning_rate=1e-4,
+    learning_rate=1e-5,
     report_to="none",
     max_grad_norm=1.0,
     dataset_text_field="text",
@@ -514,8 +563,10 @@ trainer = RouterSFTTrainer(
 # )
 trainer.train()
 
-#search.router = search.router.merge_and_unload()
+search.router = search.router.merge_and_unload()
 print("saving:")
+if hasattr(search.router, "generation_config") and search.router.generation_config is not None:
+        search.router.generation_config.use_cache = True
 
 search.router.save_pretrained(args.output_path + "final_checkpoint")
 

@@ -10,11 +10,13 @@ import os
 import time
 import numpy as np
 from peft import PeftModel, PeftConfig, PeftModelForSequenceClassification
-from router import Router
+from router import Router, QwenRouter, GemmaRouter
 np.random.seed(42)
 torch.manual_seed(42)
 import sys
-
+transformers.logging.set_verbosity_error()
+import torch._dynamo
+torch._dynamo.config.suppress_errors = True
 def factors(x):
     return [i for i in range(1,x+1) if x%i==0]
 
@@ -99,8 +101,12 @@ class ARGS:
         #self.tokenizer1.pad_token_id = self.tokenizer1.eos_token_id
         self.another_eos_token_id = self.tokenizer1.eos_token_id
         print("tokenizer1.eos_token_id:", self.tokenizer1.eos_token_id, self.tokenizer1.eos_token)
-        self.tokenizer1.eos_token_id = self.tokenizer1.convert_tokens_to_ids("<|end_of_text|>")
+
+        if 'llama' in llm1.lower():
+            self.tokenizer1.eos_token_id = self.tokenizer1.convert_tokens_to_ids("<|end_of_text|>")
         print("tokenizer1.eos_token_id:", self.tokenizer1.eos_token_id, self.tokenizer1.eos_token)
+
+
         #assert self.tokenizer1.get_vocab() == self.tokenizer2.get_vocab()
         print("Loading RM...")
         # base_model = 
@@ -132,13 +138,20 @@ class ARGS:
             #     self.RM = PeftModel.from_pretrained(self.base_model, rm).to(self.rm_gpu)
             # else:
             #self.RM = AutoModelForCausalLM.from_pretrained(rm, torch_dtype=torch_dtype).to(rm_gpu)
-            if self.idx < 0:
+            if self.idx < 10000:
                 # self.base_router = Router.from_pretrained(self.router_base_model, torch_dtype=torch_dtype).to("cuda:2")
                 # weight_proj_state = torch.load(os.path.join(router_path, "weight_proj_full.pth"), map_location="cuda:2")
                 # # self.router.weight_proj.load_state_dict(weight_proj_state)
                 # self.router = PeftModel.from_pretrained(self.base_router, router_path).to("cuda:2")
                 # self.router.weight_proj.load_state_dict(weight_proj_state)
-                self.router = Router.from_pretrained(router_path, n=self.n, torch_dtype=torch_dtype).to("cuda:2")
+                print("router_path:", router_path)
+                if "qwen" in self.router_base_model.lower():
+                    self.router = QwenRouter.from_pretrained(router_path, torch_dtype=torch_dtype).to("cuda:2")
+                elif "gemma" in self.router_base_model.lower():
+                    self.router = GemmaRouter.from_pretrained(router_path, torch_dtype=torch_dtype).to("cuda:2")
+                
+                else:
+                    self.router = Router.from_pretrained(router_path, n=self.n, torch_dtype=torch_dtype).to("cuda:2")
                 
                 self.router.eval()
             #peft_config = PeftConfig.from_pretrained()
@@ -380,11 +393,11 @@ class ARGS:
             if tokens[:, -1] == self.tokenizer1.eos_token_id or tokens[:, -1] == self.another_eos_token_id:
                 break
             #hyper-prarmater
-            max_val = 5
+            max_val = 3
 
             #call llm1
             if self.collab == "router" or self.collab == "router_weight":
-                if self.idx < 0:
+                if self.idx < 10000:
                     tokens = tokens.to("cuda:2")
                     router_output, router_scores = self.router(**self.router.prepare_inputs_for_generation(input_ids = tokens, attention_mask=create_attention_mask(tokens.shape[1], tokens.shape[0]).to(tokens.device)))
                     #print("shape:", router_scores.shape)
@@ -413,14 +426,14 @@ class ARGS:
                         #tokens, rewards, cached, rm_cached1, llm_logits, combine_logits = self.multiagent_generate(self.LLM_list[0], self.tokenizer1, tokens, prompt_llm1, None, max_val, topk = topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached1)
                         llm_logits = router_logits
                     #all_logits.append(llm_logits.unsqueeze(1))
-                    if self.idx < 0:
+                    if self.idx < 10000:
                         router_logits = router_logits.to("cuda:0")
                         llm_logits = llm_logits.to("cuda:0")
-                        candidate_reward, candidate_token = torch.topk(router_logits, dim=-1, k=1)
-                        #candidate_reward, candidate_token = torch.topk(llm_logits, dim=-1, k=1)
+                        #candidate_reward, candidate_token = torch.topk(router_logits, dim=-1, k=1)
+                        candidate_reward, candidate_token = torch.topk(llm_logits, dim=-1, k=1)
                         if candidate_token == self.tokenizer1.eos_token_id or candidate_token == self.another_eos_token_id:
-                            #combine_logits = llm_logits
-                            combine_logits = router_logits
+                            combine_logits = llm_logits
+                            #combine_logits = router_logits
                             top_reward, token_index = torch.topk(combine_logits, dim=-1, k=1)
                         else:
                             if self.expname == "router_selection":
@@ -454,7 +467,10 @@ class ARGS:
                         tokens = torch.cat([tokens, top_token], dim=1)
                         last_id = tokens[..., -1]
                         last_decode = self.tokenizer1.decode(last_id)
-                        model_index.append([idx.item(), last_decode])
+                        if isinstance(idx, torch.Tensor):
+                            model_index.append([idx.item(), last_decode])
+                        else:
+                            model_index.append([idx, last_decode])
 
                     else:
                         
@@ -559,16 +575,19 @@ class ARGS:
                     weight = torch.softmax(rewards_list, dim=-1)
 
                     tokens = tokens_list[idx]
-                    # last_tokens = [seq[..., -1] for seq in tokens_list]
+                    last_tokens = [seq[..., -1] for seq in tokens_list]
+                    for i, last_token in enumerate(last_tokens):
+                        if last_token == self.tokenizer1.eos_token_id:
+                            tokens = tokens_list[i]
                     # if len(set(int(t) for t in last_tokens)) != 1:
                     #     for i in range(len(tokens_list)):
                     #         temp_tokens = tokens_list[i]
                     #         last_id = temp_tokens[..., -1]
                     #         last_decode = self.tokenizer1.decode(last_id)
                     #         print("eachtoken:", [i, last_decode])
-                    #     last_id = tokens[..., -1]
-                    #     last_decode = self.tokenizer1.decode(last_id)
-                    #     print("final:", [idx, weight, last_decode])
+                    last_id = tokens[..., -1]
+                    last_decode = self.tokenizer1.decode(last_id)
+                    print("final:", [idx,  last_decode])
                     #     model_index.append([idx, last_decode])
                     model_index.append(idx)
                 elif self.number == 4:

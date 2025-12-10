@@ -11,9 +11,9 @@ source /home/nuoyax/anaconda3/bin/activate llama3
 cd /home/nuoyax/token-level-MAC/Collab/code
 export HF_home=/fsx/nuoyax/hf_home
 
-dataset="openhermes"
+dataset="perfectblend"
 #dataset="HuggingFaceH4/ultrafeedback_binarized"
-#model="MergeBench/Llama-3.1-8B_coding"
+#model="MergeBench/Llama-3.1-8B-Instruct_coding"
 #model="MergeBench/Llama-3.1-8B-Instruct_instruction"
 #model="unsloth/Llama-3.2-3B-Instruct"
 #model="meta-llama/Llama-3.1-8B-Instruct"
@@ -25,7 +25,7 @@ dataset="openhermes"
 #model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/llama3.1-8B-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 #model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/mergebench-llama3.2-3B-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 #model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/unsloth-Llama-3.2-1B-Instruct_instruction-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
-model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/sft/mergebench-llama3.2-3B_base-sft-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
+#model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/sft/mergebench-llama3.2-3B_base-sft-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 
 #model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/sft/mergebench-llama3.1-8B-sft-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 #model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/sft/mergebench-llama3.2-3B-sft-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
@@ -35,6 +35,20 @@ model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/sft/mergebench-llama3.2-
 #model="/fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-1B-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
 #model="/fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-3B-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
 #model="/fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-3B-noninstruct-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
-output_path="result/llama3.2-3B/(base)instruct-mergebench-sft-oh.jsonl"
 
-python run_llama3_single.py --dataset=$dataset --output_path=$output_path --model=$model
+
+
+#model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/llama-3.1-8B-Instruct-afterSFT-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint" ### This is 8Bdpo with SFT.
+
+#model="/fsx/nuoyax/models/Llama-3.1-8B_merged/DARE_scaling_coef_0.4_p_0.9"
+#model="/fsx/nuoyax/models/Llama-3.1-8B_merged/TIES_scaling_coef_0.4_merge_func_sum_K_0.3"
+#model="/fsx/nuoyax/models/stormLlama-3.1-8B-Instruct_merged/DARE_scaling_coef_0.4_p_0.9"
+#model="/fsx/nuoyax/models/Llama-3.1-8B-Instruct_merged_final/DARE_scaling_coef_1.0_p_0.9"
+#model="/fsx/nuoyax/models/Llama-3.1-8B-Instruct_merged_final/TIES_scaling_coef_1.0_merge_func_sum_K_0.2"
+#model="/fsx/nuoyax/models/Llama-3.1-8B-Instruct_merged_final/TaskArithmetic_scaling_coef_1.0"
+model="meta-llama/Llama-3.1-8B-Instruct"
+#model="/fsx/nuoyax/checkpoints/gemma2/mergebenchinstructgemma/dpo-gemma2/dpo/gemma2-DPO-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
+tokenizer_path="meta-llama/Llama-3.1-8B-Instruct"
+output_path="result/winrate_final/basemodel/instructmodel_pb.jsonl"
+
+python run_llama3_single.py --dataset=$dataset --output_path=$output_path --model=$model --tokenizer_path=$tokenizer_path

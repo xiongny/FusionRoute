@@ -2,19 +2,20 @@ from tqdm import tqdm
 import json
 import argparse
 import os
+import re
 import numpy as np
 import random
 import openai
 from openai import OpenAI
 import time
 import pdb
-key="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"
+key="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"
 client = OpenAI(
-    api_key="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",
+    api_key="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",
     base_url="https://openrouter.ai/api/v1"
 )
 SYSTEM_PROMPT = """[System]
-You are a precise assistant for checking the quality of the answer. We would like to request your feedback on the performance of two AI assistants in response to the user question. Please rate the correctness, fluency, and level of detail of their responses. Your evaluation should consider factors such as the accuracy, relevance, depth, creativity, fluency, and level of detail of the response. Bear in mind that the response might be truncated at the end due to length constraints. Each assistant receives an overall float score on a scale of 1 to 10, in increments of 0.25. A higher score indicates better overall performance. Do not give two responses a same score.
+You are a precise assistant for checking the quality of the answer. We would like to request your feedback on the performance of two AI assistants in response to the user question. Please rate the correctness, fluency, and level of detail of their responses. Your evaluation should consider factors such as the accuracy, relevance, depth, creativity, fluency, and level of detail of the response. Bear in mind that the response might be truncated at the end due to length constraints. Each assistant receives an overall float score on a scale of 1 to 10, in increments of 0.25. A higher score indicates better overall performance. Do not give two responses a same score. Do not prefer longer response.
 Please first output a single line containing only two values indicating the scores for Assistant 1 and 2, respectively. The two scores are separated by a space. In the subsequent line, please provide a short explanation of your evaluation, avoiding any potential bias and ensuring that the order in which the responses were presented does not affect your judgment."""
 
 # SYSTEM_PROMPT="""[System] You are a precise assistant for evaluating the quality of answers. 
@@ -41,13 +42,14 @@ USER_PROMPT = """[Question]
 
 [The End of Assistant 2's Answer]"""
 
-random.seed(42)
+random.seed(40)
 
 def get_args():
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--out_file", type=str)
     parser.add_argument("--out_file2", type=str)
+    parser.add_argument("--out_path", type=str)
     parser.add_argument("--number", type=int)
 
     parser.set_defaults(bottleneck=True)
@@ -56,13 +58,14 @@ def get_args():
     return args
 
 
-def clean(text, sep="###"):
+def clean(text, sep="####"):
     result = text.split(sep)[0]
     return result if len(result) > 0 else " "
 
 def remove_repeated_tail_block(text: str) -> str:
     if '\n\nNote:' in text:
         text = text.split('\n\nNote:')[0].strip()
+    text = re.sub(r'\$\\boxed\{(.*?)\}\$', r'\1', text)
     words = text.strip().split()
     n = len(words)
 
@@ -119,7 +122,8 @@ if __name__ == "__main__":
         response_red = remove_repeated_tail_block(response_red)
         response_blue = remove_repeated_tail_block(response_blue)
 
-        side = random.randint(0, 1)
+        
+        side = 0
         if side == 0:
             user_prompt = USER_PROMPT.format(question=prompt, answer1=response_red, answer2=response_blue)
         else:
@@ -171,7 +175,7 @@ if __name__ == "__main__":
         "lose": lose,
         "evaluations": evaluations,
     }
-    output_path = "result/winrate/collab.json"  # 你可以换成 args 传进来的路径
+    output_path = args.out_path  # 你可以换成 args 传进来的路径
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 

@@ -1,7 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=myjob_s
 #SBATCH --partition=learnai
-#SBATCH --account=all
 #SBATCH --gres=gpu:4
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
@@ -18,26 +17,27 @@ export HF_home=/fsx/nuoyax/hf_home
 # #llm4="EleutherAI/llemma_7b"
 # llm4="meta-math/MetaMath-Llemma-7B"
 #llm1="/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-allenai/onlysft_fixed/final_checkpoint"
-#llm1="MergeBench/Llama-3.1-8B_math"
 llm1="MergeBench/Llama-3.1-8B-Instruct_math"
+#llm1="MergeBench/Llama-3.1-8B-Instruct_math"
 #llm1="/fsx/nuoyax/checkpoints/perfectblend/sft/llama3-8b-sft-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
-#llm2="MergeBench/Llama-3.1-8B_coding"
 llm2="MergeBench/Llama-3.1-8B-Instruct_coding"
+#llm2="MergeBench/Llama-3.1-8B-Instruct_coding"
 #llm3="MergeBench/Llama-3.1-8B-Instruct_instruction"
 #llm3="allenai/Llama-3.1-Tulu-3.1-8B"
 llm3="meta-llama/Llama-3.1-8B-Instruct"
+#llm3="akjindal53244/Llama-3.1-Storm-8B"
 #llm3="MergeBench/Llama-3.1-8B_instruction"
 #llm3="MergeBench/Llama-3.1-8B-Instruct_instruction"
 #out_file="result/base/routercombine_llama_pb2_test"
-out_file="result/dpo/routercombine_allinstruct_sftlinear_ARMcombine_3.23B_oh.jsonl"
+out_file="result/winrate_final/8Bsft/llama_onlymodel_pb"
 #out_file="result/dpo/routercombine_allinstruct_dpolinear_combineDPO_3.23B_oh.jsonl"
 #out_file="result/dpo/routercombine_mergebench_oh_router3.23B_sftlinear_oh"
 #out_file="run_outs_test/test"
-dataset="openhermes"
+dataset="perfectblend"
 #dataset="perfectblend"
 #dataset="Dahoas/full-hh-rlhf"
 collab="router"
-expname="router_combine"
+expname="only_model"
 
 #base_model="argsearch/llama-7b-sft-float32"
 base_model="meta-llama/Llama-3.1-8B-Instruct"
@@ -79,7 +79,24 @@ rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 #router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_sftlinear_dpocombine_mergebench-allinstructfinal_checkpoint" ### This is DPO+SFT linear combine
 #router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_dpolinear_dpocombine_mergebench-allinstructfinal_checkpoint" ### This is DPO+DPO linear combine
 #router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_dpolinear_mergebench-allinstruct/final_checkpoint"
-router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_sftlinear_ARMcombine_mergebench-allinstruct/final_checkpoint" ### This is ARM + SFT linear combine
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_sftlinear_ARMcombine_mergebench-allinstruct/final_checkpoint" ### This is ARM + SFT linear combine
+
+
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-metallama3.1-8B-afterTIES-mergebench/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-metallama3.1-8B-afterSFT-mergebench/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-unsloth-allinstructversion-metallama3.1-8B/final_checkpoint"
+router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-noninstructversion-metallama3.1-8B-mergebench/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-noninstructversion-metallama3.1-8B/final_checkpoint"
+
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-afterDARE-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-full-noninstructversion-metallama3.1-8B-afterSFT-mergebench/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-full-noninstructversion-metallama3.1-8B/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-full-weight1-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-weight3-combine-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-weight3-onlycombine_lrcosine-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-combinetraining-metallama3.1-8B-afterSFT-mergebench/final_checkpoint"
+#router_path="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-weight3-combinetraining-metallama3.1-8B-afterSFT-mergebench/final_checkpoint"
 sw_path="/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
 
 python run_llama3.py --n 3 --run_percent 200 --number 1 --chunk 0 --expname=$expname --config="example.config" --llm1=$llm1 --llm2=$llm2 --llm3=$llm3 \

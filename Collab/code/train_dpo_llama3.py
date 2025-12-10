@@ -674,7 +674,7 @@ print(f"[INFO]: Done")
 # #train_dataset = train_dataset.select(range(10))
 # eval_dataset = Dataset.from_dict({"text": truncated_ds})
 #train_dataset = train_ds.select(range(min(len(train_ds), 30000)))
-train_dataset = train_ds.select(range(min(len(train_ds), 100000)))
+train_dataset = train_ds.select(range(min(len(train_ds), 30000)))
 eval_dataset = test_ds
 print(train_dataset[0])
 

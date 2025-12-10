@@ -747,7 +747,7 @@ training_args = DPOConfig(
     max_grad_norm=1.0,
     #dataset_text_field="text",
     bf16=True,
-    beta=0.01,
+    beta=0.1,
 )
 
 

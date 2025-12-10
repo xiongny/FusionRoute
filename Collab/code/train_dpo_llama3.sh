@@ -17,10 +17,10 @@ export HF_home=/fsx/nuoyax/hf_home
 # llm3="codellama/CodeLlama-7b-Instruct-hf"
 # #llm4="EleutherAI/llemma_7b"
 # llm4="meta-math/MetaMath-Llemma-7B"
-llm1="MergeBench/Llama-3.1-8B-Instruct_math"
-llm2="MergeBench/Llama-3.1-8B-Instruct_coding"
+llm1="MergeBench/Llama-3.1-8B_math"
+llm2="MergeBench/Llama-3.1-8B_coding"
 llm3="meta-llama/Llama-3.1-8B-Instruct"
-# #llm3="MergeBench/Llama-3.1-8B-Instruct_instruction"
+#llm3="MergeBench/Llama-3.1-8B-Instruct_instruction"
 # #llm3="allenai/Llama-3.1-Tulu-3.1-8B"
 #llm3="MergeBench/Llama-3.1-8B-Instruct_instruction"
 #llm1="MergeBench/Llama-3.1-8B-Instruct_math"
@@ -32,7 +32,7 @@ out_file="result/sft"
 dataset="openhermes"
 #dataset="Dahoas/full-hh-rlhf"
 collab="router_weight"
-expname="perfectblend"
+expname="openhermes"
 
 #base_model="argsearch/llama-7b-sft-float32"
 #base_model="MergeBench/Llama-3.1-8B_instruction"
@@ -45,7 +45,24 @@ base_model="meta-llama/Llama-3.1-8B-Instruct"
 #router_base_model="MergeBench/Llama-3.2-3B-Instruct_instruction"
 #router_base_model="unsloth/Llama-3.2-1B-Instruct"
 #router_base_model="meta-llama/Llama-2-7b-chat-hf"
-router_base_model="MergeBench/Llama-3.2-3B-Instruct_instruction"
+#router_base_model="MergeBench/Llama-3.2-3B-Instruct_instruction"
+
+
+
+
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-allinstructversion-mergebenchllama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-metallama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-unsloth-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-unsloth-allinstructversion-mergebenchllama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-allinstructversion-mergebenchllama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-metallama3.1-8B/final_checkpoint"
+router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-allinstructversion-metallama3.1-8B/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router8B-allinstructversion-metallama3.1-8B-afterSFT_sftlinear_DPOcombine_mergebench/final_checkpoint"
+
+
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router3B-allinstructversion-mergebench/final_checkpoint"
+#router_base_model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/mergebench-llama-3.2-3B-Instruct_instruct-afterSFT-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 #router_base_model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/mergebench-llama3.2-3B-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 #router_base_model="/fsx/nuoyax/checkpoints/llama3/openhermes_format/dpo/unsloth-Llama-3.2-1B-Instruct_instruction-dpo-HH-epoch_1-beta_0.1-lr_5e-5-bs_32/final_checkpoint"
 tokenizer_base_model="meta-llama/Llama-3.1-8B-Instruct"
@@ -66,7 +83,11 @@ rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 router_path="/fsx/nuoyax/checkpoints/ultrafeedback/router-llama2-30b/onlyscoreloss/30b-arm-mix-epoch_5-beta_0.05-lr_1e-3-bs_32/final_checkpoint"
 sw_path="/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
 #output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/mergebench-llama3.2-1B-Instruct_instruction-beta0.1_lr1e-5_line/"
-output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_sftlinear_ARMcombine_mergebench-allinstruct/"
+
+#output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B-metallama3.1-8B-afterSFT_sftlinear_DPOcombine_mergebench/"
+
+output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router8B-metallama3.1-8B-afterSFT_sftlinear_DPOcombine_mergebench/"
+#output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/test/"
 
 if [ -d "${output_dir}" ]; then
     echo "Warning: Directory ${output_dir} already exists. Overwriting..."
@@ -77,7 +98,7 @@ fi
 mkdir -p "${output_dir}"
 echo "Output dir: $output_dir"
 
-python train_dpo_llama3_arm.py --length 512 --run_percent 200 --number 1 --chunk 0 --expname=$expname --config="example.config" --llm1=$llm1 --llm2=$llm2 --llm3=$llm3 \
+python train_dpo_llama3_mix.py --length 512 --run_percent 200 --number 1 --chunk 0 --expname=$expname --config="example.config" --llm1=$llm1 --llm2=$llm2 --llm3=$llm3 \
     --rm_model=$rm_model --router_base_model=$router_base_model --out_file=$out_file --dataset=$dataset --collab=$collab \
     --base_model=$base_model --tokenizer_base_model=$tokenizer_base_model \
     --sw_path=$sw_path --router_path=$router_path --split="test_prefs" --output_path=$output_dir
