@@ -1,52 +1,0 @@
-Output dir: /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-allenai/dpo1B_onlylinear/
-output_path: /fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-allenai/dpo1B_onlylinear/
-args=Namespace(dataset='perfectblend', split='test_prefs', run_percent=200.0, rm_model='Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback', llm1='MergeBench/Llama-3.1-8B_math', llm2='MergeBench/Llama-3.1-8B_coding', llm3='allenai/Llama-3.1-Tulu-3.1-8B', max_new_token=400, idx=-1, llm_gpu_1='cuda:0', llm_gpu_2='cuda:1', llm_gpu_3='cuda:2', rm_gpu='cuda:2', recover=False, config='example.config', out_file='result/sft', output_path='/fsx/nuoyax/checkpoints/llama3/router-sft-key-pb-allenai/dpo1B_onlylinear/', task_type='direct', collab='router_weight', base_model='meta-llama/Llama-3.1-8B-Instruct', router_base_model='/fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-1B-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint', tokenizer_base_model='meta-llama/Llama-3.1-8B-Instruct', sw_path='/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt', router_path='/fsx/nuoyax/checkpoints/ultrafeedback/router-llama2-30b/onlyscoreloss/30b-arm-mix-epoch_5-beta_0.05-lr_1e-3-bs_32/final_checkpoint', number=1, expname='perfectblend', chunk=0)
-[INFO]: Loaded 1 run configs.
-[DEBUG]: run_configs=[{'rm_weight': 1.0, 'topk': 1, 'mode': 'greedy', 'sample_temp': None}]
-[INFO]: Loading dataset (args.dataset='perfectblend', args.split='test_prefs')
-[INFO]: Out_file: (args.out_file='result/sft')
-Running PerfectBlend dataset
-[INFO]: end_idx=1000, len(test_ds)=500
-len(truncated_ds)=500
-[INFO]: Loading models (args.llm1='MergeBench/Llama-3.1-8B_math', args.llm2='MergeBench/Llama-3.1-8B_coding' args.rm_model='Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback')
-collab: router_weight
-llm_list: ['MergeBench/Llama-3.1-8B_math', 'MergeBench/Llama-3.1-8B_coding', 'allenai/Llama-3.1-Tulu-3.1-8B']
-Loading LLM...
-llm1: MergeBench/Llama-3.1-8B_math
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 35.38it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 35.33it/s]
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 52.64it/s]
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 50.77it/s]
-Some weights of Router were not initialized from the model checkpoint at /fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-1B-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint and are newly initialized: ['weight_proj.bias', 'weight_proj.weight']
-You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
-You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
-Eval...
-Loading Tokenizer...
-Loading RM...
-<class 'peft.peft_model.PeftModel'> cuda:0
-[INFO]: Done
-{'prompt': 'Below is an instruction that describes a task, Write a response that appropriately completes the request. \n\nInstruction: Name the time length for me to wash the sun.\n\nAssistant:', 'completion': "The time length to wash the sun is not applicable. The Sun is a massive ball of hot, glowing gas. It's a star with a deep internal convective dynamic life systems that generates a magnetic field via a dynamo process. The Sun and its planetary system take up a negligible amount of the volume of the solar nebula, hence orbits the center of the Milky Way galaxy. As a result, it cannot be washed because it's not a physical object that can come into contact with water or any cleaning agent. It's purely a celestial object that exists in a gaseous state.", 'text': "Below is an instruction that describes a task, Write a response that appropriately completes the request. \n\nInstruction: Name the time length for me to wash the sun.\n\nAssistant:The time length to wash the sun is not applicable. The Sun is a massive ball of hot, glowing gas. It's a star with a deep internal convective dynamic life systems that generates a magnetic field via a dynamo process. The Sun and its planetary system take up a negligible amount of the volume of the solar nebula, hence orbits the center of the Milky Way galaxy. As a result, it cannot be washed because it's not a physical object that can come into contact with water or any cleaning agent. It's purely a celestial object that exists in a gaseous state."}
-Trainable parameters: 6147 / 1236410371 (0.00%)
-Traceback (most recent call last):
-  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/train_sft_llama3.py", line 482, in <module>
-    trainer = RouterSFTTrainer(
-  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/train_sft_llama3.py", line 27, in __init__
-    super().__init__(*args, **kwargs)
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/trl/trainer/sft_trainer.py", line 366, in __init__
-    processing_class = AutoTokenizer.from_pretrained(model_id)
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/models/auto/tokenization_auto.py", line 1069, in from_pretrained
-    return tokenizer_class_fast.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/tokenization_utils_base.py", line 2014, in from_pretrained
-    return cls._from_pretrained(
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/tokenization_utils_base.py", line 2052, in _from_pretrained
-    slow_tokenizer = (cls.slow_tokenizer_class)._from_pretrained(
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/tokenization_utils_base.py", line 2260, in _from_pretrained
-    tokenizer = cls(*init_inputs, **init_kwargs)
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/models/llama/tokenization_llama.py", line 171, in __init__
-    self.sp_model = self.get_spm_processor(kwargs.pop("from_slow", False))
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/transformers/models/llama/tokenization_llama.py", line 198, in get_spm_processor
-    tokenizer.Load(self.vocab_file)
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/sentencepiece/__init__.py", line 961, in Load
-    return self.LoadFromFile(model_file)
-  File "/home/nuoyax/anaconda3/envs/llama3/lib/python3.9/site-packages/sentencepiece/__init__.py", line 316, in LoadFromFile
-    return _sentencepiece.SentencePieceProcessor_LoadFromFile(self, arg)
-TypeError: not a string

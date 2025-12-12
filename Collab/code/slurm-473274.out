@@ -1,6 +1,0 @@
-Warning: Directory /fsx/nuoyax/checkpoints/llama3/router-dpo-key-pb-baseinstruct/test/ already exists. Overwriting...
-Output dir: /fsx/nuoyax/checkpoints/llama3/router-dpo-key-pb-baseinstruct/test/
-  File "/opt/hpcaas/.mounts/fs-074514506a8464fcb/home/nuoyax/token-level-MAC/Collab/code/train_dpo_llama3.py", line 214
-    ref_model_output = self.custom_concatenated_forward(self.ref_model, batch, multiplellm = True is_ref_model=True)
-                                                                                                  ^
-SyntaxError: invalid syntax

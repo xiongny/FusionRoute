@@ -1,204 +1,0 @@
-Running openhermes
-len(test_ds)=200
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.60it/s]
-0it [00:00, ?it/s]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-1it [00:12, 12.46s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-2it [00:19,  8.98s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-3it [00:24,  7.51s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-4it [00:33,  7.81s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-5it [00:44,  9.14s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-6it [00:55,  9.89s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-7it [01:07, 10.39s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-8it [01:11,  8.36s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-9it [01:15,  6.96s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-10it [01:26,  8.36s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-11it [01:38,  9.30s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-12it [01:41,  7.62s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-13it [01:53,  8.85s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-14it [02:05,  9.67s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-15it [02:11,  8.75s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-16it [02:16,  7.54s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-17it [02:27,  8.73s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-18it [02:39,  9.54s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-19it [02:50, 10.13s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-20it [03:00,  9.98s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-21it [03:12, 10.45s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-22it [03:18,  9.29s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-23it [03:30,  9.98s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-24it [03:39,  9.62s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-25it [03:45,  8.80s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-26it [03:49,  7.27s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-27it [03:54,  6.51s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-28it [04:05,  7.99s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-29it [04:17,  9.03s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-30it [04:19,  7.02s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-31it [04:31,  8.34s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-32it [04:36,  7.35s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-33it [04:43,  7.29s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-34it [04:47,  6.35s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-35it [04:58,  7.90s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-36it [05:10,  8.95s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-37it [05:21,  9.70s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-38it [05:28,  8.87s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-39it [05:40,  9.66s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-40it [05:44,  8.08s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-41it [05:50,  7.46s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-42it [05:53,  6.20s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-43it [05:57,  5.53s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-44it [06:09,  7.31s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-45it [06:20,  8.55s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-46it [06:24,  7.18s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-47it [06:29,  6.58s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-48it [06:41,  8.05s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-49it [06:53,  9.13s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-50it [06:56,  7.44s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-51it [07:07,  8.65s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-52it [07:19,  9.50s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-53it [07:27,  9.20s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-54it [07:32,  7.85s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-55it [07:44,  8.92s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-56it [07:51,  8.45s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-57it [07:58,  7.90s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-58it [08:02,  6.92s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-59it [08:14,  8.28s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-60it [08:25,  9.22s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-61it [08:37,  9.91s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-62it [08:48, 10.39s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-63it [09:00, 10.72s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-64it [09:11, 10.95s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-65it [09:23, 11.10s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-66it [09:27,  9.02s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-67it [09:29,  6.91s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-68it [09:40,  8.30s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-69it [09:45,  7.31s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-70it [09:57,  8.58s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-71it [10:08,  9.44s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-72it [10:20, 10.05s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-73it [10:29,  9.98s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-74it [10:41, 10.44s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-75it [10:52, 10.75s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-76it [11:01, 10.13s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-77it [11:13, 10.53s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-78it [11:23, 10.51s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-79it [11:35, 10.80s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-80it [11:46, 11.04s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-81it [11:55, 10.53s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-82it [12:06, 10.52s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-83it [12:12,  9.14s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-84it [12:15,  7.24s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-85it [12:26,  8.50s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-86it [12:36,  9.03s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-87it [12:48,  9.73s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-88it [12:59, 10.28s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-89it [13:10, 10.38s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-90it [13:21, 10.62s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-91it [13:33, 10.88s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-92it [13:44, 11.05s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-93it [13:56, 11.21s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-94it [14:00,  9.22s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-95it [14:12,  9.92s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-96it [14:23, 10.40s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-97it [14:35, 10.73s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-98it [14:46, 10.97s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-99it [14:56, 10.71s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-100it [15:07, 10.64s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-101it [15:18, 10.91s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-102it [15:30, 11.07s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-103it [15:42, 11.24s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-104it [15:50, 10.52s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-105it [16:02, 10.79s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-106it [16:13, 11.01s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-107it [16:25, 11.15s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-108it [16:36, 11.27s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-109it [16:48, 11.37s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-110it [17:00, 11.44s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-111it [17:11, 11.47s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-112it [17:16,  9.58s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-113it [17:28, 10.15s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-114it [17:39, 10.54s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-115it [17:49, 10.45s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-116it [18:01, 10.78s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-117it [18:13, 11.00s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-118it [18:24, 11.14s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-119it [18:35, 11.25s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-120it [18:47, 11.34s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-121it [18:50,  8.75s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-122it [18:58,  8.70s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-123it [19:05,  7.96s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-124it [19:16,  9.02s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-125it [19:28,  9.78s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-126it [19:39, 10.30s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-127it [19:51, 10.66s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-128it [19:58,  9.65s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-129it [20:03,  8.19s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-130it [20:11,  8.25s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-131it [20:22,  9.06s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-132it [20:26,  7.60s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-133it [20:38,  8.78s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-134it [20:43,  7.71s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-135it [20:55,  8.87s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-136it [21:06,  9.66s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-137it [21:11,  8.31s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-138it [21:23,  9.28s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-139it [21:34,  9.96s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-140it [21:46, 10.44s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-141it [21:57, 10.56s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-142it [22:08, 10.84s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-143it [22:20, 11.03s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-144it [22:30, 10.90s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-145it [22:36,  9.44s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-146it [22:46,  9.39s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-147it [22:57, 10.02s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-148it [23:06,  9.78s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-149it [23:18, 10.32s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-150it [23:29, 10.66s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-151it [23:41, 10.92s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-152it [23:52, 11.11s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-153it [24:04, 11.24s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-154it [24:10,  9.78s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-155it [24:20,  9.77s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-156it [24:32, 10.28s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-157it [24:43, 10.63s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-158it [24:50,  9.70s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-159it [25:02, 10.11s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-160it [25:08,  8.87s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-161it [25:19,  9.65s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-162it [25:31, 10.22s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-163it [25:42, 10.61s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-164it [25:54, 10.91s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-165it [25:59,  9.12s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-166it [26:09,  9.43s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-167it [26:17,  9.00s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-168it [26:21,  7.47s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-169it [26:32,  8.68s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-170it [26:38,  7.84s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-171it [26:50,  8.98s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-172it [26:59,  8.94s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-173it [27:10,  9.70s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-174it [27:17,  9.00s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-175it [27:23,  7.89s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-176it [27:34,  8.97s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-177it [27:46,  9.72s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-178it [27:57, 10.26s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-179it [28:01,  8.32s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-180it [28:13,  9.28s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-181it [28:24,  9.95s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-182it [28:36, 10.41s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-183it [28:43,  9.46s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-184it [28:49,  8.58s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-185it [29:01,  9.47s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-186it [29:07,  8.49s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-187it [29:12,  7.47s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-188it [29:20,  7.56s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-189it [29:31,  8.74s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-190it [29:43,  9.58s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-191it [29:50,  8.97s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-192it [29:54,  7.23s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-193it [30:00,  7.05s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-194it [30:12,  8.39s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-195it [30:16,  7.05s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-196it [30:21,  6.46s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-197it [30:32,  7.97s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-198it [30:40,  7.83s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-199it [30:42,  6.23s/it]Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
-200it [30:54,  7.82s/it]200it [30:54,  9.27s/it]
