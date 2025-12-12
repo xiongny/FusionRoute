@@ -1,8 +1,0 @@
-  0%|                                                                                               | 0/1 [00:00<?, ?it/s]You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2706: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
-  warnings.warn(
-Could not estimate the number of tokens of the input, floating-point operations will not be computed
-100%|███████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:06<00:00,  6.35s/it]
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/peft/tuners/lora/bnb.py:325: UserWarning: Merge lora module to 4-bit linear may get different generations due to rounding errors.
-  warnings.warn(
-{'train_runtime': 11.1899, 'train_samples_per_second': 0.894, 'train_steps_per_second': 0.089, 'train_loss': 1.3294169902801514, 'epoch': 1.0}

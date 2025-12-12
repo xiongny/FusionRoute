@@ -1,7 +1,0 @@
-  0%|                                                                                               | 0/1 [00:00<?, ?it/s]You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
-/home/nuoyax/anaconda3/envs/genarm/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2706: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
-  warnings.warn(
-`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
-Could not estimate the number of tokens of the input, floating-point operations will not be computed
-100%|███████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:05<00:00,  5.59s/it]
-{'train_runtime': 10.1086, 'train_samples_per_second': 0.989, 'train_steps_per_second': 0.099, 'train_loss': 1.3294169902801514, 'epoch': 1.0}
