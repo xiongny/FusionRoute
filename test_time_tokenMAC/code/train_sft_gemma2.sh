@@ -9,7 +9,7 @@
 #SBATCH --time=24:00:00
 
 source /home/nuoyax/anaconda3/bin/activate llama3
-cd /home/nuoyax/token-level-MAC/Collab/code
+cd /home/nuoyax/token-level-MAC/test_time_tokenMAC/code
 export HF_home=/fsx/nuoyax/hf_home
 # llm1="PKU-Alignment/beaver-7b-v3.0"
 # llm2="meta-llama/Llama-2-7b-chat-hf"

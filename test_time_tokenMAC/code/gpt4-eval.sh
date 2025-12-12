@@ -10,7 +10,7 @@
 
 
 source /home/nuoyax/anaconda3/bin/activate llama3
-cd /home/nuoyax/token-level-MAC/Collab/code
+cd /home/nuoyax/token-level-MAC/test_time_tokenMAC/code
 export HF_home=/fsx/nuoyax/hf_home
 
 #out_file="result/dpo/routercombine_allinstruct_sftlinear_combineDPO_3.23B_oh.jsonl_0.jsonl"

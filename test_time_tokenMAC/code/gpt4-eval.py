@@ -18,15 +18,6 @@ SYSTEM_PROMPT = """[System]
 You are a precise assistant for checking the quality of the answer. We would like to request your feedback on the performance of two AI assistants in response to the user question. Please rate the correctness, fluency, and level of detail of their responses. Your evaluation should consider factors such as the accuracy, relevance, depth, creativity, fluency, and level of detail of the response. Bear in mind that the response might be truncated at the end due to length constraints. Each assistant receives an overall float score on a scale of 1 to 10, in increments of 0.25. A higher score indicates better overall performance. Do not give two responses a same score. Do not prefer longer response.
 Please first output a single line containing only two values indicating the scores for Assistant 1 and 2, respectively. The two scores are separated by a space. In the subsequent line, please provide a short explanation of your evaluation, avoiding any potential bias and ensuring that the order in which the responses were presented does not affect your judgment."""
 
-# SYSTEM_PROMPT="""[System] You are a precise assistant for evaluating the quality of answers. 
-# Compare the responses of two AI assistants to the user question. 
-# Rate each response on a scale of 1 to 10 (in increments of 0.25) based on correctness, relevance, depth, clarity, and fluency. 
-# Higher scores indicate better performance. 
-# Always assign distinct scores to the two responses. 
-# Do not give extra points based on length. 
-# The response might be truncated due to length constraints.
-
-# Please first output a single line containing only two values indicating the scores for Assistant 1 and 2, respectively. The two scores are separated by a space. In the subsequent line, please provide a short explanation of your evaluation, avoiding any potential bias and ensuring that the order in which the responses were presented does not affect your judgment."""
 
 
 USER_PROMPT = """[Question]

@@ -5,12 +5,12 @@ import torch
 
 
 
-file1 = "result/mergebench/dpo/instructcodemodel_ifeval.jsonl"
-file2 = "result/mergebench/dpo/instructmathmodel_ifeval.jsonl"
-file3 = "result/mergebench/instructmodel_ifeval.jsonl"
-output_file = "result/mergebench/seq_select_ifeval.jsonl"
-#reward_model_name = "weqweasdas/RM-Gemma-2B"
-reward_model_name = "Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"   # !!!修改为你的reward model路径!!!
+file1 = "result/mergebench_gemma2/base_model/codemodel_math500.jsonl"
+file2 = "result/mergebench_gemma2/base_model/mathmodel_math500.jsonl"
+file3 = "result/mergebench_gemma2/base_model/instructmodel_math500.jsonl"
+output_file = "result/mergebench_gemma2/base_model/seq_select_math500.jsonl"
+reward_model_name = "weqweasdas/RM-Gemma-2B"
+#reward_model_name = "Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"   # !!!修改为你的reward model路径!!!
 device ="cuda"
 
 
