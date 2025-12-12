@@ -2,7 +2,7 @@ import json
 from PIL import Image, ImageDraw, ImageFont
 
 # ===== CONFIG =====
-input_file = "result/mergebench/writemodelindex_sft_ifeval.jsonl"
+input_file = "/home/nuoyax/token-level-MAC/Collab/code/result/winrate_final/8Bsft/writemodelindex_pb_0.jsonl"
 output_png = "model_index_general_sft.png"
 
 # 颜色映射
@@ -24,7 +24,7 @@ LINE_SPACING = 8
 with open(input_file, "r", encoding="utf-8") as f:
     data = json.load(f)
 
-first_dict = data[1]
+first_dict = data[14]
 prompt_text = first_dict["prompt"]
 model_index = first_dict["model_index"]
 
