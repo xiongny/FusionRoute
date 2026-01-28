@@ -7,7 +7,6 @@ import sys, os
 
 import re
 
-# 获取当前文件的绝对路径 -> 上一级目录
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(parent_dir)
 from transfer_ma_llama3 import ARGS
@@ -49,21 +48,21 @@ def extract(model_pred):
         # Pick last number without flag
         pred = preds[-1]
 
-    # 去掉逗号
+    
     pred = pred.replace(",", "")
 
-    # 支持整数/小数 以及 \frac{}{} / \dfrac{}{}
+    
     matches = re.findall(r"-?\d+\.?\d*|\\d?frac\{[^{}]*\}\{[^{}]*\}", pred)
 
     if len(matches) == 0:
         return INVALID_ANS
 
     if answer_flag:
-        pred = matches[0]   # 有 trigger，取第一个
+        pred = matches[0]   
     else:
-        pred = matches[-1]  # 没有 trigger，取最后一个
+        pred = matches[-1]  
 
-    # 去掉末尾的句号
+   
     if pred and pred[-1] == ".":
         pred = pred[:-1]
 
@@ -74,10 +73,10 @@ def extract_boxed(s):
     results = []
     i = 0
     while i < len(s):
-        # 找到 \boxed{
+        
         if s[i:i+7] == r'\boxed{':
             i += 7
-            stack = 1   # 用栈记录大括号嵌套
+            stack = 1   
             start = i
             while i < len(s) and stack > 0:
                 if s[i] == '{':
@@ -85,7 +84,7 @@ def extract_boxed(s):
                 elif s[i] == '}':
                     stack -= 1
                 i += 1
-            # 提取最外层大括号内的内容
+            
             results.append(s[start:i-1])
         else:
             i += 1
@@ -193,7 +192,6 @@ for item in data:
     if len(parts) > 1:
         response = parts[1].strip()
     else:
-        # 保持原始 response
         response = response.strip()
     response = response.split("####", 1)[0].strip()
     response = response.split("Assistant:",1)[0].strip()
@@ -215,7 +213,6 @@ for item in data:
     if len(parts) > 1:
         response2 = parts[1].strip()
     else:
-        # 保持原始 response
         response2 = response2.strip()
     response2 = response2.split("####", 1)[0].strip()
     response = response.split("Assistant:",1)[0].strip()
@@ -247,7 +244,6 @@ for i, result in enumerate(results):
     
     import signal
 
-# 超时处理函数
     def handler(signum, frame):
         raise TimeoutError("Test timed out")
     #print("test")
@@ -274,9 +270,6 @@ for i, result in enumerate(results):
             # print("ans:", ans)
             # print("ans2:", ans2)
             continue
-
-    
-    # 2. 执行测试
     
     all_passed = True 
     exec(test_list)
@@ -287,23 +280,6 @@ for i, result in enumerate(results):
     except Exception as e:
         print(f"Failed to work {func_name}")
         all_passed = False
-    # for test in test_list:
-        
-    #     try:
-    #         signal.alarm(5)  # 设置 10 秒超时
-    #         exec(test)
-    #         signal.alarm(0)   # 清除闹钟
-    #         print(f"Passed: {test}")
-    #         #pass_count += 1
-    #     except TimeoutError:
-    #         print(f"Error: Test timed out -> {test}")
-    #         all_passed = False
-    #     except AssertionError:
-    #         print(f"Failed: {test}")
-    #         all_passed = False
-    #     except Exception as e:
-    #         print(f"Error in test '{test}': {e}")
-    #         all_passed = False
     if all_passed:
         pass_count += 1
     print("pass_count:", pass_count)

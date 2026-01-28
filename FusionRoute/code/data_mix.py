@@ -7,7 +7,6 @@ oh_ds = load_from_disk("/fsx/nuoyax/dataset/openhermes_format")
 pb_train = pb_ds["train"].select(range(min(len(pb_ds["train"]),50000)))
 oh_train = oh_ds["train"].select(range(min(len(oh_ds["train"]),50000)))
 
-# test 保留全部
 pb_test = pb_ds["test"]
 oh_test = oh_ds["test"]
 

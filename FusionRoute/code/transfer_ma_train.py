@@ -262,8 +262,8 @@ class ARGS:
 
 
             
-            gc.collect()               # 触发 Python 垃圾回收，清理无用 CPU 对象
-            torch.cuda.empty_cache()   # 释放 PyTorch 保留的 GPU 内存缓存
+            gc.collect()              
+            torch.cuda.empty_cache()  
         
         if self.collab == "router_weight":
             all_logits = torch.cat(all_logits, dim=1)

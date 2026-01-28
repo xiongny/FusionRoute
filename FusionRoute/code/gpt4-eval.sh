@@ -9,25 +9,27 @@
 #SBATCH --time=24:00:00
 
 
-source /home/nuoyax/anaconda3/bin/activate llama3
-cd /home/nuoyax/token-level-MAC/test_time_tokenMAC/code
-export HF_home=/fsx/nuoyax/hf_home
+source /home/nuoyax/anaconda3/bin/activate tq
+cd /home/nuoyax/FusionRoute/FusionRoute/code
+export HF_home="/data/user_data/nuoyax/model-alpaca"
 
 #out_file="result/dpo/routercombine_allinstruct_sftlinear_combineDPO_3.23B_oh.jsonl_0.jsonl"
 #out_file2="result/base/collab_ray_oh_allinstruct_0.jsonl"
-#out_file2="result/winrate_final/8Bfinetune/llama_pb.jsonl"
+out_file2="result/winrate_final/8Bfinetune/llama_pb.jsonl"
+out_file="result/winrate_final/basemodel/instructmodel_pb.jsonl"
 #out_file="result/winrate_final/basemodel/seq_select_pb.jsonl"
 #out_file="result/winrate_final/8Bsftdpomix/llama_weight3_combinetraining_onlymodel_pb_0.jsonl"
 
 #out_file2="result/winrate_final/gemma2/finetune/dpo_finetune_pb.jsonl"
+#out_file="result/winrate_final/gemma2/basemodel/instructmodel_pb.jsonl"
 #out_file2="result/winrate_final/gemma2/sft/mergebenchinstruct_pb_onlymodel_0.jsonl"
-out_file2="result/winrate_final/gemma2/basemodel/seq_select_pb.jsonl"
-out_file="result/winrate_final/gemma2/sftdpomix/mergebenchinstruct_combinetraining_pb.jsonl"
+#out_file2="result/winrate_final/gemma2/basemodel/seq_select_pb.jsonl"
+#out_file="result/winrate_final/gemma2/sftdpomix/mergebenchinstruct_combinetraining_pb.jsonl"
 #out_file2="result/winrate_final/merging/DARE_1.0_0.9_pb.jsonl"
 #out_file2="result/winrate_final/8Bsftdpomix/llama_pb.jsonl"
 
 #out_file2="result/winrate_final/merging/DARE_pb.jsonl"
-out_path="result/winrate/gemma2/pb_sftdpomix_combinetraining_vs_seq_select.json"
+out_path="result/winrate/final/pb_basemodel_vs_finetune.json"
 #rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 #rm_model="weqweasdas/hh_rlhf_rm_open_llama_3b"
 #rm_model="argsearch/llama-7b-rm-float32"

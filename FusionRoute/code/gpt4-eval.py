@@ -70,7 +70,7 @@ def remove_repeated_tail_block(text: str) -> str:
 
 
 def gpt4_eval(sys_prompt: str, user_prompt: str) -> str:
-    """调用 GPT-4o 生成结果，最多重试 3 次"""
+    
     for attempt in range(1):
         try:
             response = client.chat.completions.create(
@@ -84,8 +84,6 @@ def gpt4_eval(sys_prompt: str, user_prompt: str) -> str:
                     )
             return response.choices[0].message.content.strip()
         except Exception as ex:
-            print(f"[第 {attempt+1} 次失败] {ex}")
-            print("user_prompt:", user_prompt)
             time.sleep(3)
             return "error"
 
@@ -166,10 +164,10 @@ if __name__ == "__main__":
         "lose": lose,
         "evaluations": evaluations,
     }
-    output_path = args.out_path  # 你可以换成 args 传进来的路径
+    output_path = args.out_path 
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"结果已保存到 {output_path}")
+    print(f"Save to {output_path}")
     #print("win rate", win + (1/2))
     

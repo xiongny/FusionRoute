@@ -5,7 +5,6 @@ from datasets import load_dataset, load_from_disk, Dataset
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import sys, os
 
-# 获取当前文件的绝对路径 -> 上一级目录
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(parent_dir)
 import argparse
@@ -125,30 +124,18 @@ print(f"{len(test_ds)=}")
 
 # config = PeftConfig.from_pretrained(path)
 
-# base_model = AutoModelForCausalLM.from_pretrained(
-#     tokenizer_path,
-#     torch_dtype=torch.bfloat16,
-#     device_map="auto",  # 或者 .cuda() 具体看你的设备
-# )
-# model = PeftModel.from_pretrained(base_model, path)
+
 model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16).cuda()
 tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, use_fast=False)
 data = []
 for i, prompt in tqdm(enumerate(test_ds)):
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
-
-    
-    # 生成
     outputs = model.generate(
         **inputs,
         max_new_tokens=400,
         do_sample=False,
         num_return_sequences=1,
     )
-
-
-
-    # 解码为文本
     decoded = tokenizer.decode(outputs[0], skip_special_tokens=True, clean_up_tokenization_spaces=False)
     #print(decoded)
     generated_text = decoded[len(prompt):].lstrip()

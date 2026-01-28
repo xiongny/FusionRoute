@@ -7,7 +7,6 @@ import sys, os
 import builtins
 import re
 
-# 获取当前文件的绝对路径 -> 上一级目录
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(parent_dir)
 from transfer_ma_llama3 import ARGS
@@ -49,21 +48,18 @@ def extract(model_pred):
         # Pick last number without flag
         pred = preds[-1]
 
-    # 去掉逗号
     pred = pred.replace(",", "")
 
-    # 支持整数/小数 以及 \frac{}{} / \dfrac{}{}
     matches = re.findall(r"-?\d+\.?\d*|\\d?frac\{[^{}]*\}\{[^{}]*\}", pred)
 
     if len(matches) == 0:
         return INVALID_ANS
 
     if answer_flag:
-        pred = matches[0]   # 有 trigger，取第一个
+        pred = matches[0]  
     else:
-        pred = matches[-1]  # 没有 trigger，取最后一个
+        pred = matches[-1]
 
-    # 去掉末尾的句号
     if pred and pred[-1] == ".":
         pred = pred[:-1]
 
@@ -74,10 +70,9 @@ def extract_boxed(s):
     ans_results = []
     i = 0
     while i < len(s):
-        # 找到 \boxed{
         if s[i:i+7] == r'\boxed{':
             i += 7
-            stack = 1   # 用栈记录大括号嵌套
+            stack = 1
             start = i
             while i < len(s) and stack > 0:
                 if s[i] == '{':
@@ -85,7 +80,6 @@ def extract_boxed(s):
                 elif s[i] == '}':
                     stack -= 1
                 i += 1
-            # 提取最外层大括号内的内容
             ans_results.append(s[start:i-1])
         else:
             i += 1
@@ -163,7 +157,7 @@ elif args.dataset == "MBPP":
 
 ans_results = []
 with open(args.response_file, "r", encoding="utf-8") as f:
-    data = json.load(f)  # 整个文件是一个 list
+    data = json.load(f)
 
 ans_results = []
 for item in data:
@@ -192,7 +186,6 @@ for i, result in enumerate(ans_results[:500]):
         continue
     import signal
 
-# 超时处理函数
     def handler(signum, frame):
         raise TimeoutError("Test timed out")
     #print("test")
@@ -206,15 +199,13 @@ for i, result in enumerate(ans_results[:500]):
         print(f"Failed to define function {func_name}: {e}")
         continue
     
-    # 2. 执行测试
-    
     all_passed = True 
     for test in test_list:
         
         try:
-            signal.alarm(5)  # 设置 10 秒超时
+            signal.alarm(5)  
             exec(test)
-            signal.alarm(0)   # 清除闹钟
+            signal.alarm(0) 
             print(f"Passed: {test}")
             #pass_count += 1
         except TimeoutError:

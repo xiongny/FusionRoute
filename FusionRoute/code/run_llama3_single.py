@@ -69,47 +69,25 @@ if dataset == "ultrafeedback":
 
 # random.shuffle(test_ds)
 test_ds = test_ds[:500]
-
-
-
-#path="/fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-1B-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
-#path = "/fsx/nuoyax/checkpoints/openhermes_format/dpo/llama3.2-3B-dpo-HH-epoch_1-beta_0.1-lr_1e-5-bs_32/final_checkpoint"
 path = args.model
 
-
-#path="MergeBench/Llama-3.1-8B-Instruct_math"
 tokenizer_path = args.tokenizer_path
 #tokenizer_path = "allenai/Llama-3.1-Tulu-3.1-8B"
 #truncated_ds = random.sample(test_ds, end_idx)
 
 print(f"{len(test_ds)=}")
 
-# config = PeftConfig.from_pretrained(path)
-
-# base_model = AutoModelForCausalLM.from_pretrained(
-#     tokenizer_path,
-#     torch_dtype=torch.bfloat16,
-#     device_map="auto",  # 或者 .cuda() 具体看你的设备
-# )
-# model = PeftModel.from_pretrained(base_model, path)
 model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16).cuda()
 tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, use_fast=False)
 data = []
 for i, prompt in tqdm(enumerate(test_ds)):
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
-
-    
-    # 生成
     outputs = model.generate(
         **inputs,
         max_new_tokens=400,
         do_sample=False,
         num_return_sequences=1,
     )
-
-
-
-    # 解码为文本
     decoded = tokenizer.decode(outputs[0], skip_special_tokens=True)
     #print(decoded)
     generated_text = decoded[len(prompt):].lstrip()

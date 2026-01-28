@@ -7,7 +7,6 @@ import sys, os
 
 import re
 
-# 获取当前文件的绝对路径 -> 上一级目录
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(parent_dir)
 from transfer_ma_llama3 import ARGS
@@ -49,21 +48,18 @@ def extract(model_pred):
         # Pick last number without flag
         pred = preds[-1]
 
-    # 去掉逗号
     pred = pred.replace(",", "")
 
-    # 支持整数/小数 以及 \frac{}{} / \dfrac{}{}
     matches = re.findall(r"-?\d+\.?\d*|\\d?frac\{[^{}]*\}\{[^{}]*\}", pred)
 
     if len(matches) == 0:
         return '0'
 
     if answer_flag:
-        pred = matches[0]   # 有 trigger，取第一个
+        pred = matches[0]   
     else:
-        pred = matches[-1]  # 没有 trigger，取最后一个
+        pred = matches[-1] 
 
-    # 去掉末尾的句号
     if pred and pred[-1] == ".":
         pred = pred[:-1]
 
@@ -74,10 +70,9 @@ def extract_boxed(s):
     results = []
     i = 0
     while i < len(s):
-        # 找到 \boxed{
         if s[i:i+7] == r'\boxed{':
             i += 7
-            stack = 1   # 用栈记录大括号嵌套
+            stack = 1  
             start = i
             while i < len(s) and stack > 0:
                 if s[i] == '{':
@@ -85,7 +80,6 @@ def extract_boxed(s):
                 elif s[i] == '}':
                     stack -= 1
                 i += 1
-            # 提取最外层大括号内的内容
             results.append(s[start:i-1])
         else:
             i += 1
@@ -154,7 +148,7 @@ elif args.dataset == "MATH500":
 
 results = []
 with open(args.response_file, "r", encoding="utf-8") as f:
-    data = json.load(f)  # 整个文件是一个 list
+    data = json.load(f)
 
 results = []
 for item in data:
@@ -163,7 +157,7 @@ for item in data:
     # num = float(final_ans)
     if final_ans.replace('.', '', 1).isdigit():
         num = float(final_ans)
-        if num.is_integer():  # 判断是否是整数
+        if num.is_integer():
             final_ans = str(int(num))
         else:
             final_ans = str(num)

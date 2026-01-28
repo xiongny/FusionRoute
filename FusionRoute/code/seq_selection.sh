@@ -8,7 +8,7 @@
 #SBATCH --time=12:00:00
 
 source /home/nuoyax/anaconda3/bin/activate llama3
-cd /home/nuoyax/token-level-MAC/test_time_tokenMAC/code
+cd /home/nuoyax/FusionRoute/FusionRoute/code
 export HF_home=/fsx/nuoyax/hf_home
 
 python seq_selection.py 

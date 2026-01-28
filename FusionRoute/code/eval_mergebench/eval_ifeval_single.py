@@ -5,7 +5,6 @@ from datasets import load_dataset, load_from_disk, Dataset
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import sys, os
 
-# 获取当前文件的绝对路径 -> 上一级目录
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(parent_dir)
 import argparse
@@ -103,7 +102,6 @@ elif args.dataset == "Ifeval":
     print("Running Ifeval")
     ds = load_dataset("google/IFEval", split="train")
     def filter_fn(example):
-    # 如果列表里有 "length_constraints"，就不要
         return all("length_constraints" not in instr for instr in example["instruction_id_list"])
     ds = ds.filter(filter_fn)
     print("length:", len(ds))
@@ -141,7 +139,7 @@ print(f"{len(test_ds)=}")
 # base_model = AutoModelForCausalLM.from_pretrained(
 #     tokenizer_path,
 #     torch_dtype=torch.bfloat16,
-#     device_map="auto",  # 或者 .cuda() 具体看你的设备
+#     device_map="auto",
 # )
 # model = PeftModel.from_pretrained(base_model, path)
 model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16).cuda()
@@ -151,7 +149,7 @@ for i, prompt in tqdm(enumerate(test_ds)):
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
 
     
-    # 生成
+
     outputs = model.generate(
         **inputs,
         max_new_tokens=400,
@@ -161,7 +159,6 @@ for i, prompt in tqdm(enumerate(test_ds)):
 
 
 
-    # 解码为文本
     decoded = tokenizer.decode(outputs[0], skip_special_tokens=True)
     #print(decoded)
     generated_text = decoded[len(prompt):].lstrip()
