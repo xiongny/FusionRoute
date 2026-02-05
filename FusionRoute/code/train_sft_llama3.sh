@@ -31,8 +31,8 @@ tokenizer_base_model="meta-llama/Llama-3.1-8B-Instruct"
 
 rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 router_path=""
-sw_path="/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
-output_dir="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-weight3-test-lrcosine-allinstructversion-metallama3.1-8B/"
+sw_path=""
+output_dir="" ### The output dir
 
 if [ -d "${output_dir}" ]; then
     echo "Warning: Directory ${output_dir} already exists. Overwriting..."
