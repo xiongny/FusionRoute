@@ -29,8 +29,8 @@ tokenizer_base_model="meta-llama/Llama-3.1-8B-Instruct"
 
 rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 
-router_path="/fsx/nuoyax/checkpoints/ultrafeedback/router-llama2-30b/onlyscoreloss/30b-arm-mix-epoch_5-beta_0.05-lr_1e-3-bs_32/final_checkpoint"
-sw_path="/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
+router_path=" "
+sw_path=" "
 output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-weight0.5-combinetraining-metallama3.1-8B-afterSFT-mergebench/"
 
 if [ -d "${output_dir}" ]; then

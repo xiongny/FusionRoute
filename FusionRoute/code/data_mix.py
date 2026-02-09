@@ -16,8 +16,8 @@ print(oh_ds.column_names)
 def convert_pb(example):
     return {
         "prompt": example["prompt"],
-        "chosen": example["completion"],     # completion -> chosen
-        "rejected": "N/A",                   # SFT 没有 rejected
+        "chosen": example["completion"],     
+        "rejected": "N/A",                   
         "label": "sft"
     }
 
@@ -40,7 +40,7 @@ merged_train = merged_train.shuffle(seed=42)
 
 merged_test = concatenate_datasets([pb_test_converted, oh_test_converted])
 
-# 6. 重新组装成 DatasetDict
+
 merged_ds = DatasetDict({
     "train": merged_train,
     "test": merged_test
@@ -48,6 +48,3 @@ merged_ds = DatasetDict({
 
 print(merged_ds["train"][:10])
 merged_ds.save_to_disk("/fsx/nuoyax/dataset/pb_oh_mix")
-
-
-#print(mixed_dataset["train"][0]["prompt"])

@@ -36,7 +36,7 @@ def _is_peft_model(model):
 class RouterSFTTrainer(SFTTrainer):
     def __init__(self, search_obj, tokenizer, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.search = search_obj  # 你的 search 对象，包含router和generate
+        self.search = search_obj  # contain router and generate
         self.tokenizer = tokenizer
         self.router = self.search.router.to("cuda:3")
 
@@ -50,9 +50,6 @@ class RouterSFTTrainer(SFTTrainer):
             tokens_1 = tokens.to("cuda:1")
             tokens_2 = tokens.to("cuda:2")
 
-            #tokens_3 = tokens.to("cuda:3")
-            #tokens = self.search.tokenizer1(text, return_tensors="pt", truncation=True, max_length=512).input_ids.to(model.device)
-            # 调用generate，获取all_logits
             router = self.router
             #print("router.device:", router.device)
             LLM1 = self.search.LLM1
@@ -90,49 +87,42 @@ class RouterSFTTrainer(SFTTrainer):
             #print("router_scores:", router_scores)
             router_scores = router_scores[:, :-1, :]
             
-            #router_scores = torch.clamp(router_scores, min=-10.0, max=10.0)
-            router_logits = router_output.logits[:, :-1,:logits2.shape[-1]]  # [batch, seq_len, vocab]
-            router_logits = router_logits.to(router.device)  # 确保在 router 的设备上
+            
+            router_logits = router_output.logits[:, :-1,:logits2.shape[-1]] 
+            router_logits = router_logits.to(router.device)
 
             router_scores = torch.softmax(router_scores, dim=-1)
             
 
             score1, score2, score3 = router_scores[..., 0], router_scores[..., 1], router_scores[..., 2]
-            #score1, score2, score3, score4 = router_scores[..., 0], router_scores[..., 1], router_scores[..., 2], router_scores[..., 3]
-
-            # 扩展最后一维以匹配 logits 的 vocab size
+            
+            
             score1 = score1.unsqueeze(-1)  # [batch, seq_len, 1]
             score2 = score2.unsqueeze(-1)
             score3 = score3.unsqueeze(-1)
-            #score4 = score4.unsqueeze(-1)
 
-            # 直接加权求和，避免 stack 占用额外显存
+            
             combined_logits = (
                 logits1.to(router.device) * score1 +
                 logits2.to(router.device) * score2 +
                 logits3.to(router.device) * score3 
-                #+ router_logits * score4
-                #+ router_logits * score4
             )
             
 
             pred1 = torch.argmax(logits1, dim=-1).to(router.device).detach()  # [batch, seq_len]
             pred2 = torch.argmax(logits2, dim=-1).to(router.device).detach()
             pred3 = torch.argmax(logits3, dim=-1).to(router.device).detach()
-            #pred4 = torch.argmax(router_logits, dim=-1).to(router.device).detach()
+            
             del logits1, logits2, logits3
-            #del logits1, logits2
-            #torch.cuda.empty_cache()
+            
 
-            same_prediction_mask = (pred1 == pred2) & (pred2 == pred3) #& (pred3 == pred4)
-            ####
-
+            same_prediction_mask = (pred1 == pred2) & (pred2 == pred3) 
 
 
             
             labels = inputs["labels"]
-            #print("labels:", labels)
-            shift_labels = labels[:, 1:].contiguous().to(router.device)  # [batch, seq_len]
+            
+            shift_labels = labels[:, 1:].contiguous().to(router.device) 
             
             
 
@@ -144,67 +134,24 @@ class RouterSFTTrainer(SFTTrainer):
             loss_fct = torch.nn.CrossEntropyLoss(ignore_index=-100)
             
 
-            combine_training = False
-
-            ######
-            if combine_training == True:
-                extra_logits = (combined_logits.detach() + router_logits) / 2
-            ######
-
-
-                loss = loss_fct(
-                    combined_logits.view(-1, combined_logits.size(-1)),
-                    new_shift_labels.view(-1)
-                )
-                router_lm_loss2 = loss_fct(
-                    extra_logits.contiguous().view(-1, extra_logits.size(-1)),
-                    shift_labels.view(-1)
-                )
-                
-            else:
-                loss = loss_fct(
-                    combined_logits.view(-1, combined_logits.size(-1)),
-                    new_shift_labels.view(-1)
-                )
-                router_lm_loss2 = 0
             
-            
-            
-            
+            loss = loss_fct(
+                combined_logits.view(-1, combined_logits.size(-1)),
+                new_shift_labels.view(-1)
+            )
 
-
-            
-
-                # 用同样的 shift_labels
-
-            
-            
+            # SFT loss:    
             router_lm_loss = loss_fct(
                 router_logits.contiguous().view(-1, router_logits.size(-1)),
                 shift_labels.view(-1)
             )
-            # if (
-            #     self.args.average_tokens_across_devices
-            #     and (self.model_accepts_loss_kwargs or self.compute_loss_func)
-            #     and num_items_in_batch is not None
-            # ):
-            #     router_lm_loss *= self.accelerator.num_processes if self.args.n_gpu <= 1 else self.args.n_gpu
-
-            
-            
-            #router_lm_loss = #router_output.loss
-
-                # 总loss = MoE加权loss + router本身的loss
-            total_loss = loss + 3 * router_lm_loss + 3 * router_lm_loss2
+           
+            total_loss = loss + 3 * router_lm_loss
             #total_loss = router_lm_loss
-            print("loss:", loss, "router_lm_loss:",  router_lm_loss, "router_lm_loss2", router_lm_loss2)
-            #total_loss =  loss + router_lm_loss   +  router_lm_loss2
-            total_loss = total_loss.to("cuda:0")
-            # del out1
-            # del out2
-            # del out3
+            print("loss:", loss, "router_lm_loss:",  router_lm_loss)
             
-            #del out4
+            total_loss = total_loss.to("cuda:0")
+            
             gc.collect()
             torch.cuda.empty_cache()
             
@@ -259,13 +206,12 @@ print(f"{args=}")
 from typing import Sequence, Dict
 import torch
 
-IGNORE_INDEX = -100  # 你原来代码里没给，但通常是 -100
+IGNORE_INDEX = -100
 
 from typing import Sequence, Dict
 import torch
 
-IGNORE_INDEX = -100  # CrossEntropyLoss 默认忽略标签id
-
+IGNORE_INDEX = -100
 class DataCollatorForPromptCompletion:
     def __init__(self, tokenizer, max_length=1024):
         self.tokenizer = tokenizer
@@ -280,30 +226,30 @@ class DataCollatorForPromptCompletion:
             prompt = instance["prompt"]
             completion = instance["completion"]
 
-            # 编码 prompt 和 completion
+            
             prompt_ids = self.tokenizer.encode(prompt, add_special_tokens=False)
             completion_ids = self.tokenizer.encode(completion, add_special_tokens=False)
 
-            # 拼接 input_ids
+            
             input_ids = prompt_ids + completion_ids
             prompt_len = len(prompt_ids)
 
-            # 截断，保证不超过 max_length
+            
             if len(input_ids) > self.max_length:
                 input_ids = input_ids[:self.max_length]
                 prompt_len = min(prompt_len, self.max_length)
 
             input_ids_tensor = torch.tensor(input_ids, dtype=torch.long)
 
-            # labels 初始化为 input_ids 内容
+            
             labels = input_ids_tensor.clone()
-            # prompt 部分用 IGNORE_INDEX 屏蔽
+            
             labels[:prompt_len] = IGNORE_INDEX
 
             input_ids_list.append(input_ids_tensor)
             labels_list.append(labels)
 
-        # 左侧 padding （flip-pad-flip）保证左对齐
+        
         input_ids_padded = torch.nn.utils.rnn.pad_sequence(
             [ids.flip(0) for ids in input_ids_list],
             batch_first=True,
@@ -337,7 +283,7 @@ if not cfg_path.exists():
     exit(1)
     
 out_path = Path(args.out_file + f"_ours.jsonl")
-#print("output_path:", output_path)
+
 
 if not out_path.exists() and args.recover:
     print("ERROR: out_path DOESN'T exist!")
@@ -369,44 +315,6 @@ print(f"[INFO]: Out_file: ({args.out_file=})")
 
 
 
-if args.dataset == "Dahoas/full-hh-rlhf":
-    # FOR HHRLHF
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["prompt"]
-
-elif args.dataset == "openbmb/UltraFeedback":
-    print("Running openbmb/UltraFeedback")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["instruction"]
-
-
-elif args.dataset == "berkeley-nest/Nectar":
-    print("Running berkeley-nest/Nectar")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["prompt"]
-
-elif args.dataset == "ultrafeedback":
-    # print("Running HuggingFaceH4/ultrafeedback_binarized")
-    # train_ds = load_dataset("HuggingFaceH4/ultrafeedback_binarized", split="train_prefs")
-    # test_ds = load_dataset("HuggingFaceH4/ultrafeedback_binarized", split=args.split)
-    # train_ds = train_ds.filter(lambda example: len(example["prompt"]) + len(example["chosen"][1]["content"]) <= 800)
-    # train_ds = [ 
-    #     "\n\nUser: " + example["prompt"] + "\n\nAssistant: " + example["chosen"][1]["content"]
-    #     for example in train_ds
-    # ]
-    # test_ds = test_ds.filter(lambda example: len(example["prompt"])+ len(example["chosen"][1]["content"]) <= 800)
-    # test_ds = [ 
-    #     "\n\nUser: " + example["prompt"] + "\n\nAssistant: " + example["chosen"][1]["content"]
-    #     for example in test_ds
-    # ]
-    print("Running HuggingFaceH4/ultrafeedback_binarized")
-    ds = load_from_disk("/fsx/nuoyax/dataset/uf_train")
-    
-    train_ds = ds["train"]
-    #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 700)
-    test_ds = ds["test"]
-    #test_ds = test_ds.filter(lambda example:len(example["text"])<=700)
-
 elif args.dataset == "perfectblend":
     print("Running PerfectBlend dataset")
     ds = load_from_disk("/fsx/nuoyax/dataset/pb_train")
@@ -415,19 +323,6 @@ elif args.dataset == "perfectblend":
     #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 900)
     test_ds = ds["test"]
     train_ds = train_ds.select(range(min(len(train_ds), 100000)))
-elif args.dataset == "perfectblend_safety":
-    print("running perfectblend&safety")
-    ds = load_from_disk("/fsx/nuoyax/dataset/pb_train")
-    ds2 = load_from_disk("/fsx/nuoyax/dataset/wildguard")
-    
-    train_ds = ds["train"]
-    train_ds = train_ds.select(range(min(len(train_ds), 100000)))
-    train_ds = train_ds + ds2["train"]
-
-
-    #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 900)
-    test_ds = ds["test"]
-    test_ds = test_ds + ds2["test"]
 
 elif args.dataset == "openhermes":
     print("Running PerfectBlend dataset")
@@ -441,45 +336,15 @@ elif args.dataset == "openhermes":
     test_ds = test_ds.map(lambda x: {"completion": x["chosen"]}, remove_columns=["chosen"])
 
     
-    
-
-elif args.dataset == "openai/webgpt_comparisons":
-    print("Running webgpt_comparisons")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["question"]
-
-elif args.dataset == "mix":
-    print("Running mixed_dataset3")
-    test_ds = load_from_disk("/fsx/nuoyax/dataset/mixed_dataset3")
-    test_ds = test_ds[args.split]
-    filtered_ds = test_ds.filter(lambda example: len(example["prompt"]) <= 512)
-    test_ds = filtered_ds["prompt"]
-
-elif args.dataset == "mix-llama3":
-    print("Running gsm8k")
-    dataset = load_from_disk("/fsx/nuoyax/dataset/mix-llama3")
-    train_ds = dataset["train"]
-    test_ds = dataset["test"]
-    #test_ds = test_ds.select(range(args.run_percent))
-    #filtered_ds = test_ds.filter(lambda example: len(example["question"]) <= 512)
-    train_ds = train_ds["text"]
-    test_ds = test_ds["text"]
-    #train_ds = train_ds["text"]
-
-    
 
 
 
 end_idx = int(len(test_ds) * (args.run_percent/100.))
 print(f"[INFO]: {end_idx=}, {len(test_ds)=}")
 
-#truncated_ds = test_ds[0:end_idx]
-# random.seed(42)
-# random.shuffle(test_ds)
-# #truncated_ds = test_ds[chunk * end_idx:(chunk+1) * end_idx]
+
 truncated_ds = test_ds
-#random.seed(42)
-#truncated_ds = random.sample(test_ds, end_idx)
+
 
 print(f"{len(truncated_ds)=}")
 
@@ -491,12 +356,8 @@ search = ARGS(idx=idx, llm_list=llm_list, rm=args.rm_model, need_lora=args.need_
 print(f"[INFO]: Done")
 print(search.tokenizer1)
 
-# train_dataset = Dataset.from_dict({"text": train_ds})
-# #train_dataset = train_dataset.select(range(10))
-# eval_dataset = Dataset.from_dict({"text": truncated_ds})
-#train_dataset = train_ds.select(range(min(len(train_ds), 200000)))
 train_dataset = train_ds
-#train_dataset = train_ds.select(range(min(len(train_ds), 10)))
+
 eval_dataset = test_ds
 print(train_dataset[0])
 
@@ -518,12 +379,10 @@ for llm in [search.LLM1, search.LLM2, search.LLM3]:
         param.requires_grad = False
 
 data_collator = DataCollatorForPromptCompletion(tokenizer=search.tokenizer1)
-# 使用示例
-#search.router = search.router.float()
-#search.router.gradient_checkpointing_enable()
+
 training_args = SFTConfig(
     output_dir=args.output_path,
-    per_device_train_batch_size=1,  # 根据显存调整
+    per_device_train_batch_size=1, 
     num_train_epochs=1,
     logging_steps=10,
     save_steps=2000,
@@ -540,7 +399,7 @@ training_args = SFTConfig(
 )
 
 trainer = RouterSFTTrainer(
-    model=search.router,   # 只训练router参数
+    model=search.router,
     args=training_args,
     train_dataset=train_dataset,  
     eval_dataset=eval_dataset,
@@ -551,7 +410,7 @@ trainer = RouterSFTTrainer(
     callbacks=[],
 )
 # trainer = SFTTrainer(
-#     model=search.router,   # 只训练router参数
+#     model=search.router,  
 #     args=training_args,
 #     train_dataset=train_dataset,  
 #     eval_dataset=eval_dataset,

@@ -9,11 +9,7 @@ class Router(LlamaForCausalLM):
     def __init__(self, config, n=3):
         super().__init__(config)
         self.n = n
-        # self.weight_proj =  nn.Sequential(
-        #     nn.Linear(config.hidden_size, config.hidden_size),
-        #     nn.ReLU(),
-        #     nn.Linear(config.hidden_size, n)
-        # ) # n is the number of LLMs.
+        
         self.weight_proj = nn.Linear(config.hidden_size, self.n)
         #print("weight_proj.requires_grad:", self.weight_proj.weight.requires_grad)
 

@@ -104,41 +104,10 @@ print(f"[INFO]: Out_file: ({args.out_file=})")
 
 
 
-if args.dataset == "Dahoas/full-hh-rlhf":
-    # FOR HHRLHF
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["prompt"]
-
-elif args.dataset == "openbmb/UltraFeedback":
-    print("Running openbmb/UltraFeedback")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["instruction"]
 
 
-elif args.dataset == "berkeley-nest/Nectar":
-    print("Running berkeley-nest/Nectar")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["prompt"]
 
-elif args.dataset == "ultrafeedback":
-    print("Running HuggingFaceH4/ultrafeedback_binarized")
-    test_ds = load_dataset("HuggingFaceH4/ultrafeedback_binarized", split=args.split)
-    
-    test_ds = test_ds.filter(lambda example: len(example["prompt"]) <= 512)
-    test_ds = test_ds["prompt"]
-    test_ds = ["\n\nUser: " + p + "\n\nAssistant: " for p in test_ds]
 
-elif args.dataset == "openai/webgpt_comparisons":
-    print("Running webgpt_comparisons")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["question"]
-
-elif args.dataset == "mix":
-    print("Running mixed_dataset3")
-    test_ds = load_from_disk("/fsx/nuoyax/dataset/mixed_dataset3")
-    test_ds = test_ds[args.split]
-    filtered_ds = test_ds.filter(lambda example: len(example["prompt"]) <= 512)
-    test_ds = filtered_ds["prompt"]
 
 elif args.dataset == "perfectblend":
     print("Running perfectblend")
@@ -172,10 +141,8 @@ elif args.dataset == "openhermes":
 #random.seed(42)
 #random.shuffle(test_ds)
 #truncated_ds = test_ds[chunk * end_idx:(chunk+1) * end_idx]
-if args.collab == "collab":
-    truncated_ds = test_ds[:500]
-else:
-    truncated_ds = test_ds[:500]
+
+truncated_ds = test_ds[:500]
 #random.seed(42)
 #truncated_ds = random.sample(test_ds, end_idx)
 
@@ -196,15 +163,6 @@ def runprompt(prompt: str, prompt_llm1:str, prompt_llm2:str, rm_weight=0., topk=
     
     raw_tokens = tokens[0].detach().cpu().numpy().tolist()
     tokens_text = search.tokens_to_text(tokens)[0]
-    #tokens_next = search.colored_text(tokens, model_index)
-    
-    # for i in range(len(model_index)):
-    #     if model_index[i] == 0:
-    #         temp_token = tokens[0][i].unsqueeze(0)
-    #         #print("token_model_0, index:", search.tokens_to_text(temp_token), i)
-    #     elif model_index[i] == 1:
-    #         temp_token = tokens[0][i].unsqueeze(0)
-    #         #print("token_model_1, index:", search.tokens_to_text(temp_token), i)
     del tokens
     tokens_text_np = tokens_text.removeprefix(prompt)
     return tokens_text_np, raw_tokens, scores, model_index
@@ -239,12 +197,7 @@ for config_num, run_config in enumerate(run_configs):
         start = time.time()
 
         res, tokens, scores, model_index = runprompt(current_prompt, ' ', ' ', float(run_config["rm_weight"]), run_config["topk"], args.max_new_token, run_config["mode"], run_config["sample_temp"], llm_dev=args.llm_gpu_1)
-        #print(len(model_index), len(tokens))
         
-        # zero_indices = [i for i, x in enumerate(model_index) if x == 0]
-        # token_0 = []
-        # for idx in zero_indices:tiefhtgbfebftgliibkhiuehbfuchjedcudccntcbjlttffjelbrutbdkdrjlrhr
-        #     token_0.append(tokens[idx])
         
         score_overall.append(scores)
         if tokens == None:

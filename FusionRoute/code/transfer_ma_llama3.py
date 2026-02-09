@@ -65,38 +65,22 @@ class ARGS:
         self.rm_gpu = rm_gpu
         print("Loading LLM...")
         print("llm1:", llm1)
-        # base_llm1 = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype).to(self.llm_gpu_1)
-        # peft_config = PeftConfig.from_pretrained(llm1)
-        # self.LLM1 = PeftModel.from_pretrained(base_llm1, llm1).to(self.llm_gpu_1)
-        # self.LLM1 = self.LLM1.merge_and_unload()
-        # base_llm2 = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype).to(self.llm_gpu_2)
-        # peft_config = PeftConfig.from_pretrained(llm2)
-        # self.LLM2 = PeftModel.from_pretrained(base_llm2, llm2).to(self.llm_gpu_2)
-        # self.LLM2 = self.LLM2.merge_and_unload()
-        # base_llm3 = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype).to(self.llm_gpu_3)
-        # peft_config = PeftConfig.from_pretrained(llm3)
-        # self.LLM3 = PeftModel.from_pretrained(base_llm3, llm3).to(self.llm_gpu_3)
-        # self.LLM3 = self.LLM3.merge_and_unload()
-        # base_llm4 = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype).to(self.llm_gpu_4)
-        # peft_config = PeftConfig.from_pretrained(llm4)
-        # self.LLM4 = PeftModel.from_pretrained(base_llm4, llm4).to(self.llm_gpu_4)
-        # self.LLM4 = self.LLM4.merge_and_unload()
-        #self.LLM4 = base_llm4
+        
 
 
         self.LLM1 = AutoModelForCausalLM.from_pretrained(llm1, torch_dtype=torch_dtype).to(self.llm_gpu_1)
         self.LLM2 = AutoModelForCausalLM.from_pretrained(llm2, torch_dtype=torch_dtype).to(self.llm_gpu_2)
         self.LLM3 = AutoModelForCausalLM.from_pretrained(llm3, torch_dtype=torch_dtype).to(self.llm_gpu_3)
-        # self.LLM4 = AutoModelForCausalLM.from_pretrained(llm4, torch_dtype=torch_dtype).to(self.llm_gpu_4)
+        
         print("Eval...")
         self.LLM1.eval()
         self.LLM2.eval()
         self.LLM3.eval()
-        #self.LLM4.eval()
+        
         print("Loading Tokenizer...")
-        #self.LLM_list = [self.LLM1, self.LLM2]
+        
         self.LLM_list = [self.LLM1, self.LLM2, self.LLM3]
-        #self.tokenizer1 = AutoTokenizer.from_pretrained(llm1, padding_side="left")
+       
         self.tokenizer1 = AutoTokenizer.from_pretrained(base_model, use_fast = False, padding_side="left")
         #self.tokenizer1.pad_token_id = self.tokenizer1.eos_token_id
         self.another_eos_token_id = self.tokenizer1.eos_token_id
@@ -109,20 +93,10 @@ class ARGS:
 
         #assert self.tokenizer1.get_vocab() == self.tokenizer2.get_vocab()
         print("Loading RM...")
-        # base_model = 
-        # llama_base_model = "meta-llama/Llama-2-7b-chat-hf"
-        # sw_path = "/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
-        # #base_model_withLMHead = "/fsx/nuoyax/checkpoints/HH/rm_test7/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/base_model"
-        # #target reward model
-        # router_path = "/fsx/nuoyax/checkpoints/HH/router/ARGS-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/final_checkpoint"
         
         self.collab = collab
         if self.collab == "collab":
-            # self.base_model = AutoModelForSequenceClassification.from_pretrained(base_model, num_labels=1, torch_dtype=torch_dtype)
-            # score_weight = torch.load(sw_path)
-            # self.base_model.score.weight.data.copy_(score_weight.to(self.base_model.score.weight.device))
-            # peft_config = PeftConfig.from_pretrained(rm)
-            # self.RM = PeftModel.from_pretrained(self.base_model, rm).to(rm_gpu)
+           
             self.RM = AutoModelForSequenceClassification.from_pretrained(rm,num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
         elif self.collab == "ours":
             if self.expname != "Ultrafeedback":
@@ -132,39 +106,22 @@ class ARGS:
             else:
                 self.RM = AutoModelForCausalLM.from_pretrained(rm, torch_dtype=torch_dtype).to(rm_gpu)
         elif self.collab == "router" or self.collab == "router_weight":
-            # if self.expname != "Ultrafeedback":
-            #     self.base_model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch_dtype)
-            #     peft_config = PeftConfig.from_pretrained(rm)
-            #     self.RM = PeftModel.from_pretrained(self.base_model, rm).to(self.rm_gpu)
-            # else:
-            #self.RM = AutoModelForCausalLM.from_pretrained(rm, torch_dtype=torch_dtype).to(rm_gpu)
-            if self.idx < 10000:
-                # self.base_router = Router.from_pretrained(self.router_base_model, torch_dtype=torch_dtype).to("cuda:2")
-                # weight_proj_state = torch.load(os.path.join(router_path, "weight_proj_full.pth"), map_location="cuda:2")
-                # # self.router.weight_proj.load_state_dict(weight_proj_state)
-                # self.router = PeftModel.from_pretrained(self.base_router, router_path).to("cuda:2")
-                # self.router.weight_proj.load_state_dict(weight_proj_state)
-                print("router_path:", router_path)
-                if "qwen" in self.router_base_model.lower():
-                    self.router = QwenRouter.from_pretrained(router_path, torch_dtype=torch_dtype).to("cuda:2")
-                elif "gemma" in self.router_base_model.lower():
-                    self.router = GemmaRouter.from_pretrained(router_path, torch_dtype=torch_dtype).to("cuda:2")
+            
                 
-                else:
-                    self.router = Router.from_pretrained(router_path, n=self.n, torch_dtype=torch_dtype).to("cuda:2")
                 
-                self.router.eval()
-            #peft_config = PeftConfig.from_pretrained()
-            # self.router = PeftModel.from_pretrained(self.base_router, router_path).to(self.llm_gpu_1)
-            # self.router = self.router.merge_and_unload() ## This makes the self.router has the type Router.
-                print(type(self.router))
+            if "gemma" in self.router_base_model.lower():
+                self.router = GemmaRouter.from_pretrained(router_path, torch_dtype=torch_dtype).to("cuda:2")
+                
+            else:
+                self.router = Router.from_pretrained(router_path, n=self.n, torch_dtype=torch_dtype).to("cuda:2")
+                
+            self.router.eval()
+           
+            print(type(self.router))
         elif self.collab == "args":
             self.RM = AutoModelForSequenceClassification.from_pretrained(rm,num_labels=1, torch_dtype=torch_dtype).to(rm_gpu)
         #self.RM = AutoModelForCausalLM.from_pretrained(rm, torch_dtype=torch_dtype).to(rm_gpu)
         self.reward_tokenizer = AutoTokenizer.from_pretrained(rm)
-        #self.reward_tokenizer.pad_token = self.reward_tokenizer.eos_token
-        # self.RM.config.pad_token_id = self.RM.config.eos_token_id
-        # self.RM.eval()
     
     def get_input_ids(self, prompt: str) -> torch.Tensor:
         tokens = self.tokenizer(prompt, return_tensors="pt").input_ids.to(self.llm_dev)
@@ -193,21 +150,7 @@ class ARGS:
         if debug: print(f"{flat_trme.shape=}")
         
         
-        #Traj specific
-        #print("tokenizer.eos_token_id:", tokenizer.eos_token_id)
-        #attention_mask=create_attention_mask(tokens.shape[1], tokens.shape[0])
-        #attention_mask = torch.ones(flat_trme.shape[0], flat_trme.shape[1]).to(flat_trme.device)
-        #print("flat_last_token:", prescreen_tokens, tokenizer.eos_token_id)
-
-        #flat_trme_ext = LLM.generate(flat_trme, attention_mask = attention_mask, max_new_tokens = max_val, pad_token_id=tokenizer.eos_token_id)
-        # flat_trme_ext = []
-        # for i, trme in enumerate(flat_trme):
-        #     if trme[-1] == tokenizer.eos_token_id:
-        #         flat_trme_ext.append(trme)
-        #     else:
-        #         generated_trme = LLM.generate(trme.unsqueeze(0), max_new_tokens=max_val, pad_token_id=tokenizer.eos_token_id)
-        #         flat_trme_ext.append(generated_trme[0])
-        # output = [tokenizer.decode(r.squeeze()) for r in flat_trme_ext]
+        
         mask = torch.tensor([trme[-1] != tokenizer.eos_token_id for trme in flat_trme])
         need_generate_trme = [trme for trme, m in zip(flat_trme, mask) if m]
         if len(need_generate_trme) != 0:
@@ -283,80 +226,14 @@ class ARGS:
         flat_trme = to_rm_eval.view(out_logits.shape[0] * pre_screen_beam_width, -1)
             #print("prompt_tokens.shape", prompt_tokens.shape)
         flat_trme = flat_trme[:, prompt_tokens.shape[1]:]
-        # if RM_classifiction == True:
-            
-        #     output = [tokenizer.decode(r) for r in flat_trme]
-            
-            
-        #     texts_tokens = self.reward_tokenizer(output, return_tensors='pt', padding=True)
-        #     for key, value in texts_tokens.items():
-        #         texts_tokens[key] = value.to(self.rm_gpu)
-        #     outputs = self.RM(**texts_tokens)
-
-        #     rm_out = outputs
-        
-
-        #     rewards = rm_out.logits.flatten().to(LLM.device)
-        # else:
-            
-        #     # input_ids = input_ids.to(self.rm_gpu)
-            
-        #     # if rm_cached is not None:
-        #     #     #print("rm_cached is not None")
-        #     #     outputs = self.RM(**self.RM.prepare_inputs_for_generation(input_ids = input_ids, attention_mask=create_attention_mask(input_ids.shape[1], input_ids.shape[0]).to("cuda:1"), past_key_values=rm_cached, use_cache=True))
-        #     #     rm_cached = outputs.past_key_values
-        #     # else:
-        #     #     #print("rm_cached is None")
-        #     #     outputs = self.RM(**self.RM.prepare_inputs_for_generation(input_ids = input_ids, attention_mask=create_attention_mask(input_ids.shape[1], input_ids.shape[0]).to("cuda:1")))
-        #     #     rm_cached = outputs.past_key_values
-        #     # outputs.logits = outputs.logits.to(LLM.device)
-        #     # prescreen_tokens.to(outputs.logits.device)
-            
-            
-            
-        #     #combine_logits = outputs.logits[:, -1, :len(tokenizer)]
-            
-
-
-
-            
-            
-        #     # rm_out = outputs.logits[:, -1, prescreen_tokens]
-            
-        #     # rewards = rm_out.flatten().to(LLM.device)
-
         
         
         
         
-        
-        
-        # new_scores = rewards
-        
-
-        # if method == "greedy":
-        #     _, top_k_ids = torch.topk(new_scores, dim=-1, k=1)
-        #     top_reward, _ = torch.topk(new_scores, dim=-1, k=1)
-
-        
-        # elif method == "topk":
-        #     assert input_ids.shape[0] == 1
-        #     new_scores = new_scores / temperature
-        #     scores = F.softmax(new_scores, dim=-1)
-        #     top_k_ids = torch.multinomial(scores, num_samples=1)
-       
-        # else:
-        #     raise ValueError(f"Invalid method '{method}'")
-        
-        #print("shape2:", new_scores[top_k_ids].shape)
         end_time = time.time()
-        #print(f"single_step:Time:{end_time - start_time} secs")
         
         #new_input_id  = flat_trme[top_k_ids]
         new_input_id = flat_trme[0].unsqueeze(0)  
-        
-        
-        #return new_input_id, new_scores[top_k_ids], rm_cached, out_logits, combine_logits
         return new_input_id, 1, None, out_logits, None
         
 
@@ -397,15 +274,15 @@ class ARGS:
 
             #call llm1
             if self.collab == "router" or self.collab == "router_weight":
-                if self.idx < 10000:
-                    tokens = tokens.to("cuda:2")
-                    router_output, router_scores = self.router(**self.router.prepare_inputs_for_generation(input_ids = tokens, attention_mask=create_attention_mask(tokens.shape[1], tokens.shape[0]).to(tokens.device)))
-                    #print("shape:", router_scores.shape)
-                    router_scores = router_scores.squeeze()
-                    router_scores = router_scores[-1]
-                    router_logits = router_output.logits[:, -1]
-                    tokens = tokens.to("cuda:0")
-                    #router_scores = router_scores.to("cuda:0")
+                
+                tokens = tokens.to("cuda:2")
+                router_output, router_scores = self.router(**self.router.prepare_inputs_for_generation(input_ids = tokens, attention_mask=create_attention_mask(tokens.shape[1], tokens.shape[0]).to(tokens.device)))
+                
+                router_scores = router_scores.squeeze()
+                router_scores = router_scores[-1]
+                router_logits = router_output.logits[:, -1]
+                tokens = tokens.to("cuda:0")
+                
             
             if self.collab == "router":    # Need to merge for different numbers. 
                 if self.number == 1:
@@ -518,17 +395,12 @@ class ARGS:
                 
                 tokens3, rewards3, cached3, rm_cached3, llm_logits3, combine_logits3 = self.multiagent_generate(self.LLM3, self.tokenizer1, tokens, prompt_llm1, cached3, max_val, topk=topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached3)
                 
-                #tokens4, rewards4, cached4, rm_cached4, llm_logits4, combine_logits4 = self.multiagent_generate(self.LLM4, self.tokenizer1, tokens, prompt_llm2, cached4, max_val, topk=topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached4)
-            
+                
             
             
 
             if self.collab == "router_weight":
-                #print("tokens.shape:", tokens.shape, tokens.type)
-
-                #####
-                #router_scores = router_scores[:-1]
-                #####
+                
 
 
                 router_scores = torch.softmax(router_scores, dim=-1)
@@ -635,8 +507,8 @@ class ARGS:
             
             #del router_scores
             #del router_output
-            gc.collect()               # 触发 Python 垃圾回收，清理无用 CPU 对象
-            torch.cuda.empty_cache()   # 释放 PyTorch 保留的 GPU 内存缓存
+            gc.collect()              
+            torch.cuda.empty_cache()
         
         if self.collab == "router_weight":
             all_logits = torch.cat(all_logits, dim=1)
@@ -659,15 +531,7 @@ class ARGS:
                 cached = mout.past_key_values
                 
             else:
-                #print("LLM cache is not None!")
-                #print("cached:", cached)
-                #print("leN:", len(cached))
-                # past_seen_tokens = len(cached) if cached is not None else 0
-                # inputs_embeds = LLM.model.embed_tokens(final_tokens)
-                # cache_position = torch.arange(
-                # past_seen_tokens, past_seen_tokens + inputs_embeds.shape[1]
-                # ).to("cuda:0")
-                # print("cache_position:", cache_position)
+               
 
                 mout = LLM(**LLM.prepare_inputs_for_generation(input_ids=final_tokens, attention_mask=create_attention_mask(final_tokens.shape[1], final_tokens.shape[0]).to(LLM.device)))
                 cached = mout.past_key_values

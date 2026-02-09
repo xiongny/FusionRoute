@@ -376,10 +376,8 @@ class RouterDPOTrainer(DPOTrainer):
         return combined_logits.to("cuda:0"), new_shift_labels.to("cuda:0")
 
     def compute_loss(self, model, inputs, num_items_in_batch, return_outputs=False):
-        # 调用父类的 compute_loss 方法以获取原始损失
-        #inputs = 
-        #print("keys:", inputs.keys())
-        label_tensor = inputs.get("label_tensor", None)  # 或者你的label字段名
+        
+        label_tensor = inputs.get("label_tensor", None) 
         if label_tensor is None:
             raise ValueError("Label tensor not found in inputs")
         
@@ -397,7 +395,7 @@ class RouterDPOTrainer(DPOTrainer):
             original_loss = 0.0
             outputs = None
 
-        # ---------------- SFT 样本（label==0） ----------------
+        # ---------------- SFT samples（label==0） ----------------
         label_0_mask = (label_tensor == 0)
         label_0_indices = torch.where(label_0_mask)[0]
         if len(label_0_indices) > 0:
@@ -448,17 +446,7 @@ class RouterDPOTrainer(DPOTrainer):
                 model_output["chosen_logps"], model_output["rejected_logps"], ref_chosen_logps, ref_rejected_logps
             )
             
-            # zero_ref_chosen_logps = torch.zeros_like(ref_chosen_logps)
-            # zero_ref_rejected_logps = torch.zeros_like(ref_rejected_logps)
-            # losses2, chosen_rewards2, rejected_rewards2 = self.dpo_loss(
-            #     multiplellm_output["chosen_logps"], multiplellm_output["rejected_logps"], ref_chosen_logps, ref_rejected_logps
-            # )
-            #losses = losses + losses2
-            #chosen_rewards = chosen_rewards + chosen_rewards2
-            #rejected_rewards = rejected_rewards + rejected_rewards2
-            #losses = losses2
-            #chosen_rewards = chosen_rewards2
-            #rejected_rewards = rejected_rewards2
+            
         reward_accuracies = (chosen_rewards > rejected_rewards).float()
 
         if self.args.rpo_alpha is not None:
@@ -754,7 +742,7 @@ class RouterDPOTrainer(DPOTrainer):
 
         return output
     def custom_compute_loss(self, outputs, inputs):
-        # 在这里实现自定义的损失计算逻辑
+        
         #print("inputs:", inputs.keys())
         logits,  labels = self.get_combined_logps(inputs["chosen_input_ids"])
         #print("logits.shape:", logits.shape)
@@ -814,12 +802,12 @@ print(f"{args=}")
 from typing import Sequence, Dict
 import torch
 
-IGNORE_INDEX = -100  # 你原来代码里没给，但通常是 -100
+IGNORE_INDEX = -100
 
 from typing import Sequence, Dict
 import torch
 
-IGNORE_INDEX = -100  # CrossEntropyLoss 默认忽略标签id
+IGNORE_INDEX = -100
 
 
 if args.recover:
@@ -870,43 +858,9 @@ print(f"[INFO]: Out_file: ({args.out_file=})")
 
 
 
-if args.dataset == "Dahoas/full-hh-rlhf":
-    # FOR HHRLHF
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["prompt"]
-
-elif args.dataset == "openbmb/UltraFeedback":
-    print("Running openbmb/UltraFeedback")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["instruction"]
 
 
-elif args.dataset == "berkeley-nest/Nectar":
-    print("Running berkeley-nest/Nectar")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["prompt"]
 
-elif args.dataset == "ultrafeedback":
-    # print("Running HuggingFaceH4/ultrafeedback_binarized")
-    # train_ds = load_dataset("HuggingFaceH4/ultrafeedback_binarized", split="train_prefs")
-    # test_ds = load_dataset("HuggingFaceH4/ultrafeedback_binarized", split=args.split)
-    # train_ds = train_ds.filter(lambda example: len(example["prompt"]) + len(example["chosen"][1]["content"]) <= 800)
-    # train_ds = [ 
-    #     "\n\nUser: " + example["prompt"] + "\n\nAssistant: " + example["chosen"][1]["content"]
-    #     for example in train_ds
-    # ]
-    # test_ds = test_ds.filter(lambda example: len(example["prompt"])+ len(example["chosen"][1]["content"]) <= 800)
-    # test_ds = [ 
-    #     "\n\nUser: " + example["prompt"] + "\n\nAssistant: " + example["chosen"][1]["content"]
-    #     for example in test_ds
-    # ]
-    print("Running HuggingFaceH4/ultrafeedback_binarized")
-    ds = load_from_disk("/fsx/nuoyax/dataset/uf_train")
-    
-    train_ds = ds["train"]
-    #train_ds = train_ds.filter(lambda example: len(example["text"]) <= 700)
-    test_ds = ds["test"]
-    #test_ds = test_ds.filter(lambda example:len(example["text"])<=700)
 
 elif args.dataset == "perfectblend":
     print("Running PerfectBlend dataset")
@@ -931,28 +885,8 @@ elif args.dataset == "openhermes":
     
     
 
-elif args.dataset == "openai/webgpt_comparisons":
-    print("Running webgpt_comparisons")
-    test_ds = load_dataset(args.dataset, split=args.split)
-    test_ds = test_ds["question"]
 
-elif args.dataset == "mix":
-    print("Running mixed_dataset3")
-    test_ds = load_from_disk("/fsx/nuoyax/dataset/mixed_dataset3")
-    test_ds = test_ds[args.split]
-    filtered_ds = test_ds.filter(lambda example: len(example["prompt"]) <= 512)
-    test_ds = filtered_ds["prompt"]
 
-elif args.dataset == "mix-llama3":
-    print("Running gsm8k")
-    dataset = load_from_disk("/fsx/nuoyax/dataset/mix-llama3")
-    train_ds = dataset["train"]
-    test_ds = dataset["test"]
-    #test_ds = test_ds.select(range(args.run_percent))
-    #filtered_ds = test_ds.filter(lambda example: len(example["question"]) <= 512)
-    train_ds = train_ds["text"]
-    test_ds = test_ds["text"]
-    #train_ds = train_ds["text"]
 elif args.dataset == "dpo_sft_mix":
     print("Running dpo_sft_mix")
     dataset = load_from_disk("/fsx/nuoyax/dataset/pb_oh_mix")
@@ -1023,14 +957,8 @@ collator = DataCollatorForPreferenceWithLabel(pad_token_id=128009)
 end_idx = int(len(test_ds) * (args.run_percent/100.))
 print(f"[INFO]: {end_idx=}, {len(test_ds)=}")
 
-#truncated_ds = test_ds[0:end_idx]
-# random.seed(42)
-# random.shuffle(test_ds)
-# #truncated_ds = test_ds[chunk * end_idx:(chunk+1) * end_idx]
-truncated_ds = test_ds
-#random.seed(42)
-#truncated_ds = random.sample(test_ds, end_idx)
 
+truncated_ds = test_ds
 print(f"{len(truncated_ds)=}")
 
 print(f"[INFO]: Loading models ({args.llm1=}, {args.llm2=} {args.rm_model=})")
@@ -1040,11 +968,6 @@ llm_gpu_list = [args.llm_gpu_1, args.llm_gpu_2, args.llm_gpu_3]
 need_lora = 1
 search = ARGS(idx=idx, llm_list=llm_list,   rm=args.rm_model, need_lora = need_lora, number=args.number, expname = args.expname, base_model=args.base_model, router_base_model=args.router_base_model, llama_base_model=args.tokenizer_base_model, sw_path=args.sw_path, router_path=args.router_path, llm_gpu_list=llm_gpu_list, collab=args.collab, rm_gpu=args.rm_gpu)
 print(f"[INFO]: Done")
-
-# train_dataset = Dataset.from_dict({"text": train_ds})
-# #train_dataset = train_dataset.select(range(10))
-# eval_dataset = Dataset.from_dict({"text": truncated_ds})
-#train_dataset = train_ds.select(range(min(len(train_ds), 30000)))
 train_dataset = train_ds.select(range(min(len(train_ds), 200000)))
 eval_dataset = test_ds
 print(train_dataset[0])
@@ -1066,13 +989,9 @@ for llm in [search.LLM1, search.LLM2, search.LLM3]:
     for param in llm.parameters():
         param.requires_grad = False
 
-#data_collator = DataCollatorForPromptCompletion(tokenizer=search.tokenizer1)
-# 使用示例
-#search.router = search.router.float()
-#search.router.gradient_checkpointing_enable()
 training_args = DPOConfig(
     output_dir=args.output_path,
-    per_device_train_batch_size=1,  # 根据显存调整
+    per_device_train_batch_size=1,
     num_train_epochs=1,
     logging_steps=10,
     save_steps=2000,
@@ -1088,10 +1007,6 @@ training_args = DPOConfig(
     beta=0.1,
 )
 
-
-
-#train_dataset = Dataset.from_dict(data)
-#eval_dataset = Dataset.from_dict(data)
 search.tokenizer1.pad_token = search.tokenizer1.eos_token
 search.router.to("cpu")
 print(train_dataset[0])
@@ -1105,13 +1020,12 @@ trainer = RouterDPOTrainer(
             processing_class=search.tokenizer1,
             length=args.length,
             data_collator = collator,
-            #peft_config=peft_config,
+            
         )
 print(trainer.data_collator)
 trainer.train()
 
 search.router = search.router.merge_and_unload()
-# print("saving:")
 
 search.router.save_pretrained(args.output_path + "final_checkpoint")
 
