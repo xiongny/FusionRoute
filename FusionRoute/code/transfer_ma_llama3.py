@@ -284,18 +284,14 @@ class ARGS:
                 tokens = tokens.to("cuda:0")
                 
             
-            if self.collab == "router":    # Need to merge for different numbers. 
+            if self.collab == "router":   
                 if self.number == 1:
                     if self.idx >= 0:
                         idx = self.idx
                     else:
-                        #print("router_scores:", router_scores)
-                        temperature = 5.0
-                        idx = torch.argmax(router_scores/temperature)
-                    #print("router_scores:", torch.softmax(router_scores, dim=-1))
-                    
-                    
-                    #model_index.append(idx)
+                        
+                        idx = torch.argmax(router_scores)
+                   
                     if idx <= 2:
                         tokens, rewards, cached, rm_cached1, llm_logits, combine_logits = self.multiagent_generate(self.LLM_list[idx], self.tokenizer1, tokens, prompt_llm1, None, max_val, topk = topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached1)
                     else:
@@ -303,7 +299,7 @@ class ARGS:
                         #tokens, rewards, cached, rm_cached1, llm_logits, combine_logits = self.multiagent_generate(self.LLM_list[0], self.tokenizer1, tokens, prompt_llm1, None, max_val, topk = topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached1)
                         llm_logits = router_logits
                     #all_logits.append(llm_logits.unsqueeze(1))
-                    if self.idx < 10000:
+                    if True:
                         router_logits = router_logits.to("cuda:0")
                         llm_logits = llm_logits.to("cuda:0")
                         #candidate_reward, candidate_token = torch.topk(router_logits, dim=-1, k=1)
@@ -313,16 +309,9 @@ class ARGS:
                             #combine_logits = router_logits
                             top_reward, token_index = torch.topk(combine_logits, dim=-1, k=1)
                         else:
-                            if self.expname == "router_selection":
-                            ##### This is for Router Selection #####
-                                top_reward, top_tokens = torch.topk(llm_logits, dim=-1, k=5)
-                                router_top_values = router_logits.gather(dim=-1, index=top_tokens)
-                                max_idx = torch.argmax(router_top_values, dim=-1)
-                                token_index = top_tokens.gather(dim=-1, index=max_idx.unsqueeze(-1)).squeeze(-1)
-                            ##### This is for Router Selection #####
                             
                             
-                            elif self.expname == "router_combine":
+                            if self.expname == "router_combine":
                                 #print("router_logits.shape:", router_logits.shape)
                                 router_logits = router_logits[:, :llm_logits.shape[-1]]
                                 combine_logits = llm_logits + router_logits
@@ -384,56 +373,15 @@ class ARGS:
                     last_id = tokens[..., -1]
                     last_decode = self.tokenizer1.decode(last_id)
                     model_index.append([idx, last_decode])
-                    #print("model_index:", [idx, last_decode])
+                   
 
             else:
                 tokens1, rewards1, cached1, rm_cached1, llm_logits1, combine_logits1 = self.multiagent_generate(self.LLM1, self.tokenizer1, tokens, prompt_llm1, cached1, max_val, topk=topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached1)
-                #print("tokens1:", tokens1)
-                #call llm2
+                
                 
                 tokens2, rewards2, cached2, rm_cached2, llm_logits2, combine_logits2 = self.multiagent_generate(self.LLM2, self.tokenizer1, tokens, prompt_llm2, cached2, max_val,  topk=topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached2)
                 
                 tokens3, rewards3, cached3, rm_cached3, llm_logits3, combine_logits3 = self.multiagent_generate(self.LLM3, self.tokenizer1, tokens, prompt_llm1, cached3, max_val, topk=topk, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=rm_cached3)
-                
-                
-            
-            
-
-            if self.collab == "router_weight":
-                
-
-
-                router_scores = torch.softmax(router_scores, dim=-1)
-                router_scores = router_scores.to("cuda:0")
-                llm_logits3 = llm_logits3.to("cuda:0")
-                llm_logits4 = llm_logits4.to("cuda:0")
-                combine_logits3 = combine_logits3.to("cuda:0")
-                combine_logits4 = combine_logits4.to("cuda:0")
-
-                #######
-                #llm_logits = router_scores[0] * llm_logits1 + router_scores[1] * llm_logits2 + router_scores[2] * llm_logits3
-                llm_logits = router_scores[0] * llm_logits1 + router_scores[1] * llm_logits2 + router_scores[2] * llm_logits3 + router_scores[3] * llm_logits4
-                ########
-            
-                #_, candidate_tokens = torch.topk(llm_logits, dim=-1, k=topk)
-                #print("candidate_tokens:", candidate_tokens)
-
-                ######
-                # combine_logits = router_scores[0] * combine_logits1 + router_scores[1] * combine_logits2 + router_scores[2] * combine_logits3 + router_scores[3] * combine_logits4
-                #combine_logits = router_scores[0] * combine_logits1 + router_scores[1] * combine_logits2 + router_scores[2] * combine_logits3
-                ######
-
-
-                #print("combine_logits.shape:", combine_logits.shape)
-                # combine_logits = combine_logits[:, candidate_tokens]
-                top_reward, top_token = torch.topk(llm_logits, dim=-1, k=1)
-                top_token = torch.tensor([[top_token]], dtype=tokens.dtype, device=tokens.device)
-                tokens = torch.cat([tokens, top_token], dim=1)
-                #print("top_token:", top_token)
-                #print("tokens.shape:", tokens.shape)
-                all_logits.append(llm_logits.unsqueeze(1))
-                model_index.append(router_scores)
-
 
 
             elif self.collab == "ours" or self.collab == "collab":
@@ -451,68 +399,16 @@ class ARGS:
                     for i, last_token in enumerate(last_tokens):
                         if last_token == self.tokenizer1.eos_token_id:
                             tokens = tokens_list[i]
-                    # if len(set(int(t) for t in last_tokens)) != 1:
-                    #     for i in range(len(tokens_list)):
-                    #         temp_tokens = tokens_list[i]
-                    #         last_id = temp_tokens[..., -1]
-                    #         last_decode = self.tokenizer1.decode(last_id)
-                    #         print("eachtoken:", [i, last_decode])
+                   
                     last_id = tokens[..., -1]
                     last_decode = self.tokenizer1.decode(last_id)
                     print("final:", [idx,  last_decode])
                     #     model_index.append([idx, last_decode])
                     model_index.append(idx)
-                elif self.number == 4:
-                    print("Success")
-                    rewards_weight = torch.softmax(rewards_list, dim=-1)
-                    router_scores = rewards_weight.to("cuda:0")
-                    #print("llm_logits3:", llm_logits3)
-                    llm_logits3 = llm_logits3.to("cuda:0")
-                    #llm_logits4 = llm_logits4.to("cuda:0")
-                    combine_logits3 = combine_logits3.to("cuda:0")
-                    #combine_logits4 = combine_logits4.to("cuda:0")
-
-                    #final_logits = combine_logits1 * rewards_weight[0] + combine_logits2 * rewards_weight[1] + combine_logits3 * rewards_weight[2] * combine_logits4 * reward_weight[3]
-
-                    llm_logits = router_scores[0] * llm_logits1 + router_scores[1] * llm_logits2 + router_scores[2] * llm_logits3
-                    ########
-                
-                    _, candidate_tokens = torch.topk(llm_logits, dim=-1, k=topk)
-                    #print("candidate_tokens:", candidate_tokens)
-
-                    ######
-                    #combine_logits = router_scores[0] * combine_logits1 + router_scores[1] * combine_logits2 + router_scores[2] * combine_logits3 + router_scores[3] * combine_logits4
-                    combine_logits = router_scores[0] * combine_logits1 + router_scores[1] * combine_logits2 + router_scores[2] * combine_logits3
-                    ######
-
-
-                    #print("combine_logits.shape:", combine_logits.shape)
-                    combine_logits = combine_logits[:, candidate_tokens]
-                    top_reward, token_index = torch.topk(combine_logits, dim=-1, k=1)
-                    top_token = candidate_tokens[0][token_index]
-                    top_token = torch.tensor([[top_token]], dtype=tokens.dtype, device=tokens.device)
-                    tokens = torch.cat([tokens, top_token], dim=1)
-                    #print("top_token:", top_token)
-                    #print("tokens.shape:", tokens.shape)
-                    model_index.append(router_scores)
-
-                # if rewards1.item() > rewards2.item() + thres:
-                #     tokens = tokens1
-                #     model_index.append(0)
-                    
-                # else:
-                #     tokens = tokens2
-                #     model_index.append(1)
-            #print("len:", tokens.shape)
-            
-            #del router_scores
-            #del router_output
             gc.collect()              
             torch.cuda.empty_cache()
         
-        if self.collab == "router_weight":
-            all_logits = torch.cat(all_logits, dim=1)
-            return tokens, 1, model_index, all_logits
+        
         return tokens, 1, model_index
     
     def multiagent_generate(self, LLM, tokenizer, tokens, prompt,  cached, max_val, topk=1, max_new_token=256, method="greedy", temperature=0.7, chunk_size=5, debug=False, rm_cached=None):

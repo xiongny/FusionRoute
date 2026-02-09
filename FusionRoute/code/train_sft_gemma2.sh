@@ -27,10 +27,10 @@ router_base_model="MergeBench/gemma-2-2b-it_instruction"
 tokenizer_base_model="MergeBench/gemma-2-2b-it_instruction"
 
 rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
-router_path=""
-sw_path="/fsx/nuoyax/checkpoints/HH/rm_2/AmberYifan/llama2-7b-sft-hh-arm-HH-epoch_1-beta_0.05-lr_5e-4-bs_32/score_weight.pt"
+router_path=" "
+sw_path=" "
 #output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-key-oh/router3B_sftlinear_mergebench-allinstruct/"
-output_dir="/fsx/nuoyax/checkpoints/gemma2/router-sft-pb/router2B-weight3-allinstructversion-mergebenchgemma2binstruct/"
+output_dir="/fsx/nuoyax/checkpoints/gemma2/router-sft-pb/router2B-weight3-allinstructversion-mergebenchgemma2binstruct/" ### Change to your output dir.
 if [ -d "${output_dir}" ]; then
     echo "Warning: Directory ${output_dir} already exists. Overwriting..."
     rm -rf "${output_dir}"

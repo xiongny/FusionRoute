@@ -22,7 +22,7 @@ expname="openhermes"
 
 base_model="meta-llama/Llama-3.1-8B-Instruct"
 
-router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-allinstructversion-metallama3.1-8B/final_checkpoint"
+router_base_model="/fsx/nuoyax/checkpoints/llama3/router-sft-pb/router8B-allinstructversion-metallama3.1-8B/final_checkpoint" ### Change to your router after SFT.
 #router_base_model="/fsx/nuoyax/checkpoints/gemma2/router-sft-pb/router2B-allinstructversion-metallama3.1-8B/final_checkpoint"
 
 tokenizer_base_model="meta-llama/Llama-3.1-8B-Instruct"
@@ -31,7 +31,7 @@ rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 
 router_path=" "
 sw_path=" "
-output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-weight0.5-combinetraining-metallama3.1-8B-afterSFT-mergebench/"
+output_dir="/fsx/nuoyax/checkpoints/llama3/router-dpo-sft-mix-key/router8B-allinstructversion-weight0.5-combinetraining-metallama3.1-8B-afterSFT-mergebench/" ### Change to your output dir.
 
 if [ -d "${output_dir}" ]; then
     echo "Warning: Directory ${output_dir} already exists. Overwriting..."

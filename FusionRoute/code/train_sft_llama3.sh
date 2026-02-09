@@ -32,7 +32,7 @@ tokenizer_base_model="meta-llama/Llama-3.1-8B-Instruct"
 rm_model="Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback"
 router_path=""
 sw_path=""
-output_dir="" ### The output dir
+output_dir="  " ### Change to your output dir.
 
 if [ -d "${output_dir}" ]; then
     echo "Warning: Directory ${output_dir} already exists. Overwriting..."
